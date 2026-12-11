@@ -941,6 +941,125 @@
       .stat-num { font-size: 1.3rem; }
     }
 
+
+    /* ===================== GAME ===================== */
+    .game-hero {
+      background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+      color: #fff; border-radius: var(--rounded-lg); padding: var(--space-lg);
+      box-shadow: var(--shadow-grape-deep); display: grid; gap: var(--space-md);
+    }
+    .game-hero h3 { margin: 0; font-size: 1.5rem; font-weight: 900; }
+    .game-hero p { margin: 0; opacity: 0.92; }
+    .game-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-sm); }
+    .g-stat { background: rgb(255 255 255 / 0.16); border-radius: var(--rounded); padding: var(--space-sm); text-align: center; display: grid; }
+    .g-stat-num { font-weight: 900; font-size: 1.35rem; direction: ltr; }
+    .g-stat-num small { font-size: 0.8rem; opacity: 0.8; }
+    .g-stat-lbl { font-size: 0.78rem; opacity: 0.9; }
+    .game-map { display: grid; gap: 0; }
+    .station {
+      display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: var(--space-md);
+      width: 100%; text-align: start; border: 2px solid var(--outline-variant); background: var(--surface-container-low);
+      border-radius: var(--rounded); padding: var(--space-md); cursor: pointer; box-shadow: var(--shadow-pink);
+      transition: transform var(--dur-short) var(--ease-bounce), border-color var(--dur-micro);
+      font: inherit; color: inherit;
+    }
+    .station:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--primary); }
+    .station.is-done { border-color: var(--positive); background: linear-gradient(0deg, var(--positive-container), var(--surface-container-low)); }
+    .station.is-locked { opacity: 0.55; cursor: not-allowed; box-shadow: none; background: var(--surface-container); }
+    .station-emoji { font-size: 2rem; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; background: var(--surface-container); }
+    .station-body { display: grid; gap: 2px; }
+    .station-city { font-size: 0.78rem; font-weight: 700; color: var(--secondary); }
+    .station-title { font-weight: 900; font-size: 1.05rem; }
+    .station-desc { font-size: 0.85rem; color: var(--on-surface-variant); line-height: 1.4; }
+    .station-side { display: grid; justify-items: center; gap: 2px; }
+    .station-stars { font-size: 1.15rem; letter-spacing: 1px; color: var(--outline-variant); white-space: nowrap; }
+    .station-stars .on, .g-end-stars .on { color: #f5b301; text-shadow: 0 1px 0 #c98a00; }
+    .station-best { font-size: 0.72rem; color: var(--on-surface-variant); white-space: nowrap; }
+    .track-link { height: 18px; width: 4px; margin-inline-start: calc(var(--space-md) + 26px); background: repeating-linear-gradient(to bottom, var(--outline) 0 4px, transparent 4px 8px); }
+
+    body.game-open { overflow: hidden; }
+    #game-overlay {
+      position: fixed; inset: 0; z-index: 100; background: var(--background);
+      overflow-y: auto; -webkit-overflow-scrolling: touch;
+      padding: calc(10px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));
+    }
+    #game-overlay[hidden] { display: none; }
+    .g-wrap { max-width: 640px; margin: 0 auto; display: grid; gap: var(--space-md); }
+    .g-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); }
+    .g-exit { border: 0; background: var(--surface-container-high); border-radius: 50%; width: 40px; height: 40px; font-size: 1.1rem; cursor: pointer; }
+    .g-station-name { font-weight: 900; font-size: 1rem; flex: 1; }
+    .g-hearts { font-size: 1.2rem; letter-spacing: 2px; white-space: nowrap; }
+    .g-hearts .lost { filter: grayscale(1); opacity: 0.3; }
+    .g-score { font-weight: 900; color: var(--primary); background: var(--surface-container-low); border-radius: var(--rounded-full); padding: 4px 12px; box-shadow: var(--shadow-pink); direction: ltr; }
+    .g-track { position: relative; height: 34px; }
+    .g-track-rail { position: absolute; inset-inline: 0; top: 22px; height: 6px; border-radius: 3px; background: repeating-linear-gradient(90deg, var(--outline-variant) 0 10px, var(--surface-container-high) 10px 14px); }
+    .g-track-fill { position: absolute; inset-inline-start: 0; top: 22px; height: 6px; border-radius: 3px; background: var(--primary); width: 0; transition: width var(--dur-long) var(--ease-out); }
+    .g-train { position: absolute; top: -2px; font-size: 28px; transition: inset-inline-start var(--dur-long) var(--ease-out); transform: scaleX(-1); }
+    .g-count { position: absolute; left: 0; top: -6px; font-size: 0.75rem; font-weight: 700; color: var(--on-surface-variant); direction: ltr; }
+    .g-stage { position: relative; background: var(--surface-container-low); border-radius: var(--rounded-lg); box-shadow: var(--shadow-grape); padding: var(--space-lg) var(--space-md); display: grid; gap: var(--space-md); }
+    .g-prompt { text-align: center; font-weight: 800; color: var(--on-surface-variant); }
+    .g-main { display: grid; justify-items: center; gap: var(--space-sm); min-height: 96px; align-content: center; }
+    .g-big { font-size: clamp(2rem, 8vw, 2.8rem); font-weight: 900; color: var(--on-surface); text-align: center; line-height: 1.15; }
+    .g-listen-btn { width: 96px; height: 96px; border-radius: 50%; border: 0; font-size: 2.6rem; cursor: pointer; background: var(--secondary); color: #fff; box-shadow: var(--shadow-grape-deep); animation: gPulse 1.6s infinite; }
+    .g-listen-btn.is-speaking { background: var(--primary); }
+    @keyframes gPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+    .g-sentence { font-size: clamp(1.25rem, 5.4vw, 1.6rem); font-weight: 800; text-align: center; line-height: 1.5; }
+    .g-blank { display: inline-block; min-width: 3.2em; border-bottom: 3px dashed var(--primary); color: var(--primary); padding: 0 4px; }
+    .g-blank.ok { border-bottom-style: solid; border-color: var(--positive); color: var(--positive); background: var(--positive-container); border-radius: 6px; }
+    .g-blank.bad { border-bottom-style: solid; border-color: var(--warning); color: var(--warning); background: var(--warning-container); border-radius: 6px; }
+    .g-options { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm); }
+    .g-options.is-long { grid-template-columns: 1fr; }
+    .g-opt {
+      min-height: 58px; border-radius: var(--rounded); border: 2px solid var(--outline-variant); background: var(--surface-container);
+      font: inherit; font-weight: 800; font-size: 1.08rem; color: var(--on-surface); cursor: pointer; padding: 8px 10px;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro), border-color var(--dur-micro);
+    }
+    .g-opt:active:not(:disabled) { transform: scale(0.96); }
+    @media (hover: hover) { .g-opt:hover:not(:disabled) { border-color: var(--primary); transform: translateY(-2px); } }
+    .g-opt.is-correct { background: var(--positive-container); border-color: var(--positive); color: var(--positive); animation: gPop 0.35s var(--ease-bounce); }
+    .g-opt.is-wrong { background: var(--error-container); border-color: var(--error); color: var(--error); }
+    .g-opt:disabled { cursor: default; }
+    .g-opt:disabled:not(.is-correct):not(.is-wrong) { opacity: 0.5; }
+    @keyframes gPop { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
+    .shake { animation: gShake 0.4s; }
+    @keyframes gShake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+    .g-feedback { display: grid; gap: var(--space-sm); min-height: 10px; }
+    .g-fb-ok { text-align: center; font-weight: 900; font-size: 1.15rem; color: var(--positive); display: flex; justify-content: center; align-items: center; gap: var(--space-sm); flex-wrap: wrap; }
+    .g-combo { background: #fff2d6; color: #b45309; border-radius: var(--rounded-full); padding: 2px 10px; font-size: 0.95rem; }
+    .g-fb-bad { text-align: center; font-weight: 800; color: var(--error); }
+    .g-fb-explain { background: var(--surface-container); border-radius: var(--rounded); padding: var(--space-sm) var(--space-md); font-size: 0.95rem; text-align: center; }
+    .g-next { width: 100%; min-height: 52px; font-size: 1.05rem; }
+    .g-timer { height: 8px; border-radius: 4px; background: var(--surface-container-high); overflow: hidden; }
+    #g-timer-fill { height: 100%; width: 100%; background: var(--tertiary); transition: width 0.1s linear; }
+    #g-timer-fill.is-low { background: var(--error); }
+    .g-float { position: absolute; top: 40%; left: 50%; transform: translateX(-50%); font-weight: 900; font-size: 1.8rem; color: var(--primary); pointer-events: none; animation: gFloat 0.9s ease-out forwards; direction: ltr; }
+    @keyframes gFloat { from { opacity: 1; transform: translate(-50%, 0); } to { opacity: 0; transform: translate(-50%, -60px); } }
+    .g-end { display: grid; gap: var(--space-md); justify-items: center; text-align: center; }
+    .g-end-emoji { font-size: 4rem; line-height: 1; }
+    .g-end-title { margin: 0; font-size: 1.45rem; font-weight: 900; }
+    .g-end-stars { font-size: 2.6rem; letter-spacing: 4px; color: var(--outline-variant); }
+    .g-end-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-sm); width: 100%; }
+    .g-end-stats div { background: var(--surface-container); border-radius: var(--rounded); padding: var(--space-sm); display: grid; }
+    .g-end-stats b { font-size: 1.25rem; }
+    .g-end-stats span { font-size: 0.78rem; color: var(--on-surface-variant); }
+    .g-unlock { background: var(--positive-container); color: var(--positive); font-weight: 800; border-radius: var(--rounded-full); padding: var(--space-xs) var(--space-md); }
+    .g-perfect { font-weight: 900; color: var(--positive); font-size: 1.1rem; }
+    .g-review { width: 100%; text-align: start; display: grid; gap: var(--space-sm); }
+    .g-review-item { background: var(--warning-container); border-radius: var(--rounded); padding: var(--space-sm) var(--space-md); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--space-sm); align-items: center; }
+    .g-review-item > span { font-weight: 800; text-align: left; }
+    .g-review-item > div { grid-column: 1 / -1; }
+    .g-end-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); justify-content: center; width: 100%; }
+    .g-end-actions .btn { flex: 1 1 140px; min-height: 50px; }
+    .g-confetti { position: fixed; top: -40px; z-index: 110; pointer-events: none; animation: gFall 2.4s ease-in forwards; }
+    @keyframes gFall { to { transform: translateY(110vh) rotate(540deg); opacity: 0.8; } }
+    @media (max-width: 640px) {
+      .station { grid-template-columns: 46px minmax(0, 1fr); gap: var(--space-sm); padding: var(--space-sm) var(--space-md); }
+      .station-emoji { width: 46px; height: 46px; font-size: 1.6rem; }
+      .station-side { grid-column: 2; justify-items: start; grid-auto-flow: column; gap: var(--space-sm); align-items: center; }
+      .track-link { margin-inline-start: calc(var(--space-md) + 21px); }
+      .g-stage { padding: var(--space-md) var(--space-sm); }
+    }
+
     /* Mobile layout */
     @media (max-width: 640px) {
       .page-grid {
@@ -985,6 +1104,7 @@
           <a href="#sec-grammar" class="btn btn-primary">01 · דקדוק</a>
           <a href="#sec-vocab" class="btn btn-secondary">02 · אוצר מילים</a>
           <a href="#sec-minitest" class="btn btn-soft">03 · מיני־מבחן</a>
+          <a href="#sec-game" class="btn btn-primary">04 · משחק 🚆</a>
         </nav>
       </div>
 
@@ -1550,11 +1670,52 @@
       </article>
     </section>
 
+    <!-- SECTION 04: GAME -->
+    <section id="sec-game" class="section-block">
+      <div class="section-head">
+        <span class="kicker">04 · משחק</span>
+        <h2 class="section-title">מסע הרכבת <em>ליפן</em> 🚆</h2>
+        <p class="prose-measure muted">
+          עולים על הרכבת ועוברים 6 תחנות. בכל תחנה 10 שאלות מהחומר של המבחן ו־3 לבבות. עוברים תחנה, אוספים כוכבים ופותחים את התחנה הבאה. תשובות ברצף נותנות בונוס 🔥
+        </p>
+      </div>
+      <div class="game-hero">
+        <div>
+          <h3>מוכנה לצאת לדרך, מיקה?</h3>
+          <p>כל תשובה נכונה = 100 נקודות, ורצף נותן עוד. אחרי כל שאלה שומעים את המשפט המלא באנגלית.</p>
+        </div>
+        <div id="game-stats" class="game-stats"></div>
+      </div>
+      <div id="game-map" class="game-map"></div>
+      <div style="text-align: center;">
+        <button type="button" class="btn btn-ghost btn-sm" onclick="resetGameProgress(this)">התחלת המסע מחדש</button>
+      </div>
+    </section>
+
     <button type="button" id="stop-fab" onclick="stopAllSpeech()" aria-label="עצירת השמעה">⏹ עצירה</button>
 
     <footer class="site-footer">
       מבוסס על מכתב צוות אנגלית ועל עמודי הספר וחוברת הדקדוק (כיתה ו׳ · יחידה 1). התרגילים כאן נועדו לחזרה ואינם שאלות המבחן.
     </footer>
+  </div>
+
+  <!-- Game screen (full screen) -->
+  <div id="game-overlay" hidden role="dialog" aria-modal="true" aria-label="משחק מסע הרכבת">
+    <div class="g-wrap">
+      <div class="g-top">
+        <button type="button" class="g-exit" onclick="exitGame()" aria-label="יציאה מהמשחק">✕</button>
+        <span id="g-station" class="g-station-name"></span>
+        <span id="g-hearts" class="g-hearts"></span>
+        <span id="g-score" class="g-score">0</span>
+      </div>
+      <div class="g-track" aria-hidden="true">
+        <div class="g-track-rail"></div>
+        <div id="g-track-fill" class="g-track-fill"></div>
+        <span id="g-train" class="g-train">🚆</span>
+        <span id="g-count" class="g-count"></span>
+      </div>
+      <div id="g-stage" class="g-stage"></div>
+    </div>
   </div>
 
   <script>
@@ -1912,6 +2073,90 @@
     ];
 
     // =========================================================================
+    // GAME DATA · "מסע הרכבת ליפן" (all items built from Unit 1 material)
+    // Each grammar item: [sentence with ___, correct answer, [wrong options], optional Hebrew hint]
+    // =========================================================================
+    const GAME_BE = [
+      [`I ___ happy.`, `am`, [`is`, `are`]],
+      [`She ___ my sister.`, `is`, [`am`, `are`]],
+      [`They ___ at the train station.`, `are`, [`is`, `am`]],
+      [`The train ___ comfortable.`, `is`, [`are`, `am`]],
+      [`We ___ ready for the trip.`, `are`, [`is`, `am`]],
+      [`Ben ___ hungry.`, `is`, [`are`, `am`]],
+      [`Dana and Noa ___ friends.`, `are`, [`is`, `am`]],
+      [`It ___ cold today.`, `is`, [`are`, `am`]],
+      [`You ___ clever.`, `are`, [`is`, `am`]],
+      [`My aunt ___ in Japan.`, `is`, [`are`, `am`]],
+      [`The mountains ___ beautiful.`, `are`, [`is`, `am`]],
+      [`I ___ not late.`, `am`, [`is`, `are`]],
+      [`___ you ready?`, `Are`, [`Is`, `Am`]],
+      [`___ the cat under the bed?`, `Is`, [`Are`, `Am`]],
+      [`___ Ben and Dana at school?`, `Are`, [`Is`, `Am`]],
+      [`He ___ not afraid.`, `is`, [`are`, `am`]],
+      [`The pizza ___ tasty.`, `is`, [`are`, `am`]],
+      [`My friends ___ glad.`, `are`, [`is`, `am`]]
+    ];
+
+    const GAME_HAVE = [
+      [`We ___ two tickets.`, `have`, [`has`]],
+      [`Ben ___ a small cat.`, `has`, [`have`]],
+      [`My aunt ___ a small dog.`, `has`, [`have`]],
+      [`They ___ a big team.`, `have`, [`has`]],
+      [`I ___ a message for you.`, `have`, [`has`]],
+      [`The town ___ a thousand people.`, `has`, [`have`]],
+      [`Noa ___ a red coat.`, `has`, [`have`]],
+      [`You ___ a nice bag.`, `have`, [`has`]],
+      [`Dana and Ben ___ the flu.`, `have`, [`has`]],
+      [`The building ___ an elevator.`, `has`, [`have`]],
+      [`Ben doesn't ___ a dog.`, `have`, [`has`]],
+      [`Does Dana ___ a phone?`, `have`, [`has`]],
+      [`___ you have a ticket?`, `Do`, [`Does`]],
+      [`___ Noa have a dog?`, `Does`, [`Do`]],
+      [`___ they have time?`, `Do`, [`Does`]],
+      [`___ the building have an elevator?`, `Does`, [`Do`]]
+    ];
+
+    const GAME_PS = [
+      [`She ___ (watch) TV every day.`, `watches`, [`watchs`, `watch`]],
+      [`The plane ___ (fly) to Japan.`, `flies`, [`flys`, `fly`]],
+      [`Ben ___ (play) twice a week.`, `plays`, [`plaies`, `play`]],
+      [`Noa ___ (take) a train every week.`, `takes`, [`takees`, `take`]],
+      [`He ___ (go) to school every day.`, `goes`, [`gos`, `go`]],
+      [`My aunt ___ (live) near a mountain.`, `lives`, [`livees`, `live`]],
+      [`Dana ___ (study) English every day.`, `studies`, [`studys`, `study`]],
+      [`Ben ___ (miss) the bus every morning.`, `misses`, [`misss`, `miss`]],
+      [`The train ___ (arrive) at nine.`, `arrives`, [`arrivees`, `arrive`]],
+      [`She ___ (catch) the train every day.`, `catches`, [`catchs`, `catch`]],
+      [`He ___ (collect) stamps.`, `collects`, [`collectes`, `collect`]],
+      [`Ben ___ (have) a cat.`, `has`, [`haves`, `have`]],
+      [`They ___ (play) every day.`, `play`, [`plays`, `plaies`]],
+      [`We ___ (take) pictures every week.`, `take`, [`takes`, `takees`]],
+      [`My friends ___ (go) to the park once a week.`, `go`, [`goes`, `gos`]],
+      [`She ___ (not / play) every day.`, `doesn't play`, [`don't play`, `doesn't plays`]],
+      [`They ___ (not / watch) TV every day.`, `don't watch`, [`doesn't watch`, `don't watches`]],
+      [`___ she study every day?`, `Does`, [`Do`, `Is`]],
+      [`___ they live in Japan?`, `Do`, [`Does`, `Are`]],
+      [`Does he ___ (go) to school?`, `go`, [`goes`, `gos`]]
+    ];
+
+    // Extra context sentences for the game (in addition to CONTEXT_QUESTIONS)
+    const GAME_CONTEXT_EXTRA = [
+      { s: `I am ___ of the big dog.`, ans: `afraid`, opts: [`afraid`, `famous`], he: `afraid = פוחד` },
+      { s: `Japan is a big ___ in the sea.`, ans: `island`, opts: [`island`, `pocket`], he: `island = אי` },
+      { s: `The ___ helps the sick boy.`, ans: `nurse`, opts: [`nurse`, `team`], he: `nurse = אחות` },
+      { s: `She is very ___. She knows a lot.`, ans: `clever`, opts: [`clever`, `full`], he: `clever = חכם` },
+      { s: `We need to ___ the train at eight.`, ans: `catch`, opts: [`catch`, `believe`], he: `catch (a train) = לתפוס (רכבת)` },
+      { s: `This is our stop. Let's ___ the train.`, ans: `get off`, opts: [`get off`, `get on`], he: `get off = לרדת` },
+      { s: `Oops! I made a ___ in the test.`, ans: `mistake`, opts: [`mistake`, `message`], he: `make a mistake = לטעות` },
+      { s: `He is very ___. Everybody knows him.`, ans: `famous`, opts: [`famous`, `afraid`], he: `famous = מפורסם` },
+      { s: `The weather is great. It is a ___ day for a trip.`, ans: `perfect`, opts: [`perfect`, `medical`], he: `perfect = מושלם` }
+    ];
+
+    function gameFull(sentence, answer) {
+      return sentence.replace(/___\s*(\([^)]*\)\s*)?/, answer + ` `).replace(/\s+([.?!])/g, `$1`).replace(/\s+/g, ` `).trim();
+    }
+
+    // =========================================================================
     // APPLICATION STATE (saved in this browser with localStorage)
     // =========================================================================
     let appState = {
@@ -1955,7 +2200,7 @@
     // =========================================================================
     // Pre-recorded natural English voice clips (generated with a neural TTS model).
     // Key = normalized text, value = file name inside ./audio/
-    const AUDIO_MAP = /*AUDIO_MAP_START*/{"i am happy. they are brothers. he is in tel aviv. is it cold today? yes, it is.": "9c462d6c9f.mp3", "i'm happy.": "be3f6c8deb.mp3", "they are brothers.": "e43626d405.mp3", "he is in tel aviv.": "74919ec44f.mp3", "i'm not late.": "6b3b176b9e.mp3", "she isn't hungry.": "5bd7b9d347.mp3", "they aren't ready.": "f6f8ffd2d2.mp3", "is it cold today? yes, it is.": "b1a95698ce.mp3", "are you ready? yes, i am. no, i'm not.": "a794ebafa1.mp3", "we have time. ben has a small cat. does the building have an elevator? yes, it does. ben doesn't have a dog.": "eb1acb2c78.mp3", "we have time.": "4d61ad4299.mp3", "ben has a small cat.": "0e393642a8.mp3", "does the building have an elevator? yes, it does. no, it doesn't.": "f66518fdb1.mp3", "ben doesn't have a dog.": "b91a284300.mp3", "they live in canada. he lives in canada. we study english every day. does she watch tv every day? yes, she does. she doesn't watch tv every day.": "c747f03851.mp3", "we study english every day.": "3bc1b2e201.mp3", "does she watch tv every day? yes, she does. no, she doesn't.": "43b861bf97.mp3", "she doesn't watch tv every day.": "1305a80221.mp3", "i am happy.": "dfbf06549d.mp3", "i'm not happy.": "2081ae99cc.mp3", "am i happy?": "da0d1ba89f.mp3", "he isn't in tel aviv.": "1618a1818f.mp3", "is he in tel aviv?": "56cd5b6b2a.mp3", "she is ready.": "c7bf093121.mp3", "she isn't ready.": "74d704ca8f.mp3", "is she ready?": "579bcbf952.mp3", "it is cold today.": "d5a793b6a5.mp3", "it isn't cold today.": "eb31e02f8d.mp3", "is it cold today?": "54c4e65e51.mp3", "you are hungry.": "434c02c06d.mp3", "you aren't hungry.": "29abc2d9b9.mp3", "are you hungry?": "fae0d9068e.mp3", "we are at school.": "216a94afcd.mp3", "we aren't at school.": "da11f27ad8.mp3", "are we at school?": "bbfe469a79.mp3", "they aren't brothers.": "5a28ed853c.mp3", "are they brothers?": "0cc26ce7d4.mp3", "live. he lives.": "ffee442453.mp3", "watch. he watches.": "063c0516c9.mp3", "go. he goes.": "94e56e87b3.mp3", "fly. he flies.": "788df680d9.mp3", "play. he plays.": "b9ac373555.mp3", "have. he has.": "58e75ef39c.mp3", "miss. he misses.": "d4d5784f53.mp3", "catch. he catches.": "08e3a7d00c.mp3", "study. he studies.": "5e40ea239b.mp3", "arrive. he arrives.": "69a7e523be.mp3", "kiss. he kisses.": "196884406b.mp3", "collect. he collects.": "98941c1a2a.mp3", "they're at school.": "08ff4b6df9.mp3", "is the cat under the bed?": "d72158e478.mp3", "no, i'm not.": "a51b7cb5a2.mp3", "dana has a big dog.": "c3cbcdd20f.mp3", "does ben have a cat?": "ea3387f764.mp3", "he doesn't have a dog.": "ffb87d74af.mp3", "watches": "2d6b6aad43.mp3", "flies": "995b570f44.mp3", "plays": "ed4018190d.mp3", "play": "a3b34c0871.mp3", "does he go to school every day? yes, he does.": "b5cc60efb3.mp3", "doesn't play": "46db6f4c2c.mp3", "afraid": "baacb61489.mp3", "anything": "f0e166dc34.mp3", "dear": "ff17bacf4c.mp3", "glad": "3ad10171fa.mp3", "hit": "f09328d495.mp3", "island": "3dbacfd76b.mp3", "leave": "6c374e7033.mp3", "love": "b5c0b187fe.mp3", "million": "bafd00e88d.mp3", "order": "70a17ffa72.mp3", "pick": "27cf1e3668.mp3", "popular": "5fa3852b08.mp3", "team": "f894427cc1.mp3", "about": "46b3931b99.mp3", "clever": "58b21a134b.mp3", "decide": "681647a719.mp3", "famous": "8d0b660470.mp3", "mountain": "ec6d9c8953.mp3", "nature": "405aaff660.mp3", "reason": "40bea8d637.mp3", "return": "e70c4df10e.mp3", "saw": "a07a8f8eab.mp3", "several": "c902a61794.mp3", "still": "df55340f75.mp3", "the cold": "b0291577d1.mp3", "thousand": "41b1df40c9.mp3", "take a picture": "1559609af7.mp3", "take a train": "eb496fc03b.mp3", "take something away": "b258175f3f.mp3", "take care!": "479ddb683b.mp3", "take something off": "807fa4a860.mp3", "arrive": "a2f26a443b.mp3", "catch (a train)": "b5ae038159.mp3", "comfortable": "ff52b9c1ee.mp3", "cost": "4e1566f079.mp3", "directly": "c674f043fc.mp3", "get off": "25c3ada138.mp3", "get on": "fc94b89254.mp3", "visitor": "127870930d.mp3", "welcome": "40be4e59b9.mp3", "against": "36a3839945.mp3", "all the time": "7a0c6efd49.mp3", "collect": "0788a6922b.mp3", "competition": "3190dbf13b.mp3", "could": "f044136648.mp3", "instead": "8dee491651.mp3", "mean": "b93db18857.mp3", "message": "78e731027d.mp3", "only": "6299ba2cbd.mp3", "perfect": "826ad6b033.mp3", "pocket": "9aa91f81de.mp3", "so": "b807023f87.mp3", "tasty": "eb0c28768b.mp3", "come home": "704e21f873.mp3", "date": "5fc7323119.mp3", "excellent": "7a3af604e5.mp3", "feel well": "be796a3c60.mp3", "get the flu": "421c32e158.mp3", "if": "39c8942e10.mp3", "invite": "f8f9a65ed8.mp3", "keep": "18ccf61d53.mp3", "make a mistake": "6ffa37a823.mp3", "really": "d2d92eb96f.mp3", "should": "55f195813a.mp3", "tell a story": "54399ff26a.mp3", "a while": "f079eb8f56.mp3", "almost": "5634275d69.mp3", "believe": "2d46f62865.mp3", "both": "f6cb3e8164.mp3", "full": "e9dc924f23.mp3", "get better": "111f4cab5c.mp3", "kiss": "4188679c1d.mp3", "medical": "7cbdd4e997.mp3", "miss": "de13fc4490.mp3", "much": "ef56b0b0dd.mp3", "nurse": "0701aa317d.mp3", "see": "1e8e42b87a.mp3", "sorry": "73cf0e3889.mp3", "you can pick a game to play.": "cc0f9bf2e9.mp3", "we order pizza at the restaurant.": "4bf89b0efd.mp3", "the town has about a thousand people.": "fcee1fed82.mp3", "the coat helps me in the cold.": "9b1205fe82.mp3", "it is hot. you can take your coat off.": "1f9ec48596.mp3", "bye, ben! take care! see you soon.": "8ef260b56d.mp3", "the train is here. we can get on now and start our trip.": "eb39fe5f92.mp3", "how much does the ticket cost?": "8ee5e752d4.mp3", "our team plays against their team.": "455a5c6167.mp3", "this pizza is tasty. it tastes good.": "12eb433f62.mp3", "we want to invite dana to the party.": "83aba002a7.mp3", "grandpa can tell a story about his trip to japan.": "b3489f02ac.mp3", "the cup is full of water.": "6d382586d3.mp3", "my brother is sick. i want him to get better soon.": "6e2d78613a.mp3", "noa lives in japan.": "b902d91115.mp3", "every week, she takes a train to visit her aunt.": "cfe1ce176c.mp3", "the train is comfortable.": "c63bca09bb.mp3", "her aunt lives near a mountain and has a small dog.": "b66472b9d7.mp3", "noa and her aunt love nature.": "f60c6cd2eb.mp3", "they take pictures of birds and eat tasty food together.": "95eb60391d.mp3", "where does noa live?": "fcde57d2df.mp3", "how often does noa take the train?": "0ed558a143.mp3", "does her aunt have a dog?": "191778fcce.mp3", "“comfortable” means:": "14cec18ecb.mp3", "where are ben and dana?": "aade035a09.mp3", "how many tickets do they have?": "42cd7af621.mp3", "when does the train arrive?": "2ad3ec56dd.mp3", "ben and dana are at the train station. they have two tickets for the train. the train arrives at nine o'clock.": "739d0fab11.mp3", "yes, it is.": "5fb2ba9ced.mp3", "are you ready?": "9e73efeca8.mp3", "yes, i am.": "1a47b9e93d.mp3", "does the building have an elevator?": "faaa3c08fd.mp3", "yes, it does.": "b4e550bcc8.mp3", "no, it doesn't.": "cd2e3fe808.mp3", "they live in canada.": "f3e9b4fd51.mp3", "he lives in canada.": "c2e2954116.mp3", "does she watch tv every day?": "fc0dda1138.mp3", "yes, she does.": "135f0d5074.mp3", "no, she doesn't.": "fffabf8ae3.mp3", "live.": "fbc077d4f4.mp3", "he lives.": "c1d4d77354.mp3", "watch.": "65acfa4b2a.mp3", "he watches.": "3090ed3281.mp3", "go.": "123a2b91ac.mp3", "he goes.": "358369bdf8.mp3", "fly.": "79e4e0404c.mp3", "he flies.": "7e5ccdd0bb.mp3", "play.": "1daa65a17b.mp3", "he plays.": "f00710e189.mp3", "have.": "1c7c6d46c5.mp3", "he has.": "74549a0d83.mp3", "miss.": "2a6567fe29.mp3", "he misses.": "6d953c3ad2.mp3", "catch.": "9260cfe28b.mp3", "he catches.": "be5b09e03e.mp3", "study.": "989f64789c.mp3", "he studies.": "bc580ac529.mp3", "arrive.": "eed8938160.mp3", "he arrives.": "2a6896fffc.mp3", "kiss.": "8325373464.mp3", "he kisses.": "edb3da9b4e.mp3", "collect.": "1dd2c8c6db.mp3", "he collects.": "16d1c5e511.mp3", "does he go to school every day?": "472b61bd7b.mp3", "yes, he does.": "39e07020a4.mp3", "it is hot.": "7459af449e.mp3", "you can take your coat off.": "cf76f916bf.mp3", "bye, ben!": "f3dfedbde2.mp3", "see you soon.": "5c96d81d71.mp3", "the train is here.": "c757751440.mp3", "we can get on now and start our trip.": "6fccab887f.mp3", "this pizza is tasty.": "435a7bc70b.mp3", "it tastes good.": "462b26186f.mp3", "my brother is sick.": "68ac539890.mp3", "i want him to get better soon.": "75297a4581.mp3", "ben and dana are at the train station.": "2fd2e1e511.mp3", "they have two tickets for the train.": "b298355f96.mp3", "the train arrives at nine o'clock.": "3b41a1b342.mp3"}/*AUDIO_MAP_END*/;
+    const AUDIO_MAP = /*AUDIO_MAP_START*/{"i am happy. they are brothers. he is in tel aviv. is it cold today? yes, it is.": "9c462d6c9f.mp3", "i'm happy.": "be3f6c8deb.mp3", "they are brothers.": "e43626d405.mp3", "he is in tel aviv.": "74919ec44f.mp3", "i'm not late.": "6b3b176b9e.mp3", "she isn't hungry.": "5bd7b9d347.mp3", "they aren't ready.": "f6f8ffd2d2.mp3", "is it cold today? yes, it is.": "b1a95698ce.mp3", "are you ready? yes, i am. no, i'm not.": "a794ebafa1.mp3", "we have time. ben has a small cat. does the building have an elevator? yes, it does. ben doesn't have a dog.": "eb1acb2c78.mp3", "we have time.": "4d61ad4299.mp3", "ben has a small cat.": "0e393642a8.mp3", "does the building have an elevator? yes, it does. no, it doesn't.": "f66518fdb1.mp3", "ben doesn't have a dog.": "b91a284300.mp3", "they live in canada. he lives in canada. we study english every day. does she watch tv every day? yes, she does. she doesn't watch tv every day.": "c747f03851.mp3", "we study english every day.": "3bc1b2e201.mp3", "does she watch tv every day? yes, she does. no, she doesn't.": "43b861bf97.mp3", "she doesn't watch tv every day.": "1305a80221.mp3", "i am happy.": "dfbf06549d.mp3", "i'm not happy.": "2081ae99cc.mp3", "am i happy?": "da0d1ba89f.mp3", "he isn't in tel aviv.": "1618a1818f.mp3", "is he in tel aviv?": "56cd5b6b2a.mp3", "she is ready.": "c7bf093121.mp3", "she isn't ready.": "74d704ca8f.mp3", "is she ready?": "579bcbf952.mp3", "it is cold today.": "d5a793b6a5.mp3", "it isn't cold today.": "eb31e02f8d.mp3", "is it cold today?": "54c4e65e51.mp3", "you are hungry.": "434c02c06d.mp3", "you aren't hungry.": "29abc2d9b9.mp3", "are you hungry?": "fae0d9068e.mp3", "we are at school.": "216a94afcd.mp3", "we aren't at school.": "da11f27ad8.mp3", "are we at school?": "bbfe469a79.mp3", "they aren't brothers.": "5a28ed853c.mp3", "are they brothers?": "0cc26ce7d4.mp3", "live. he lives.": "ffee442453.mp3", "watch. he watches.": "063c0516c9.mp3", "go. he goes.": "94e56e87b3.mp3", "fly. he flies.": "788df680d9.mp3", "play. he plays.": "b9ac373555.mp3", "have. he has.": "58e75ef39c.mp3", "miss. he misses.": "d4d5784f53.mp3", "catch. he catches.": "08e3a7d00c.mp3", "study. he studies.": "5e40ea239b.mp3", "arrive. he arrives.": "69a7e523be.mp3", "kiss. he kisses.": "196884406b.mp3", "collect. he collects.": "98941c1a2a.mp3", "they're at school.": "08ff4b6df9.mp3", "is the cat under the bed?": "d72158e478.mp3", "no, i'm not.": "a51b7cb5a2.mp3", "dana has a big dog.": "c3cbcdd20f.mp3", "does ben have a cat?": "ea3387f764.mp3", "he doesn't have a dog.": "ffb87d74af.mp3", "watches": "2d6b6aad43.mp3", "flies": "995b570f44.mp3", "plays": "ed4018190d.mp3", "play": "a3b34c0871.mp3", "does he go to school every day? yes, he does.": "b5cc60efb3.mp3", "doesn't play": "46db6f4c2c.mp3", "afraid": "baacb61489.mp3", "anything": "f0e166dc34.mp3", "dear": "ff17bacf4c.mp3", "glad": "3ad10171fa.mp3", "hit": "f09328d495.mp3", "island": "3dbacfd76b.mp3", "leave": "6c374e7033.mp3", "love": "b5c0b187fe.mp3", "million": "bafd00e88d.mp3", "order": "70a17ffa72.mp3", "pick": "27cf1e3668.mp3", "popular": "5fa3852b08.mp3", "team": "f894427cc1.mp3", "about": "46b3931b99.mp3", "clever": "58b21a134b.mp3", "decide": "681647a719.mp3", "famous": "8d0b660470.mp3", "mountain": "ec6d9c8953.mp3", "nature": "405aaff660.mp3", "reason": "40bea8d637.mp3", "return": "e70c4df10e.mp3", "saw": "a07a8f8eab.mp3", "several": "c902a61794.mp3", "still": "df55340f75.mp3", "the cold": "b0291577d1.mp3", "thousand": "41b1df40c9.mp3", "take a picture": "1559609af7.mp3", "take a train": "eb496fc03b.mp3", "take something away": "b258175f3f.mp3", "take care!": "479ddb683b.mp3", "take something off": "807fa4a860.mp3", "arrive": "a2f26a443b.mp3", "catch (a train)": "b5ae038159.mp3", "comfortable": "ff52b9c1ee.mp3", "cost": "4e1566f079.mp3", "directly": "c674f043fc.mp3", "get off": "25c3ada138.mp3", "get on": "fc94b89254.mp3", "visitor": "127870930d.mp3", "welcome": "40be4e59b9.mp3", "against": "36a3839945.mp3", "all the time": "7a0c6efd49.mp3", "collect": "0788a6922b.mp3", "competition": "3190dbf13b.mp3", "could": "f044136648.mp3", "instead": "8dee491651.mp3", "mean": "b93db18857.mp3", "message": "78e731027d.mp3", "only": "6299ba2cbd.mp3", "perfect": "826ad6b033.mp3", "pocket": "9aa91f81de.mp3", "so": "b807023f87.mp3", "tasty": "eb0c28768b.mp3", "come home": "704e21f873.mp3", "date": "5fc7323119.mp3", "excellent": "7a3af604e5.mp3", "feel well": "be796a3c60.mp3", "get the flu": "421c32e158.mp3", "if": "39c8942e10.mp3", "invite": "f8f9a65ed8.mp3", "keep": "18ccf61d53.mp3", "make a mistake": "6ffa37a823.mp3", "really": "d2d92eb96f.mp3", "should": "55f195813a.mp3", "tell a story": "54399ff26a.mp3", "a while": "f079eb8f56.mp3", "almost": "5634275d69.mp3", "believe": "2d46f62865.mp3", "both": "f6cb3e8164.mp3", "full": "e9dc924f23.mp3", "get better": "111f4cab5c.mp3", "kiss": "4188679c1d.mp3", "medical": "7cbdd4e997.mp3", "miss": "de13fc4490.mp3", "much": "ef56b0b0dd.mp3", "nurse": "0701aa317d.mp3", "see": "1e8e42b87a.mp3", "sorry": "73cf0e3889.mp3", "you can pick a game to play.": "cc0f9bf2e9.mp3", "we order pizza at the restaurant.": "4bf89b0efd.mp3", "the town has about a thousand people.": "fcee1fed82.mp3", "the coat helps me in the cold.": "9b1205fe82.mp3", "it is hot. you can take your coat off.": "1f9ec48596.mp3", "bye, ben! take care! see you soon.": "8ef260b56d.mp3", "the train is here. we can get on now and start our trip.": "eb39fe5f92.mp3", "how much does the ticket cost?": "8ee5e752d4.mp3", "our team plays against their team.": "455a5c6167.mp3", "this pizza is tasty. it tastes good.": "12eb433f62.mp3", "we want to invite dana to the party.": "83aba002a7.mp3", "grandpa can tell a story about his trip to japan.": "b3489f02ac.mp3", "the cup is full of water.": "6d382586d3.mp3", "my brother is sick. i want him to get better soon.": "6e2d78613a.mp3", "noa lives in japan.": "b902d91115.mp3", "every week, she takes a train to visit her aunt.": "cfe1ce176c.mp3", "the train is comfortable.": "c63bca09bb.mp3", "her aunt lives near a mountain and has a small dog.": "b66472b9d7.mp3", "noa and her aunt love nature.": "f60c6cd2eb.mp3", "they take pictures of birds and eat tasty food together.": "95eb60391d.mp3", "where does noa live?": "fcde57d2df.mp3", "how often does noa take the train?": "0ed558a143.mp3", "does her aunt have a dog?": "191778fcce.mp3", "“comfortable” means:": "14cec18ecb.mp3", "where are ben and dana?": "aade035a09.mp3", "how many tickets do they have?": "42cd7af621.mp3", "when does the train arrive?": "2ad3ec56dd.mp3", "ben and dana are at the train station. they have two tickets for the train. the train arrives at nine o'clock.": "739d0fab11.mp3", "yes, it is.": "5fb2ba9ced.mp3", "are you ready?": "9e73efeca8.mp3", "yes, i am.": "1a47b9e93d.mp3", "does the building have an elevator?": "faaa3c08fd.mp3", "yes, it does.": "b4e550bcc8.mp3", "no, it doesn't.": "cd2e3fe808.mp3", "they live in canada.": "f3e9b4fd51.mp3", "he lives in canada.": "c2e2954116.mp3", "does she watch tv every day?": "fc0dda1138.mp3", "yes, she does.": "135f0d5074.mp3", "no, she doesn't.": "fffabf8ae3.mp3", "live.": "fbc077d4f4.mp3", "he lives.": "c1d4d77354.mp3", "watch.": "65acfa4b2a.mp3", "he watches.": "3090ed3281.mp3", "go.": "123a2b91ac.mp3", "he goes.": "358369bdf8.mp3", "fly.": "79e4e0404c.mp3", "he flies.": "7e5ccdd0bb.mp3", "play.": "1daa65a17b.mp3", "he plays.": "f00710e189.mp3", "have.": "1c7c6d46c5.mp3", "he has.": "74549a0d83.mp3", "miss.": "2a6567fe29.mp3", "he misses.": "6d953c3ad2.mp3", "catch.": "9260cfe28b.mp3", "he catches.": "be5b09e03e.mp3", "study.": "989f64789c.mp3", "he studies.": "bc580ac529.mp3", "arrive.": "eed8938160.mp3", "he arrives.": "2a6896fffc.mp3", "kiss.": "8325373464.mp3", "he kisses.": "edb3da9b4e.mp3", "collect.": "1dd2c8c6db.mp3", "he collects.": "16d1c5e511.mp3", "does he go to school every day?": "472b61bd7b.mp3", "yes, he does.": "39e07020a4.mp3", "it is hot.": "7459af449e.mp3", "you can take your coat off.": "cf76f916bf.mp3", "bye, ben!": "f3dfedbde2.mp3", "see you soon.": "5c96d81d71.mp3", "the train is here.": "c757751440.mp3", "we can get on now and start our trip.": "6fccab887f.mp3", "this pizza is tasty.": "435a7bc70b.mp3", "it tastes good.": "462b26186f.mp3", "my brother is sick.": "68ac539890.mp3", "i want him to get better soon.": "75297a4581.mp3", "ben and dana are at the train station.": "2fd2e1e511.mp3", "they have two tickets for the train.": "b298355f96.mp3", "the train arrives at nine o'clock.": "3b41a1b342.mp3", "she is my sister.": "cfc1d52e59.mp3", "they are at the train station.": "665eabe8b9.mp3", "we are ready for the trip.": "0b1a6556e3.mp3", "ben is hungry.": "8cb8484fd2.mp3", "dana and noa are friends.": "c77c3a424c.mp3", "you are clever.": "49989efa19.mp3", "my aunt is in japan.": "b6d5395a94.mp3", "the mountains are beautiful.": "6bd315c221.mp3", "i am not late.": "7d5a30625b.mp3", "are ben and dana at school?": "f6f14dee4e.mp3", "he is not afraid.": "f17543ba9e.mp3", "the pizza is tasty.": "9427b40dd9.mp3", "my friends are glad.": "92f2a693e5.mp3", "we have two tickets.": "13a3e01bef.mp3", "my aunt has a small dog.": "60123bbbec.mp3", "they have a big team.": "325b048110.mp3", "i have a message for you.": "cb6528da9e.mp3", "the town has a thousand people.": "aac13271d9.mp3", "noa has a red coat.": "3679a5e84e.mp3", "you have a nice bag.": "6f3f54e777.mp3", "dana and ben have the flu.": "256ec4e5e4.mp3", "the building has an elevator.": "1942798f42.mp3", "does dana have a phone?": "686acee727.mp3", "do you have a ticket?": "c674b05290.mp3", "does noa have a dog?": "9eff3697cd.mp3", "do they have time?": "efda3c63ad.mp3", "she watches tv every day.": "dabad02f8c.mp3", "the plane flies to japan.": "e03e331c11.mp3", "ben plays twice a week.": "1985515468.mp3", "noa takes a train every week.": "d53c2e4b24.mp3", "he goes to school every day.": "26dc99bb61.mp3", "my aunt lives near a mountain.": "a77ad1b17a.mp3", "dana studies english every day.": "37d62a0766.mp3", "ben misses the bus every morning.": "6a4e9849fa.mp3", "the train arrives at nine.": "a6b9f6975d.mp3", "she catches the train every day.": "2750d117a9.mp3", "he collects stamps.": "0bfe8b11a1.mp3", "ben has a cat.": "41be107419.mp3", "they play every day.": "ccd5ecb3b0.mp3", "we take pictures every week.": "9fe71a16dd.mp3", "my friends go to the park once a week.": "ecd4c414da.mp3", "she doesn't play every day.": "b760236f88.mp3", "they don't watch tv every day.": "2b98e2b2d0.mp3", "does she study every day?": "892b50b84e.mp3", "do they live in japan?": "a46b9e7c1f.mp3", "does he go to school?": "60c52507ff.mp3", "i am afraid of the big dog.": "1763012244.mp3", "japan is a big island in the sea.": "4b647bc0b7.mp3", "the nurse helps the sick boy.": "ddfac44448.mp3", "she is very clever. she knows a lot.": "11f0267d4b.mp3", "we need to catch the train at eight.": "7ba2b336bf.mp3", "this is our stop. let's get off the train.": "54b672baa0.mp3", "oops! i made a mistake in the test.": "05a2e1ec7c.mp3", "he is very famous. everybody knows him.": "086241c351.mp3", "the weather is great. it is a perfect day for a trip.": "fe8298b480.mp3"}/*AUDIO_MAP_END*/;
     const audioPlayer = new Audio();
     audioPlayer.preload = `auto`;
     let audioQueueToken = 0;
@@ -3113,6 +3358,423 @@
       saveState();
     }
 
+
+    // =========================================================================
+    // GAME ENGINE
+    // =========================================================================
+    const GAME_STATIONS = [
+      { id: `s1`, emoji: `🗼`, city: `טוקיו`, title: `מה הפירוש?`, desc: `רואים ושומעים מילה באנגלית ובוחרים את הפירוש בעברית`, count: 10 },
+      { id: `s2`, emoji: `🎧`, city: `קיוטו`, title: `אוזן חדה`, desc: `שומעים מילה ובוחרים איך היא כתובה באנגלית`, count: 10 },
+      { id: `s3`, emoji: `🏯`, city: `אוסקה`, title: `am / is / are · has / have`, desc: `משלימים את המשפט בפועל הנכון`, count: 10 },
+      { id: `s4`, emoji: `🗻`, city: `הר פוג׳י`, title: `Present Simple`, desc: `בוחרים את צורת הפועל הנכונה (s, es, ies)`, count: 10 },
+      { id: `s5`, emoji: `🦌`, city: `נארה`, title: `מה מתאים למשפט?`, desc: `בוחרים את המילה שמתאימה להקשר`, count: 10 },
+      { id: `s6`, emoji: `🏆`, city: `התחנה האחרונה`, title: `אתגר הסיום`, desc: `ערבוב של הכל, עם שעון! 12 שניות לכל שאלה`, count: 15, timer: 12 }
+    ];
+
+    let game = null; // the running round
+
+    function gameState() {
+      if (!appState.game || typeof appState.game !== `object`) appState.game = {};
+      const g = appState.game;
+      if (!g.stars) g.stars = {};
+      if (!g.best) g.best = {};
+      if (typeof g.totalScore !== `number`) g.totalScore = 0;
+      if (typeof g.unlocked !== `number`) g.unlocked = 1;
+      return g;
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+    function pick(arr, n) { return shuffle(arr).slice(0, n); }
+
+    function grammarExplain(ans, sentence) {
+      const a = ans.toLowerCase();
+      if (a === `am`) return `עם I משתמשים ב־am.`;
+      if (a === `is`) return `נושא ביחיד (he / she / it, או שם של אחד) ← is.`;
+      if (a === `are`) return `רבים או you ← are.`;
+      if (a === `has`) return `he / she / it או שם של אחד ← has.`;
+      if (a === `have` && /doesn't|does /i.test(sentence)) return `אחרי does / doesn't תמיד have.`;
+      if (a === `have`) return `I / you / we / they או רבים ← have.`;
+      if (a === `do`) return `שאלה עם I / you / we / they ← Do.`;
+      if (a === `does`) return `שאלה עם he / she / it או שם של אחד ← Does.`;
+      if (a === `doesn't play`) return `שלילה עם she ← doesn't, והפועל בצורת בסיס.`;
+      if (a === `don't watch`) return `שלילה עם they ← don't, והפועל בצורת בסיס.`;
+      if (/ies$/.test(a)) return `עיצור לפני y ← מחליפים ב־ies.`;
+      if (/(ches|shes|sses|xes|oes|zes)$/.test(a)) return `סיומת s / ch / sh / x / o ← מוסיפים es.`;
+      if (/s$/.test(a)) return `he / she / it ← מוסיפים s לפועל.`;
+      return /does|do /i.test(sentence) ? `אחרי Do / Does הפועל בצורת בסיס.` : `רבים (they / we / חברים) ← הפועל בצורת בסיס.`;
+    }
+
+    // ----- Question builders -----
+    function qVocabMeaning(word) {
+      const others = VOCAB_WORDS.filter(w => w.id !== word.id && w.he !== word.he);
+      const samePart = others.filter(w => w.part === word.part);
+      const distract = pick(samePart.length >= 3 ? samePart : others, 3);
+      return {
+        kind: `vocab`, big: word.en, speakFirst: word.en,
+        promptHe: `מה הפירוש של המילה?`,
+        options: shuffle([word.he, ...distract.map(d => d.he)]), answer: word.he,
+        after: null, explain: `${word.en} = ${word.he}`, ltrOptions: false
+      };
+    }
+
+    function qListen(word) {
+      const others = VOCAB_WORDS.filter(w => w.id !== word.id && !/…|\(/.test(w.en));
+      const distract = pick(others, 3);
+      return {
+        kind: `listen`, big: `🎧`, speakFirst: word.en,
+        promptHe: `הקשיבי: איזו מילה שמעת?`,
+        options: shuffle([word.en, ...distract.map(d => d.en)]), answer: word.en,
+        after: null, explain: `${word.en} = ${word.he}`, ltrOptions: true
+      };
+    }
+
+    function qGrammar(item) {
+      const [sentence, ans, wrong] = item;
+      return {
+        kind: `grammar`, sentence, promptHe: `בחרי את המילה שחסרה:`,
+        options: shuffle([ans, ...wrong]), answer: ans,
+        after: gameFull(sentence, ans), explain: grammarExplain(ans, sentence), ltrOptions: true
+      };
+    }
+
+    function qContext(c) {
+      return {
+        kind: `context`, sentence: c.s, promptHe: `איזו מילה מתאימה למשפט?`,
+        options: shuffle(c.opts), answer: c.ans,
+        after: c.speak || gameFull(c.s, c.ans), explain: c.he, ltrOptions: true
+      };
+    }
+
+    function contextPool() {
+      const fromSite = CONTEXT_QUESTIONS.map(c => ({
+        s: c.sentence.replace(/\s*\([^)]*\)/, ` ___`).replace(/\s+([.?!])/g, `$1`).replace(/___(\S)/, `___ $1`),
+        ans: c.ans, opts: c.opts, he: c.explain.replace(/\.$/, ``), speak: c.speak
+      }));
+      return [...fromSite, ...GAME_CONTEXT_EXTRA];
+    }
+
+    function buildRound(stationId) {
+      const st = GAME_STATIONS.find(s => s.id === stationId);
+      let qs = [];
+      if (stationId === `s1`) qs = pick(VOCAB_WORDS, st.count).map(qVocabMeaning);
+      if (stationId === `s2`) qs = pick(VOCAB_WORDS.filter(w => !/…|\(/.test(w.en)), st.count).map(qListen);
+      if (stationId === `s3`) qs = [...pick(GAME_BE, 5), ...pick(GAME_HAVE, 5)].map(qGrammar);
+      if (stationId === `s4`) qs = pick(GAME_PS, st.count).map(qGrammar);
+      if (stationId === `s5`) qs = pick(contextPool(), st.count).map(qContext);
+      if (stationId === `s6`) {
+        qs = [
+          ...pick(VOCAB_WORDS, 3).map(qVocabMeaning),
+          ...pick(VOCAB_WORDS, 2).map(qListen),
+          ...pick(GAME_BE, 2).map(qGrammar),
+          ...pick(GAME_HAVE, 2).map(qGrammar),
+          ...pick(GAME_PS, 3).map(qGrammar),
+          ...pick(contextPool(), 3).map(qContext)
+        ];
+      }
+      return shuffle(qs);
+    }
+
+    // ----- Map (station list) -----
+    function renderGameMap() {
+      const box = document.getElementById(`game-map`);
+      if (!box) return;
+      const g = gameState();
+      const totalStars = Object.values(g.stars).reduce((a, b) => a + b, 0);
+      const maxStars = GAME_STATIONS.length * 3;
+      const st = document.getElementById(`game-stats`);
+      if (st) st.innerHTML = `
+        <div class="g-stat"><span class="g-stat-num">⭐ ${totalStars}<small>/${maxStars}</small></span><span class="g-stat-lbl">כוכבים</span></div>
+        <div class="g-stat"><span class="g-stat-num">${g.totalScore.toLocaleString(`en-US`)}</span><span class="g-stat-lbl">נקודות שנאספו</span></div>
+        <div class="g-stat"><span class="g-stat-num">${Math.min(g.unlocked, GAME_STATIONS.length)}/${GAME_STATIONS.length}</span><span class="g-stat-lbl">תחנות פתוחות</span></div>`;
+
+      box.innerHTML = GAME_STATIONS.map((s, i) => {
+        const locked = i + 1 > g.unlocked;
+        const stars = g.stars[s.id] || 0;
+        const best = g.best[s.id];
+        const starsHtml = [1, 2, 3].map(n => `<span class="${n <= stars ? `on` : ``}">★</span>`).join(``);
+        return `<button type="button" class="station ${locked ? `is-locked` : ``} ${stars ? `is-done` : ``}" ${locked ? `disabled` : ``} onclick="startGame('${s.id}')">
+          <span class="station-emoji">${locked ? `🔒` : s.emoji}</span>
+          <span class="station-body">
+            <span class="station-city">תחנה ${i + 1} · ${s.city}</span>
+            <span class="station-title">${s.title}</span>
+            <span class="station-desc">${locked ? `פותחים אחרי שעוברים את התחנה הקודמת` : s.desc}</span>
+          </span>
+          <span class="station-side">
+            <span class="station-stars">${starsHtml}</span>
+            ${best ? `<span class="station-best">שיא: ${best}</span>` : ``}
+          </span>
+        </button>`;
+      }).join(`<div class="track-link" aria-hidden="true"></div>`);
+    }
+
+    // ----- Running a round -----
+    function startGame(stationId) {
+      stopAllSpeech();
+      const st = GAME_STATIONS.find(s => s.id === stationId);
+      game = {
+        station: st, qs: buildRound(stationId), i: 0, hearts: 3, score: 0, streak: 0, bestStreak: 0,
+        correct: 0, mistakes: [], answered: false, timer: null, timeLeft: 0
+      };
+      const ov = document.getElementById(`game-overlay`);
+      ov.hidden = false;
+      document.body.classList.add(`game-open`);
+      renderGameQuestion();
+    }
+
+    function exitGame() {
+      clearInterval(game && game.timer);
+      stopAllSpeech();
+      game = null;
+      document.getElementById(`game-overlay`).hidden = true;
+      document.body.classList.remove(`game-open`);
+      renderGameMap();
+    }
+
+    function heartsHtml(n) {
+      return [0, 1, 2].map(i => `<span class="${i < n ? `` : `lost`}">❤️</span>`).join(``);
+    }
+
+    function renderGameHeader() {
+      const g = game;
+      const pct = Math.round((g.i / g.qs.length) * 100);
+      document.getElementById(`g-station`).textContent = `${g.station.emoji} ${g.station.city}`;
+      document.getElementById(`g-hearts`).innerHTML = heartsHtml(g.hearts);
+      document.getElementById(`g-score`).textContent = g.score.toLocaleString(`en-US`);
+      document.getElementById(`g-track-fill`).style.width = `${pct}%`;
+      document.getElementById(`g-train`).style.insetInlineStart = `calc(${pct}% - ${(pct * 0.34).toFixed(1)}px)`;
+      document.getElementById(`g-count`).textContent = `${Math.min(g.i + 1, g.qs.length)} / ${g.qs.length}`;
+    }
+
+    function renderGameQuestion() {
+      const g = game;
+      clearInterval(g.timer);
+      g.answered = false;
+      renderGameHeader();
+      const q = g.qs[g.i];
+      const stage = document.getElementById(`g-stage`);
+      let main = ``;
+      if (q.kind === `vocab`) {
+        main = `<div class="g-big" dir="ltr">${q.big}</div>
+          <button type="button" class="btn-audio" onclick="speakText(\`${q.speakFirst}\`, this)">🔊 שמעי שוב</button>`;
+      } else if (q.kind === `listen`) {
+        main = `<button type="button" class="g-listen-btn" onclick="speakText(\`${q.speakFirst}\`, this)" aria-label="השמע שוב">🔊</button>
+          <div class="muted" style="font-size:0.9rem;">לחצי על הרמקול כדי לשמוע שוב</div>`;
+      } else {
+        main = `<div class="g-sentence" dir="ltr">${q.sentence.replace(`___`, `<span class="g-blank">____</span>`)}</div>`;
+      }
+      const longOpts = q.options.some(o => o.length > 14);
+      stage.innerHTML = `
+        <div class="g-prompt">${q.promptHe}</div>
+        <div class="g-main">${main}</div>
+        ${g.station.timer ? `<div class="g-timer"><div id="g-timer-fill"></div></div>` : ``}
+        <div class="g-options ${longOpts ? `is-long` : ``}">
+          ${q.options.map((o, idx) => `<button type="button" class="g-opt" data-idx="${idx}" ${q.ltrOptions ? `dir="ltr"` : ``} onclick="answerGame(${idx})">${o}</button>`).join(``)}
+        </div>
+        <div id="g-feedback" class="g-feedback" aria-live="polite"></div>`;
+      if (q.speakFirst) setTimeout(() => { if (game && game.qs[game.i] === q) speakText(q.speakFirst, null); }, 250);
+      if (g.station.timer) startQuestionTimer(g.station.timer);
+    }
+
+    function startQuestionTimer(seconds) {
+      const g = game;
+      g.timeLeft = seconds * 10;
+      const total = g.timeLeft;
+      g.timer = setInterval(() => {
+        if (!game || game.answered) { clearInterval(g.timer); return; }
+        g.timeLeft -= 1;
+        const fill = document.getElementById(`g-timer-fill`);
+        if (fill) {
+          fill.style.width = `${Math.max(0, (g.timeLeft / total) * 100)}%`;
+          fill.classList.toggle(`is-low`, g.timeLeft < total * 0.3);
+        }
+        if (g.timeLeft <= 0) {
+          clearInterval(g.timer);
+          answerGame(-1);
+        }
+      }, 100);
+    }
+
+    function answerGame(idx) {
+      const g = game;
+      if (!g || g.answered) return;
+      g.answered = true;
+      clearInterval(g.timer);
+      const q = g.qs[g.i];
+      const chosen = idx >= 0 ? q.options[idx] : null;
+      const ok = chosen === q.answer;
+      const btns = document.querySelectorAll(`.g-opt`);
+      btns.forEach(b => {
+        b.disabled = true;
+        const val = q.options[+b.dataset.idx];
+        if (val === q.answer) b.classList.add(`is-correct`);
+        else if (+b.dataset.idx === idx) b.classList.add(`is-wrong`);
+      });
+      const fb = document.getElementById(`g-feedback`);
+      const blank = document.querySelector(`.g-blank`);
+      if (blank) { blank.textContent = q.answer; blank.classList.add(ok ? `ok` : `bad`); }
+
+      if (ok) {
+        g.streak += 1;
+        g.bestStreak = Math.max(g.bestStreak, g.streak);
+        g.correct += 1;
+        const bonus = Math.min(g.streak - 1, 5) * 20;
+        const timeBonus = g.station.timer ? Math.round(g.timeLeft / 2) : 0;
+        const gained = 100 + bonus + timeBonus;
+        g.score += gained;
+        playFeedbackTone(true);
+        const cheers = [`מעולה!`, `יופי!`, `כל הכבוד!`, `נכון!`, `מדהים!`, `בול!`];
+        fb.innerHTML = `<div class="g-fb-ok">✓ ${cheers[Math.floor(Math.random() * cheers.length)]} <b dir="ltr">+${gained}</b>
+          ${g.streak >= 3 ? `<span class="g-combo">🔥 ${g.streak} ברצף!</span>` : ``}</div>`;
+        floatPoints(`+${gained}`);
+      } else {
+        g.streak = 0;
+        g.hearts -= 1;
+        g.mistakes.push(q);
+        playFeedbackTone(false);
+        const stage = document.getElementById(`g-stage`);
+        stage.classList.remove(`shake`); void stage.offsetWidth; stage.classList.add(`shake`);
+        fb.innerHTML = `<div class="g-fb-bad">${idx < 0 ? `⏰ נגמר הזמן!` : `✗ לא נכון.`} התשובה: <b dir="ltr">${q.answer}</b></div>
+          <div class="g-fb-explain">💡 ${q.explain}</div>`;
+      }
+      renderGameHeader();
+      if (q.after) speakText(q.after, null);
+      else if (!ok && q.kind === `listen`) speakText(q.answer, null);
+
+      const last = g.i >= g.qs.length - 1 || g.hearts <= 0;
+      fb.insertAdjacentHTML(`beforeend`, `<button type="button" class="btn btn-primary g-next" onclick="nextGameQuestion()">${last ? `לתוצאות 🏁` : `הבא ➜`}</button>`);
+      if (ok && !last) {
+        g.autoNext = setTimeout(() => { if (game === g && g.answered) nextGameQuestion(); }, q.after ? 1900 : 1100);
+      }
+    }
+
+    function floatPoints(text) {
+      const el = document.createElement(`div`);
+      el.className = `g-float`;
+      el.textContent = text;
+      document.getElementById(`g-stage`).appendChild(el);
+      setTimeout(() => el.remove(), 900);
+    }
+
+    function nextGameQuestion() {
+      const g = game;
+      if (!g) return;
+      clearTimeout(g.autoNext);
+      if (g.hearts <= 0 || g.i >= g.qs.length - 1) { finishGame(); return; }
+      g.i += 1;
+      renderGameQuestion();
+    }
+
+    function finishGame() {
+      const g = game;
+      clearInterval(g.timer);
+      const passed = g.hearts > 0;
+      const stars = passed ? g.hearts : 0;
+      const gs = gameState();
+      const idx = GAME_STATIONS.findIndex(s => s.id === g.station.id);
+      let newUnlock = false;
+      gs.totalScore += g.score;
+      if (passed) {
+        gs.stars[g.station.id] = Math.max(gs.stars[g.station.id] || 0, stars);
+        if (gs.unlocked < idx + 2 && idx + 1 < GAME_STATIONS.length) { gs.unlocked = idx + 2; newUnlock = true; }
+      }
+      const newBest = !gs.best[g.station.id] || g.score > gs.best[g.station.id];
+      if (newBest && g.score > 0) gs.best[g.station.id] = g.score;
+      saveState();
+
+      g.i = g.qs.length;
+      renderGameHeader();
+      const next = GAME_STATIONS[idx + 1];
+      const stage = document.getElementById(`g-stage`);
+      const starsHtml = [1, 2, 3].map(n => `<span class="${n <= stars ? `on` : ``}">★</span>`).join(``);
+      const mistakesHtml = g.mistakes.length
+        ? `<div class="g-review"><strong>בואי נחזור על הטעויות:</strong>
+            ${g.mistakes.map(m => {
+              const said = m.after || m.answer;
+              return `<div class="g-review-item">
+                <span dir="ltr">${m.after ? m.after : (m.kind === `vocab` ? `${m.big} = ${m.answer}` : m.answer)}</span>
+                <button type="button" class="btn-audio btn-audio-mini" onclick="speakText(\`${m.kind === `vocab` ? m.big : said}\`, this)">🔊</button>
+                <div class="muted" style="font-size:0.85rem;">${m.explain}</div>
+              </div>`;
+            }).join(``)}
+          </div>`
+        : `<div class="g-perfect">אפס טעויות! 🎯</div>`;
+
+      stage.classList.remove(`shake`);
+      stage.innerHTML = `
+        <div class="g-end">
+          <div class="g-end-emoji">${passed ? (stars === 3 ? `🏆` : `🎉`) : `🚧`}</div>
+          <h3 class="g-end-title">${passed ? (idx === GAME_STATIONS.length - 1 ? `הגעת ליעד! סיימת את כל המסע!` : `עברת את תחנת ${g.station.city}!`) : `הרכבת עצרה... נגמרו הלבבות`}</h3>
+          ${passed ? `<div class="g-end-stars">${starsHtml}</div>` : `<p class="muted">לא נורא! כל טעות היא עוד צעד ללמידה. נסי שוב.</p>`}
+          <div class="g-end-stats">
+            <div><b>${g.correct}/${g.i}</b><span>תשובות נכונות</span></div>
+            <div><b dir="ltr">${g.score.toLocaleString(`en-US`)}</b><span>נקודות ${newBest && g.score > 0 ? `· שיא חדש! 🥇` : ``}</span></div>
+            <div><b>🔥 ${g.bestStreak}</b><span>רצף הכי ארוך</span></div>
+          </div>
+          ${newUnlock && next ? `<div class="g-unlock">🔓 נפתחה תחנה חדשה: ${next.emoji} ${next.city}</div>` : ``}
+          ${mistakesHtml}
+          <div class="g-end-actions">
+            <button type="button" class="btn btn-secondary" onclick="startGame('${g.station.id}')">🔁 שוב</button>
+            ${passed && next ? `<button type="button" class="btn btn-primary" onclick="startGame('${next.id}')">לתחנה הבאה ${next.emoji}</button>` : ``}
+            <button type="button" class="btn btn-soft" onclick="exitGame()">למפת המסע</button>
+          </div>
+        </div>`;
+      if (passed) { playFanfare(); launchConfetti(stars); }
+    }
+
+    function playFanfare() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          const o = ctx.createOscillator(), gn = ctx.createGain();
+          o.type = `triangle`; o.frequency.value = f;
+          const t = ctx.currentTime + i * 0.12;
+          gn.gain.setValueAtTime(0.0001, t);
+          gn.gain.exponentialRampToValueAtTime(0.08, t + 0.02);
+          gn.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
+          o.connect(gn); gn.connect(ctx.destination); o.start(t); o.stop(t + 0.4);
+        });
+      } catch (e) {}
+    }
+
+    function launchConfetti(stars) {
+      const host = document.getElementById(`game-overlay`);
+      const pieces = [`🎉`, `⭐`, `🌸`, `✨`, `🚆`, `🎊`];
+      const n = 14 + stars * 8;
+      for (let i = 0; i < n; i++) {
+        const el = document.createElement(`span`);
+        el.className = `g-confetti`;
+        el.textContent = pieces[i % pieces.length];
+        el.style.left = `${Math.random() * 100}%`;
+        el.style.animationDelay = `${Math.random() * 0.6}s`;
+        el.style.fontSize = `${18 + Math.random() * 18}px`;
+        host.appendChild(el);
+        setTimeout(() => el.remove(), 2600);
+      }
+    }
+
+    function resetGameProgress(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `בטוחה? לחצי שוב`;
+        setTimeout(() => { btn.dataset.armed = `false`; btn.textContent = `התחלת המסע מחדש`; }, 4000);
+        return;
+      }
+      appState.game = {};
+      saveState();
+      renderGameMap();
+      btn.dataset.armed = `false`;
+      btn.textContent = `התחלת המסע מחדש`;
+    }
+
     function escapeAttr(str) {
       return String(str || ``)
         .replace(/&/g, `&amp;`)
@@ -3156,6 +3818,7 @@
       if (w4) w4.value = w.s4 || `Every week, she `;
       renderWritingChecklist();
       updateProgressStats();
+      renderGameMap();
     }
 
     // =========================================================================
