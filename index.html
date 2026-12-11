@@ -1,0 +1,3185 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#c2207f">
+  <meta name="description" content="חזרה למבחן באנגלית, כיתה ו׳, יחידה 1: דקדוק, אוצר מילים ומיני־מבחן עם הקראה באנגלית.">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+  <title>חזרה למבחן באנגלית · כיתה ו׳ · יחידה 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Heebo:wght@400..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --secondary-container: #ede4f7;
+      --tertiary: #0096cc;
+      --tertiary-container: #e2f5fc;
+      --error: #c53030;
+      --error-container: #fde8e8;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #157f4b;
+      --positive-container: #e3f8ec;
+      --warning: #a15206;
+      --warning-container: #fef3db;
+
+      /* Focus */
+      --focus: var(--primary);
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts */
+      --font-headline: 'Heebo', 'DM Sans', sans-serif;
+      --font-body: 'Heebo', 'DM Sans', sans-serif;
+      --font-label: 'Heebo', 'DM Sans', sans-serif;
+
+      /* Type Scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.375rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 26px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.1;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .display em, .section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.18;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .kicker-grape {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+    .muted {
+      color: var(--on-surface-variant);
+    }
+    .prose-measure {
+      max-width: 65ch;
+    }
+    .ltr-inline {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-weight: 700;
+    }
+    .en-block {
+      direction: ltr;
+      text-align: left;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+    }
+    .card-sky {
+      box-shadow: var(--shadow-sky);
+    }
+    .card-grape {
+      box-shadow: var(--shadow-grape);
+    }
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .well {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* Buttons & Pills */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: 2px solid transparent;
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 44px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+    }
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      box-shadow: var(--shadow-grape-deep);
+    }
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-soft:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-sm {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+    .btn-audio {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-audio:hover {
+      transform: var(--pop-scale);
+      border-color: var(--secondary);
+      background: var(--secondary-container);
+    }
+    .btn-audio.is-speaking {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-audio-mini {
+      min-height: 36px;
+      min-width: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+
+    /* Chips / Segmented */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .chip:hover {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+    }
+    .chip[aria-pressed="true"],
+    .chip.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .chip.is-grape[aria-pressed="true"],
+    .chip.is-grape.is-active {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .chip.is-correct {
+      background: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .chip.is-wrong {
+      background: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+    }
+    .segmented-btn {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      border: 0;
+      border-radius: var(--rounded-full);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-bounce);
+    }
+    .segmented-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Inputs */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .input-pill {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 600;
+      width: 100%;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .input-pill:focus {
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+      outline: none;
+      box-shadow: 0 0 0 3px rgb(194 32 127 / 0.2);
+    }
+    .input-pill.is-correct {
+      border-color: var(--positive);
+      background: var(--positive-container);
+    }
+    .input-pill.is-wrong {
+      border-color: var(--error);
+      background: var(--error-container);
+    }
+
+    /* Hero & Nav */
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .hero-tip {
+      margin-top: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border-inline-start: 4px solid var(--secondary);
+    }
+    .hero-illustration {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+    }
+    .hero-illustration svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+    }
+
+    /* Progress & Readiness Strip */
+    .progress-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .stat-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-sky);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .stat-card:nth-child(3n+1) { box-shadow: var(--shadow-pink); }
+    .stat-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .stat-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .stat-num {
+      font-weight: 900;
+      font-size: 1.625rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+    .progress-track {
+      height: 12px;
+      width: 100%;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .progress-fill-pink { background: var(--primary); }
+    .progress-fill-grape { background: var(--secondary); }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+    }
+
+    /* Section Header */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      align-items: flex-start;
+    }
+
+    /* Grammar Tables & Labs */
+    .rule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .rule-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .example-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    .example-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      direction: ltr;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .grammar-table-wrap {
+      overflow-x: auto;
+      margin: var(--space-md) 0;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+    }
+    table.sticker-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    table.sticker-table th {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md);
+    }
+    table.sticker-table td {
+      padding: var(--space-sm) var(--space-md);
+    }
+    table.sticker-table tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+
+    /* Interactive Sentence Lab */
+    .lab-panel {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .lab-output {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-pink);
+    }
+    .lab-sentence {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--on-surface);
+      direction: ltr;
+    }
+    .lab-sentence em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    /* Quiz Question Items */
+    .quiz-list {
+      display: grid;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .quiz-item {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-prompt-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .quiz-prompt-en {
+      direction: ltr;
+      text-align: left;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+    .quiz-answer-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: flex-end;
+    }
+    .quiz-feedback {
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .quiz-feedback.is-correct {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .quiz-feedback.is-wrong {
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .answer-reveal-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border-inline-start: 4px solid var(--primary);
+      font-size: 0.95rem;
+    }
+
+    /* Flashcards */
+    .flashcard-stage {
+      display: grid;
+      gap: var(--space-md);
+      justify-items: center;
+    }
+    .flashcard {
+      width: 100%;
+      max-width: 620px;
+      min-height: 240px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape-deep);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .flashcard-word {
+      font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.6rem);
+      font-weight: 900;
+      color: var(--on-surface);
+      direction: ltr;
+      line-height: 1.15;
+    }
+    .flashcard-meaning {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+    }
+
+    /* Vocab Grid */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .vocab-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .vocab-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .vocab-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .vocab-card.is-known {
+      background: var(--positive-container);
+    }
+    .vocab-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-xs);
+    }
+    .vocab-en {
+      direction: ltr;
+      text-align: left;
+      font-weight: 800;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+    }
+    .vocab-he {
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      min-height: 1.5rem;
+    }
+    .vocab-he.is-hidden {
+      filter: blur(6px);
+      user-select: none;
+      cursor: pointer;
+    }
+    .vocab-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+
+    /* Mini-Test Reading & Listening */
+    .passage-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      direction: ltr;
+      text-align: left;
+      font-size: 1.08rem;
+      line-height: 1.8;
+    }
+    .passage-sentence {
+      padding: 2px 6px;
+      border-radius: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .passage-sentence.is-reading {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+
+    .writing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .checklist {
+      display: grid;
+      gap: var(--space-xs);
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .checklist-item.is-pass {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    /* Footer */
+    footer.site-footer {
+      padding: var(--space-xl) var(--space-lg);
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Inline SVG palette classes */
+    .svg-ink { fill: var(--on-surface); }
+    .svg-stroke-ink { stroke: var(--on-surface); }
+    .svg-pink { fill: var(--primary); }
+    .svg-bubble { fill: var(--primary-container); }
+    .svg-grape { fill: var(--secondary); }
+    .svg-sky { fill: var(--tertiary); }
+    .svg-white { fill: var(--surface-container-low); }
+    .svg-cream { fill: var(--surface-container); }
+
+    /* Container query example */
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 520px) {
+      .split-inner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 519px) {
+      .split-inner {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+      }
+    }
+
+
+    /* ===== Added: answer checking UI ===== */
+    .quiz-feedback { white-space: normal; line-height: 1.5; }
+    .quiz-prompt-en { display: block; unicode-bidi: isolate; }
+    .quiz-feedback.is-almost, .input-pill.is-almost {
+      background: var(--warning-container);
+      color: var(--warning);
+      border-color: var(--warning);
+    }
+    .score-badge {
+      display: inline-flex; align-items: center; gap: var(--space-xs);
+      font-weight: 800; padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--secondary-container); color: var(--secondary);
+    }
+    .score-badge.is-all { background: var(--positive-container); color: var(--positive); }
+    .answer-field { flex: 1 1 260px; }
+    .input-with-btn { display: flex; gap: var(--space-sm); align-items: center; }
+    .input-with-btn .input-pill { flex: 1 1 auto; }
+    .input-with-btn .btn { flex: 0 0 auto; }
+    .input-pill { font-size: 16px; } /* 16px stops iPhone from zooming in on focus */
+
+    /* Floating stop button while audio plays */
+    #stop-fab {
+      position: fixed; inset-inline-start: 16px; bottom: calc(16px + env(safe-area-inset-bottom));
+      z-index: 50; display: none;
+      background: var(--primary); color: var(--on-primary);
+      border: 0; border-radius: var(--rounded-full);
+      padding: 12px 20px; font-weight: 800; font-size: 1rem;
+      box-shadow: var(--shadow-pink-deep); cursor: pointer;
+    }
+    body.is-playing #stop-fab { display: inline-flex; align-items: center; gap: 6px; }
+
+    /* Hover effects only on devices with a real mouse (avoids "stuck" zoom on touch) */
+    @media (hover: none) {
+      .btn:hover:not(:disabled), .btn-audio:hover, .chip:hover { transform: none; }
+    }
+    button, a, .chip { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+    .example-pill { flex-wrap: wrap; max-width: 100%; white-space: normal; }
+
+    @media (max-width: 640px) {
+      .display { font-size: 2.1rem; }
+      .hero-panel { gap: var(--space-md); }
+      .hero-illustration svg { max-width: 260px; }
+      .hero-actions .btn { flex: 1 1 auto; }
+      .controls-bar { padding: var(--space-md); }
+      .controls-bar .chip-row { width: 100%; }
+      .segmented { width: 100%; }
+      .segmented-btn { flex: 1 1 0; }
+      #btn-reset-all { width: 100%; }
+      .rule-box, .lab-panel, .quiz-item { padding: var(--space-md); }
+      .lab-panel { padding: var(--space-md); }
+      .lab-sentence { font-size: 1.2rem; }
+      .lab-output { padding: var(--space-md); }
+      .lab-output .btn { width: 100%; }
+      .chip-row > .chip-row { width: 100%; }
+      .chip-row > .chip-row > .btn { flex: 1 1 auto; }
+      .flashcard { padding: var(--space-lg) var(--space-md); min-height: 210px; }
+      .flashcard-stage > .chip-row { display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: 620px; }
+      .flashcard-stage > .chip-row .btn { width: 100%; }
+      .passage-box { padding: var(--space-md); font-size: 1.05rem; }
+      .quiz-prompt-en { font-size: 1rem; }
+      table.sticker-table th, table.sticker-table td { padding: var(--space-xs) var(--space-sm); font-size: 0.9rem; }
+      .stat-card { padding: var(--space-sm) var(--space-md); }
+      .stat-num { font-size: 1.3rem; }
+    }
+
+    /* Mobile layout */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .hero-panel {
+        grid-template-columns: 1fr;
+        padding: var(--space-lg);
+      }
+      .card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Hero Section -->
+    <header class="hero-panel">
+      <div>
+        <span class="kicker">חזרה למבחן באנגלית · כיתה ו׳ · יחידה 1</span>
+        <h1 class="display" style="margin-top: var(--space-md);">חזרה למבחן <em>באנגלית</em></h1>
+        <p class="prose-measure muted" style="margin-top: var(--space-sm);">
+          חזרה קצרה וממוקדת על הדקדוק, אוצר המילים של יחידה 1 וסוגי השאלות במבחן · עם הקראה באנגלית, כרטיסיות, תרגול דינמי ומיני־מבחן מלא.
+        </p>
+
+        <div class="hero-tip">
+          <strong>מיקה, איך כדאי לתרגל?</strong>
+          קראי כלל אחד, עני בלי להציץ, ולחצי "בדיקה" כדי לראות מיד אם צדקת. בכל מקום שיש 🔊 אפשר לשמוע את האנגלית בהקראה טבעית. בסוף נסי את המיני־מבחן.
+        </div>
+
+        <nav class="hero-actions" aria-label="ניווט מהיר בין חלקי החזרה">
+          <a href="#sec-grammar" class="btn btn-primary">01 · דקדוק</a>
+          <a href="#sec-vocab" class="btn btn-secondary">02 · אוצר מילים</a>
+          <a href="#sec-minitest" class="btn btn-soft">03 · מיני־מבחן</a>
+        </nav>
+      </div>
+
+      <!-- Custom vector illustration: Travelers at the train station (Unit 1 theme) -->
+      <div class="hero-illustration">
+        <svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Sky backdrop pill -->
+          <rect x="16" y="16" width="328" height="172" rx="28" class="svg-white" />
+          <!-- Mountain silhouette (Japan / Unit 1) -->
+          <path d="M28 158 L98 66 L158 158 Z" class="svg-bubble" opacity="0.55" />
+          <path d="M108 158 L178 52 L248 158 Z" class="svg-sky" opacity="0.22" />
+          <path d="M160 79 L178 52 L196 79 L185 73 L178 81 L170 73 Z" class="svg-white" />
+          <!-- Train body -->
+          <rect x="34" y="96" width="186" height="58" rx="18" class="svg-grape" />
+          <path d="M180 96 H220 Q242 96 246 130 V154 H180 Z" class="svg-pink" />
+          <!-- Windows -->
+          <rect x="50" y="109" width="30" height="22" rx="7" class="svg-white" />
+          <rect x="90" y="109" width="30" height="22" rx="7" class="svg-white" />
+          <rect x="130" y="109" width="30" height="22" rx="7" class="svg-white" />
+          <path d="M192 109 H220 Q232 109 235 131 H192 Z" class="svg-white" />
+          <!-- Stripe -->
+          <rect x="40" y="139" width="198" height="6" rx="3" class="svg-sky" />
+          <!-- Wheels -->
+          <circle cx="68" cy="158" r="10" class="svg-ink" />
+          <circle cx="106" cy="158" r="10" class="svg-ink" />
+          <circle cx="164" cy="158" r="10" class="svg-ink" />
+          <circle cx="206" cy="158" r="10" class="svg-ink" />
+          <!-- Platform line -->
+          <rect x="20" y="168" width="320" height="8" rx="4" class="svg-ink" opacity="0.16" />
+          <!-- Traveler 1 (Mika / Noa) -->
+          <circle cx="272" cy="108" r="13" class="svg-ink" />
+          <rect x="259" y="124" width="26" height="32" rx="12" class="svg-pink" />
+          <rect x="263" y="154" width="7" height="14" rx="3.5" class="svg-ink" />
+          <rect x="274" y="154" width="7" height="14" rx="3.5" class="svg-ink" />
+          <!-- Suitcase -->
+          <rect x="292" y="138" width="26" height="28" rx="6" class="svg-sky" />
+          <rect x="299" y="131" width="12" height="7" rx="3" fill="none" class="svg-stroke-ink" stroke-width="2.5" />
+          <!-- Clock pill -->
+          <circle cx="314" cy="54" r="18" class="svg-cream" stroke="var(--secondary)" stroke-width="3" />
+          <line x1="314" y1="54" x2="314" y2="43" class="svg-stroke-ink" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="314" y1="54" x2="323" y2="54" class="svg-stroke-ink" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+        <span class="muted" style="font-size: 0.875rem; font-weight: 600;">איור: נוסעים בתחנת הרכבת · יחידה 1</span>
+      </div>
+    </header>
+
+    <!-- Progress & Audio Controls -->
+    <section aria-label="מעקב התקדמות והגדרות שמע" class="section-block" style="gap: var(--space-md);">
+      <div class="progress-grid">
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="field-label">דקדוק שנפתר נכון</span>
+            <span id="stat-grammar-val" class="stat-num">0 / 14</span>
+          </div>
+          <div class="progress-track"><div id="bar-grammar" class="progress-fill progress-fill-pink"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="field-label">אוצר מילים · אני יודעת</span>
+            <span id="stat-vocab-val" class="stat-num" style="color: var(--secondary);">0 / 78</span>
+          </div>
+          <div class="progress-track"><div id="bar-vocab" class="progress-fill progress-fill-grape"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="field-label">מיני־מבחן (קריאה + שמיעה + כתיבה)</span>
+            <span id="stat-mini-val" class="stat-num">0 / 12</span>
+          </div>
+          <div class="progress-track"><div id="bar-mini" class="progress-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="chip-row">
+          <span class="field-label">מהירות הקראה באנגלית:</span>
+          <div class="segmented" role="group" aria-label="מהירות הקראה">
+            <button type="button" id="rate-normal" class="segmented-btn" aria-pressed="true" onclick="setSpeechRate(1.0)">רגילה</button>
+            <button type="button" id="rate-slow" class="segmented-btn" aria-pressed="false" onclick="setSpeechRate(0.8)">איטית וברורה 🐢</button>
+          </div>
+          <span id="audio-status-note" class="muted" style="font-size: 0.85rem;"></span>
+        </div>
+
+        <button type="button" id="btn-reset-all" class="btn btn-soft btn-sm" onclick="handleResetAll(this)">איפוס התקדמות</button>
+      </div>
+    </section>
+
+    <!-- SECTION 01: GRAMMAR -->
+    <section id="sec-grammar" class="section-block">
+      <div class="section-head">
+        <span class="kicker">01 · דקדוק</span>
+        <h2 class="section-title">כלל קצר, <em>ואז תרגול</em></h2>
+        <p class="prose-measure muted">
+          בכל נושא תמצאי את הכללים מהמחברת, כפתורי האזנה לדוגמאות, מעבדה אינטראקטיבית ותרגול עצמי. עני בלי להציץ, ואז בדקי את התשובות.
+        </p>
+      </div>
+
+      <!-- Grammar 1: Verb to be -->
+      <article class="card card-wrapper">
+        <div class="chip-row" style="justify-content: space-between;">
+          <div>
+            <span class="kicker kicker-grape">פרק 2</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);"><bdi dir="ltr">Verb to be: am / is / are</bdi></h3>
+          </div>
+          <button type="button" class="btn-audio" onclick="speakText(`I am happy. They are brothers. He is in Tel Aviv. Is it cold today? Yes, it is.`, this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            השמע דוגמאות
+          </button>
+        </div>
+
+        <p class="prose-measure" style="margin-top: var(--space-md);">
+          מתארים מי או מה מישהו, איך הוא מרגיש או איפה הוא. גם אם אין פועל בעברית, באנגלית צריך <bdi dir="ltr">am, is, are</bdi>.
+        </p>
+
+        <div class="rule-grid">
+          <div class="rule-box">
+            <strong>חיוב וקיצור</strong>
+            <div class="en-block"><bdi dir="ltr">I am → I'm</bdi></div>
+            <div class="en-block"><bdi dir="ltr">He / She / It is → He's / She's / It's</bdi></div>
+            <div class="en-block"><bdi dir="ltr">You / We / They are → You're / We're / They're</bdi></div>
+            <div class="example-list">
+              <span class="example-pill">I'm happy. <button type="button" class="btn-audio btn-audio-mini" onclick="speakText(`I'm happy.`, this)" aria-label="השמע I'm happy">🔊</button></span>
+              <span class="example-pill">They are brothers. <button type="button" class="btn-audio btn-audio-mini" onclick="speakText(`They are brothers.`, this)" aria-label="השמע They are brothers">🔊</button></span>
+              <span class="example-pill">He is in Tel Aviv. <button type="button" class="btn-audio btn-audio-mini" onclick="speakText(`He is in Tel Aviv.`, this)" aria-label="השמע He is in Tel Aviv">🔊</button></span>
+            </div>
+          </div>
+
+          <div class="rule-box">
+            <strong>שלילה (מוסיפים <bdi dir="ltr">not</bdi>)</strong>
+            <div class="example-list">
+              <span class="example-pill">I'm not late. <button type="button" class="btn-audio btn-audio-mini" onclick="speakText(`I'm not late.`, this)" aria-label="השמע I'm not late">🔊</button></span>
+              <span class="example-pill">She isn't hungry. <button type="button" class="btn-audio btn-audio-mini" onclick="speakText(`She isn't hungry.`, this)" aria-label="השמע She isn't hungry">🔊</button></span>
+              <span class="example-pill">They aren't ready. <button type="button" class="btn-audio btn-audio-mini" onclick="speakText(`They aren't ready.`, this)" aria-label="השמע They aren't ready">🔊</button></span>
+            </div>
+          </div>
+
+          <div class="rule-box">
+            <strong>שאלת כן/לא ותשובה קצרה</strong>
+            <span class="muted" style="font-size: 0.92rem;">מחליפים את המקום של הנושא והפועל. לא מוסיפים <bdi dir="ltr">do</bdi> או <bdi dir="ltr">does</bdi>. בתשובה חיובית קצרה לא מקצרים את הפועל.</span>
+            <div class="example-list">
+              <span class="example-pill">Is it cold today? Yes, it is. <button type="button" class="btn-audio btn-audio-mini" onclick="speakText(`Is it cold today? Yes, it is.`, this)" aria-label="השמע Is it cold today">🔊</button></span>
+              <span class="example-pill">Are you ready? Yes, I am. / No, I'm not. <button type="button" class="btn-audio btn-audio-mini" onclick="speakText(`Are you ready? Yes, I am. No, I'm not.`, this)" aria-label="השמע Are you ready">🔊</button></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Verb to be Builder -->
+        <div class="lab-panel" aria-label="מעבדת בניית משפט Verb to be">
+          <div class="chip-row" style="justify-content: space-between;">
+            <strong>מעבדת <bdi dir="ltr">Verb to be</bdi> · בחרי גוף ומצב:</strong>
+            <div class="segmented" role="group" aria-label="מצב משפט">
+              <button type="button" class="segmented-btn" id="be-mode-pos" aria-pressed="true" onclick="setBeMode('pos')">חיוב</button>
+              <button type="button" class="segmented-btn" id="be-mode-neg" aria-pressed="false" onclick="setBeMode('neg')">שלילה</button>
+              <button type="button" class="segmented-btn" id="be-mode-q" aria-pressed="false" onclick="setBeMode('q')">שאלה</button>
+            </div>
+          </div>
+          <div class="chip-row" id="be-pronouns"></div>
+          <div class="lab-output">
+            <div>
+              <div id="be-lab-sentence" class="lab-sentence">I am happy.</div>
+              <div id="be-lab-sub" class="muted" style="font-size: 0.95rem; margin-top: var(--space-xs);">קיצור: I'm happy. · אני שמחה.</div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="speakBeLab(this)">השמע משפט</button>
+          </div>
+        </div>
+
+        <!-- Practice: Verb to be -->
+        <div style="margin-top: var(--space-lg);">
+          <div class="chip-row" style="justify-content: space-between;">
+            <strong>תרגול · בחרי או השלימי את התשובה:</strong>
+            <div class="chip-row">
+              <button type="button" class="btn btn-primary btn-sm" onclick="checkGrammarSection('be')">בדקי את התשובות</button>
+              <button type="button" class="btn btn-soft btn-sm" onclick="toggleGrammarReveal('be')">הציגי / הסתירי תשובות</button>
+            </div>
+          </div>
+          <div id="quiz-be-list" class="quiz-list"></div>
+          <div id="extra-be-box" class="well" style="margin-top: var(--space-md); display: grid; gap: var(--space-sm);"></div>
+        </div>
+      </article>
+
+      <!-- Grammar 2: Have / Has -->
+      <article class="card card-sky card-wrapper">
+        <div class="chip-row" style="justify-content: space-between;">
+          <div>
+            <span class="kicker kicker-grape">עמ׳ 30 עד 38</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);"><bdi dir="ltr">Have / Has</bdi></h3>
+          </div>
+          <button type="button" class="btn-audio" onclick="speakText(`We have time. Ben has a small cat. Does the building have an elevator? Yes, it does. Ben doesn't have a dog.`, this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            השמע דוגמאות
+          </button>
+        </div>
+
+        <div class="rule-grid">
+          <div class="rule-box">
+            <strong>משפט חיובי</strong>
+            <p style="margin: 0;">מתחילים במי שיש לו: עם <bdi dir="ltr">I / you / we / they</bdi> כותבים <bdi dir="ltr">have</bdi>. עם <bdi dir="ltr">he / she / it</bdi> או שם של אדם אחד כותבים <bdi dir="ltr">has</bdi>.</p>
+            <div class="example-list">
+              <span class="example-pill">We have time. <button type="button" class="btn-audio btn-audio-mini" onclick="speakText(`We have time.`, this)">🔊</button></span>
+              <span class="example-pill">Ben has a small cat. <button type="button" class="btn-audio btn-audio-mini" onclick="speakText(`Ben has a small cat.`, this)">🔊</button></span>
+            </div>
+          </div>
+
+          <div class="rule-box">
+            <strong>שאלה ושלילה (<bdi dir="ltr">Do / Does</bdi>)</strong>
+            <p style="margin: 0;">בשאלה מתחילים ב־<bdi dir="ltr">Do</bdi> או ב־<bdi dir="ltr">Does</bdi>, ואז באים הנושא ו־<bdi dir="ltr">have</bdi>. גם אחרי <bdi dir="ltr">don't / doesn't</bdi> משתמשים ב־<bdi dir="ltr">have</bdi>!</p>
+            <div class="example-list">
+              <span class="example-pill">Does the building have an elevator? <button type="button" class="btn-audio btn-audio-mini" onclick="speakText(`Does the building have an elevator? Yes, it does. No, it doesn't.`, this)">🔊</button></span>
+              <span class="example-pill">Ben doesn't have a dog. <button type="button" class="btn-audio btn-audio-mini" onclick="speakText(`Ben doesn't have a dog.`, this)">🔊</button></span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: var(--space-md);">
+          <div class="chip-row" style="justify-content: space-between;">
+            <strong>תרגול · בחרי או השלימי את התשובה:</strong>
+            <div class="chip-row">
+              <button type="button" class="btn btn-primary btn-sm" onclick="checkGrammarSection('have')">בדקי את התשובות</button>
+              <button type="button" class="btn btn-soft btn-sm" onclick="toggleGrammarReveal('have')">הציגי / הסתירי תשובות</button>
+            </div>
+          </div>
+          <div id="quiz-have-list" class="quiz-list"></div>
+          <div id="extra-have-box" class="well" style="margin-top: var(--space-md); display: grid; gap: var(--space-sm);"></div>
+        </div>
+      </article>
+
+      <!-- Grammar 3: Present Simple -->
+      <article class="card card-grape card-wrapper">
+        <div class="chip-row" style="justify-content: space-between;">
+          <div>
+            <span class="kicker kicker-grape">עמ׳ 64 עד 69</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);"><bdi dir="ltr">Present Simple</bdi>: חוקי איות וביטויי זמן</h3>
+          </div>
+          <button type="button" class="btn-audio" onclick="speakText(`They live in Canada. He lives in Canada. We study English every day. Does she watch TV every day? Yes, she does. She doesn't watch TV every day.`, this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            השמע דוגמאות
+          </button>
+        </div>
+
+        <p class="prose-measure" style="margin-top: var(--space-md);">
+          משתמשים בזמן הזה להרגלים, לדברים שחוזרים על עצמם ולעובדות. עם <bdi dir="ltr">I / you / we / they</bdi> הפועל נשאר בצורת הבסיס. במשפט חיובי עם <bdi dir="ltr">he / she / it</bdi> או נושא ביחיד, הפועל משתנה.
+        </p>
+
+        <div class="grammar-table-wrap">
+          <table class="sticker-table">
+            <thead>
+              <tr>
+                <th>חוק איות (<bdi dir="ltr">he / she / it</bdi>)</th>
+                <th>מתי משתמשים</th>
+                <th>דוגמה</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>מוסיפים <bdi dir="ltr">+s</bdi></td>
+                <td>ברוב הפעלים</td>
+                <td class="en-block"><bdi dir="ltr">live → lives</bdi></td>
+              </tr>
+              <tr>
+                <td>מוסיפים <bdi dir="ltr">+es</bdi></td>
+                <td>אחרי <bdi dir="ltr">s, ch, sh, x, o, z</bdi></td>
+                <td class="en-block"><bdi dir="ltr">watch → watches, go → goes</bdi></td>
+              </tr>
+              <tr>
+                <td>מחליפים <bdi dir="ltr">y</bdi> ב־<bdi dir="ltr">ies</bdi></td>
+                <td>אם לפני <bdi dir="ltr">y</bdi> יש עיצור</td>
+                <td class="en-block"><bdi dir="ltr">fly → flies</bdi></td>
+              </tr>
+              <tr>
+                <td>מוסיפים רק <bdi dir="ltr">+s</bdi></td>
+                <td>אם לפני <bdi dir="ltr">y</bdi> יש אות ניקוד (<bdi dir="ltr">a, e, i, o, u</bdi>)</td>
+                <td class="en-block"><bdi dir="ltr">play → plays</bdi></td>
+              </tr>
+              <tr>
+                <td>יוצא דופן</td>
+                <td>הפועל <bdi dir="ltr">have</bdi></td>
+                <td class="en-block"><bdi dir="ltr">have → has</bdi></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="rule-grid">
+          <div class="rule-box">
+            <strong>ביטויי זמן (בתחילת משפט או בסופו)</strong>
+            <ul style="margin: var(--space-xs) 0 0; padding-inline-start: 1.2rem;">
+              <li><bdi dir="ltr">every day / week / month / year</bdi> (כל יום / שבוע / חודש / שנה)</li>
+              <li><bdi dir="ltr">once a week</bdi> (פעם בשבוע)</li>
+              <li><bdi dir="ltr">twice a week</bdi> (פעמיים בשבוע)</li>
+            </ul>
+            <div class="example-list">
+              <span class="example-pill">We study English every day. <button type="button" class="btn-audio btn-audio-mini" onclick="speakText(`We study English every day.`, this)">🔊</button></span>
+            </div>
+          </div>
+
+          <div class="rule-box">
+            <strong>שאלות כן/לא ושלילה</strong>
+            <p style="margin: 0;"><bdi dir="ltr">Do</bdi> עם <bdi dir="ltr">I / you / we / they</bdi>, ו־<bdi dir="ltr">Does</bdi> עם <bdi dir="ltr">he / she / it</bdi>. הפועל נשאר בצורת הבסיס · בלי <bdi dir="ltr">s</bdi>! גם אחרי <bdi dir="ltr">don't / doesn't</bdi> הפועל נשאר בצורת הבסיס.</p>
+            <div class="example-list">
+              <span class="example-pill">Does she watch TV every day? Yes, she does. <button type="button" class="btn-audio btn-audio-mini" onclick="speakText(`Does she watch TV every day? Yes, she does. No, she doesn't.`, this)">🔊</button></span>
+              <span class="example-pill">She doesn't watch TV every day. <button type="button" class="btn-audio btn-audio-mini" onclick="speakText(`She doesn't watch TV every day.`, this)">🔊</button></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Spelling Lab -->
+        <div class="lab-panel" aria-label="מעבדת איות Present Simple">
+          <strong>מעבדת איות <bdi dir="ltr">Present Simple</bdi> · לחצי על פועל או הקלידי פועל באנגלית:</strong>
+          <div class="chip-row" id="spelling-presets"></div>
+          <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-sm); align-items: end;">
+            <div class="field-group">
+              <label for="spell-verb-input" class="field-label">הקלידי פועל בצורת בסיס (באנגלית)</label>
+              <input type="text" id="spell-verb-input" class="input-pill en-block" dir="ltr" lang="en" autocapitalize="off" autocorrect="off" spellcheck="false" value="fly" oninput="updateSpellingLab(this.value)">
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="speakSpellingLab(this)">השמע</button>
+          </div>
+          <div class="lab-output">
+            <div>
+              <div id="spell-lab-result" class="lab-sentence">fly → fl<em>ies</em></div>
+              <div id="spell-lab-why" class="muted" style="margin-top: var(--space-xs);">לפני y יש עיצור (l) ← מחליפים את ה־y ב־ies.</div>
+            </div>
+            <span id="spell-lab-tag" class="kicker">עיצור + y</span>
+          </div>
+        </div>
+
+        <!-- Practice: Present Simple -->
+        <div style="margin-top: var(--space-lg);">
+          <div class="chip-row" style="justify-content: space-between;">
+            <strong>תרגול · בחרי או השלימי את התשובה:</strong>
+            <div class="chip-row">
+              <button type="button" class="btn btn-primary btn-sm" onclick="checkGrammarSection('ps')">בדקי את התשובות</button>
+              <button type="button" class="btn btn-soft btn-sm" onclick="toggleGrammarReveal('ps')">הציגי / הסתירי תשובות</button>
+            </div>
+          </div>
+          <div id="quiz-ps-list" class="quiz-list"></div>
+          <div id="extra-ps-box" class="well" style="margin-top: var(--space-md); display: grid; gap: var(--space-sm);"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 02: VOCABULARY -->
+    <section id="sec-vocab" class="section-block">
+      <div class="section-head">
+        <span class="kicker">02 · אוצר מילים</span>
+        <h2 class="section-title">המילים והביטויים של יחידה 1: <em>משמעות והקשר</em>, לא איות</h2>
+        <p class="prose-measure muted">
+          קראי את המילה באנגלית ונסי להגיד את הפירוש לפני שתסתכלי. אחר כך קראי את המשפט כולו ובחרי מה מתאים להקשר. אין צורך לתרגל כתיבה של המילים בעל פה.
+        </p>
+      </div>
+
+      <!-- Part filter & Search -->
+      <div class="card card-sky" style="display: grid; gap: var(--space-md);">
+        <div class="chip-row" id="vocab-part-filters" role="group" aria-label="סינון לפי חלק ביחידה"></div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: var(--space-md); align-items: end;">
+          <div class="field-group">
+            <label for="vocab-search" class="field-label">חיפוש מילה באנגלית או בעברית</label>
+            <input type="text" id="vocab-search" class="input-pill" oninput="setVocabSearch(this.value)">
+          </div>
+          <div class="chip-row">
+            <button type="button" id="btn-hide-meanings" class="chip is-grape" aria-pressed="false" onclick="toggleHideMeanings()">הסתר פירושים לבחינה עצמית</button>
+            <button type="button" id="btn-only-unlearned" class="chip" aria-pressed="false" onclick="toggleOnlyUnlearned()">הצג רק מילים לחיזוק</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Flashcard Trainer -->
+      <article class="card card-grape">
+        <div class="chip-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+          <div>
+            <h3 class="subhead">כרטיסיות אימון · נסי להגיד את הפירוש לפני ההיפוך</h3>
+            <span id="fc-counter" class="muted" style="font-size: 0.9rem;">כרטיסייה 1 מתוך 78</span>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="btn btn-soft btn-sm" onclick="shuffleFlashcards()">ערבב כרטיסיות</button>
+          </div>
+        </div>
+
+        <div class="flashcard-stage">
+          <div class="flashcard" id="flashcard-box">
+            <span id="fc-part-badge" class="kicker kicker-grape">Part 1 · טיול ליפן</span>
+            <div id="fc-word" class="flashcard-word">afraid</div>
+            <div id="fc-meaning" class="flashcard-meaning" hidden>פוחד</div>
+            <div class="chip-row" style="justify-content: center;">
+              <button type="button" class="btn-audio" onclick="speakFlashcard(this)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                השמע מילה
+              </button>
+              <button type="button" id="btn-fc-flip" class="btn btn-primary btn-sm" onclick="flipFlashcard()">הפוך כרטיסייה</button>
+            </div>
+          </div>
+
+          <div class="chip-row" style="justify-content: center;">
+            <button type="button" class="btn btn-soft btn-sm" onclick="prevFlashcard()">הקודמת</button>
+            <button type="button" class="btn btn-soft btn-sm" onclick="markFlashcardKnown(true)">אני יודעת!</button>
+            <button type="button" class="btn btn-soft btn-sm" onclick="markFlashcardKnown(false)">לחזור על זה</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="nextFlashcard()">הבאה</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Filtered Vocabulary Grid -->
+      <div>
+        <div class="chip-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+          <h3 class="subhead">רשימת המילים המלאה (<span id="vocab-visible-count">78</span>)</h3>
+          <span class="muted" style="font-size: 0.9rem;">לחצי על השמע להאזנה או על "יודעת" לסימון שליטה</span>
+        </div>
+        <div id="vocab-grid" class="vocab-grid"></div>
+      </div>
+
+      <!-- Context Literacy Practice (Source sentences + dynamic quiz) -->
+      <article class="card">
+        <div class="chip-row" style="justify-content: space-between;">
+          <div>
+            <span class="kicker">אוריינות והקשר</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">בחרי את המילה או הביטוי שמתאימים למשפט</h3>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="btn btn-primary btn-sm" onclick="checkAllContext()">בדקי את כל המשפטים</button>
+            <button type="button" class="btn btn-soft btn-sm" onclick="toggleContextReveal()">הציגי / הסתירי תשובות</button>
+          </div>
+        </div>
+
+        <div id="context-quiz-list" class="quiz-list"></div>
+
+        <!-- Dynamic Context Quiz Generator -->
+        <div class="lab-panel" style="margin-top: var(--space-lg);">
+          <div class="chip-row" style="justify-content: space-between;">
+            <strong>חידון משמעות והקשר דינמי (התאמת מילה לפירוש/הקשר):</strong>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="generateDynamicVocabQuiz()">שאלה חדשה מאוצר המילים</button>
+          </div>
+          <div id="dynamic-vocab-box"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 03: MINI-TEST SIMULATOR -->
+    <section id="sec-minitest" class="section-block">
+      <div class="section-head">
+        <span class="kicker">03 · סימולטור מיני־מבחן</span>
+        <h2 class="section-title">קריאה, <em>שמיעה</em> וכתיבה</h2>
+        <p class="prose-measure muted">
+          מוכנה לבדוק את עצמך? עברי על שלושת חלקי המבחן בדיוק לפי ההנחיות במחברת.
+        </p>
+      </div>
+
+      <!-- Part 1: Reading Comprehension -->
+      <article class="card">
+        <div class="chip-row" style="justify-content: space-between;">
+          <div>
+            <span class="kicker kicker-grape">חלק 1 · הבנת הנקרא</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);"><bdi dir="ltr">A Trip to the Mountains</bdi></h3>
+          </div>
+          <div class="chip-row">
+            <button type="button" id="btn-read-passage" class="btn-audio" onclick="readPassageAloud(this)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              הקרא קטע קריאה
+            </button>
+            <button type="button" class="btn btn-soft btn-sm" onclick="stopAllSpeech()">עצור</button>
+          </div>
+        </div>
+
+        <div id="reading-passage" class="passage-box" style="margin-top: var(--space-md);"></div>
+
+        <div style="margin-top: var(--space-lg);">
+          <div class="chip-row" style="justify-content: space-between;">
+            <strong>קראי את הקטע ועני לפי מה שכתוב בו:</strong>
+            <div class="chip-row">
+              <button type="button" class="btn btn-primary btn-sm" onclick="checkReading()">בדקי את התשובות</button>
+              <button type="button" class="btn btn-soft btn-sm" onclick="toggleReadingReveal()">הציגי תשובות לדוגמה</button>
+            </div>
+          </div>
+          <div id="reading-questions" class="quiz-list"></div>
+        </div>
+      </article>
+
+      <!-- Part 2: Listening Comprehension -->
+      <article class="card card-sky">
+        <div class="chip-row" style="justify-content: space-between;">
+          <div>
+            <span class="kicker kicker-grape">חלק 2 · הבנת הנשמע</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">האזנה לקטע ושאלות</h3>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="btn btn-primary btn-sm" onclick="playListeningAudio(1.0, this)">האזנה 1 · רעיון כללי</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="playListeningAudio(0.8, this)">האזנה 2 · לפרטים (איטי)</button>
+            <button type="button" class="btn btn-soft btn-sm" onclick="stopAllSpeech()">עצור</button>
+          </div>
+        </div>
+
+        <p class="prose-measure" style="margin-top: var(--space-md);">
+          קראי קודם את שלוש השאלות למטה. האזיני לקטע באנגלית פעמיים בלי לראות אותו · פעם אחת לרעיון הכללי ופעם שנייה לפרטים · ואז בחרי את התשובות.
+        </p>
+
+        <div class="well" style="display: grid; gap: var(--space-sm);">
+          <div class="chip-row" style="justify-content: space-between;">
+            <span class="muted" style="font-size: 0.9rem;">למקריא או למקריאה (אם רוצים להקריא בעל פה):</span>
+            <button type="button" id="btn-toggle-script" class="btn btn-soft btn-sm" onclick="toggleListeningScript()">הצג טקסט למקריא/ה</button>
+          </div>
+          <div id="listening-script-box" class="passage-box" hidden>
+            Ben and Dana are at the train station. They have two tickets for the train. The train arrives at nine o'clock.
+          </div>
+        </div>
+
+        <div style="margin-top: var(--space-md);">
+          <div class="chip-row" style="justify-content: space-between;">
+            <strong>אחרי ההאזנה, בחרי את התשובות:</strong>
+            <button type="button" class="btn btn-primary btn-sm" onclick="checkListening()">בדקי את התשובות</button>
+          </div>
+          <div id="listening-questions" class="quiz-list"></div>
+        </div>
+      </article>
+
+      <!-- Part 3: Guided Writing -->
+      <article class="card card-grape">
+        <div class="chip-row" style="justify-content: space-between;">
+          <div>
+            <span class="kicker kicker-grape">חלק 3 · כתיבה מודרכת</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">כתיבת 4 משפטים באנגלית</h3>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="btn-audio" onclick="speakStudentWriting(this)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              השמע את המשפטים שלי
+            </button>
+            <button type="button" class="btn btn-soft btn-sm" onclick="toggleSampleWriting()">הצג פתרון לדוגמה</button>
+          </div>
+        </div>
+
+        <p class="prose-measure" style="margin-top: var(--space-md);">
+          כתבי ארבעה משפטים באנגלית על חברה, חבר או דמות דמיונית. תארי מי הם או איך הם מרגישים, מה יש להם, ומה הם עושים בדרך כלל. השתמשי בביטוי זמן לפחות פעם אחת.
+        </p>
+
+        <div class="writing-grid" style="margin-top: var(--space-md);">
+          <div class="field-group">
+            <label for="w-s1" class="field-label">משפט 1 · מי הדמות? (<bdi dir="ltr">This is ___.</bdi>)</label>
+            <input type="text" id="w-s1" class="input-pill en-block" dir="ltr" lang="en" spellcheck="false" value="This is " oninput="updateWritingState()">
+          </div>
+          <div class="field-group">
+            <label for="w-s2" class="field-label">משפט 2 · תיאור / הרגשה (<bdi dir="ltr">She is / He is ___.</bdi>)</label>
+            <input type="text" id="w-s2" class="input-pill en-block" dir="ltr" lang="en" spellcheck="false" value="She is " oninput="updateWritingState()">
+          </div>
+          <div class="field-group">
+            <label for="w-s3" class="field-label">משפט 3 · מה יש לה/לו? (<bdi dir="ltr">She has / He has ___.</bdi>)</label>
+            <input type="text" id="w-s3" class="input-pill en-block" dir="ltr" lang="en" spellcheck="false" value="She has " oninput="updateWritingState()">
+          </div>
+          <div class="field-group">
+            <label for="w-s4" class="field-label">משפט 4 · הרגל + ביטוי זמן (<bdi dir="ltr">Every week, she / he ___.</bdi>)</label>
+            <input type="text" id="w-s4" class="input-pill en-block" dir="ltr" lang="en" spellcheck="false" value="Every week, she " oninput="updateWritingState()">
+          </div>
+        </div>
+
+        <div style="margin-top: var(--space-lg); display: grid; gap: var(--space-sm);">
+          <strong>לפני שאת בודקת · בדיקה אוטומטית:</strong>
+          <ul class="checklist" id="writing-checklist"></ul>
+        </div>
+
+        <div id="sample-writing-box" class="answer-reveal-box en-block" style="margin-top: var(--space-md);" hidden>
+          <strong>פתרון לדוגמה:</strong><br>
+          This is Maya.<br>
+          She is clever and happy.<br>
+          She has a small dog.<br>
+          Every week, she takes a train to visit her aunt.
+        </div>
+      </article>
+    </section>
+
+    <button type="button" id="stop-fab" onclick="stopAllSpeech()" aria-label="עצירת השמעה">⏹ עצירה</button>
+
+    <footer class="site-footer">
+      מבוסס על מכתב צוות אנגלית ועל עמודי הספר וחוברת הדקדוק (כיתה ו׳ · יחידה 1). התרגילים כאן נועדו לחזרה ואינם שאלות המבחן.
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS (100% grounded in source material, backtick strings)
+    // =========================================================================
+
+    const BE_PRONOUNS = [
+      { id: `I`, subj: `I`, verb: `am`, shortPos: `I'm`, neg: `am not`, shortNeg: `I'm not`, adj: `happy`, he: `אני שמח/ה.` },
+      { id: `He`, subj: `He`, verb: `is`, shortPos: `He's`, neg: `is not`, shortNeg: `He isn't`, adj: `in Tel Aviv`, he: `הוא בתל אביב.` },
+      { id: `She`, subj: `She`, verb: `is`, shortPos: `She's`, neg: `is not`, shortNeg: `She isn't`, adj: `ready`, he: `היא מוכנה.` },
+      { id: `It`, subj: `It`, verb: `is`, shortPos: `It's`, neg: `is not`, shortNeg: `It isn't`, adj: `cold today`, he: `קר היום.` },
+      { id: `You`, subj: `You`, verb: `are`, shortPos: `You're`, neg: `are not`, shortNeg: `You aren't`, adj: `hungry`, he: `את/ה רעב/ה.` },
+      { id: `We`, subj: `We`, verb: `are`, shortPos: `We're`, neg: `are not`, shortNeg: `We aren't`, adj: `at school`, he: `אנחנו בבית הספר.` },
+      { id: `They`, subj: `They`, verb: `are`, shortPos: `They're`, neg: `are not`, shortNeg: `They aren't`, adj: `brothers`, he: `הם אחים.` }
+    ];
+
+    const GRAMMAR_QUESTIONS = {
+      be: [
+        {
+          id: `be1`,
+          type: `choice`,
+          prompt: `I ___ happy.`,
+          options: [`am`, `is`, `are`],
+          accepted: [`am`],
+          displayAnswer: `I am happy.`,
+          explain: `עם I תמיד משתמשים ב־am.`
+        },
+        {
+          id: `be2`,
+          type: `text`,
+          prompt: `They are at school. → Write the short form.`,
+          accepted: [`They're at school.`, `They're at school`],
+          displayAnswer: `They're at school.`,
+          explain: `They are מתקצר ל־They're.`
+        },
+        {
+          id: `be3`,
+          type: `text`,
+          prompt: `The cat is under the bed. → Make a Yes/No question.`,
+          accepted: [`Is the cat under the bed?`, `Is the cat under the bed`],
+          displayAnswer: `Is the cat under the bed?`,
+          explain: `מחליפים בין הנושא (The cat) לפועל (is), בלי do/does.`
+        },
+        {
+          id: `be4`,
+          type: `text`,
+          prompt: `Are you hungry? → Give a short negative answer.`,
+          accepted: [`No, I'm not.`, `No, I'm not`, `No, I am not.`, `No, I am not`],
+          displayAnswer: `No, I'm not.`,
+          explain: `בתשובה שלילית קצרה לשאלה Are you...? עונים No, I'm not.`
+        }
+      ],
+      have: [
+        {
+          id: `have1`,
+          type: `choice`,
+          prompt: `We ___ time.`,
+          options: [`have`, `has`],
+          accepted: [`have`],
+          displayAnswer: `We have time.`,
+          explain: `עם I / you / we / they כותבים have.`
+        },
+        {
+          id: `have2`,
+          type: `choice`,
+          prompt: `Dana ___ a big dog.`,
+          options: [`have`, `has`],
+          accepted: [`has`],
+          displayAnswer: `Dana has a big dog.`,
+          explain: `Dana היא שם של אדם אחד (כמו she), לכן כותבים has.`
+        },
+        {
+          id: `have3`,
+          type: `text`,
+          prompt: `___ Ben ___ a cat? (Do / Does ; have / has) · כתבי את השאלה המלאה`,
+          accepted: [`Does Ben have a cat?`, `Does Ben have a cat`],
+          displayAnswer: `Does Ben have a cat?`,
+          explain: `Ben הוא יחיד לכן מתחילים ב־Does, והפועל אחריו נשאר בצורת הבסיס have.`
+        },
+        {
+          id: `have4`,
+          type: `choice`,
+          prompt: `He doesn't ___ a dog.`,
+          options: [`have`, `has`],
+          accepted: [`have`],
+          displayAnswer: `He doesn't have a dog.`,
+          explain: `אחרי don't / doesn't תמיד משתמשים ב־have.`
+        }
+      ],
+      ps: [
+        {
+          id: `ps1`,
+          type: `text`,
+          prompt: `She ___ (watch) TV every day.`,
+          accepted: [`watches`, `She watches TV every day.`, `She watches TV every day`],
+          displayAnswer: `watches`,
+          explain: `הפועל watch מסתיים ב־ch, ועם she מוסיפים es → watches.`
+        },
+        {
+          id: `ps2`,
+          type: `text`,
+          prompt: `The plane ___ (fly) to Japan.`,
+          accepted: [`flies`, `The plane flies to Japan.`, `The plane flies to Japan`],
+          displayAnswer: `flies`,
+          explain: `לפני ה־y ב־fly יש עיצור (l), לכן מחליפים את ה־y ב־ies → flies.`
+        },
+        {
+          id: `ps3`,
+          type: `text`,
+          prompt: `Ben ___ (play) twice a week.`,
+          accepted: [`plays`, `Ben plays twice a week.`, `Ben plays twice a week`],
+          displayAnswer: `plays`,
+          explain: `לפני ה־y ב־play יש אות ניקוד (a), לכן מוסיפים רק s → plays.`
+        },
+        {
+          id: `ps4`,
+          type: `text`,
+          prompt: `His friends ___ (play) every day.`,
+          accepted: [`play`, `His friends play every day.`, `His friends play every day`],
+          displayAnswer: `play`,
+          explain: `His friends הם רבים (they), לכן הפועל נשאר בצורת הבסיס play.`
+        },
+        {
+          id: `ps5`,
+          type: `text`,
+          prompt: `___ he ___ (go) to school every day? + תשובה חיובית קצרה`,
+          accepted: [
+            `Does he go to school every day? Yes, he does.`,
+            `Does he go to school every day? Yes, he does`,
+            `Does / go; Yes, he does.`,
+            `Does go Yes he does`,
+            `Does go Yes, he does`
+          ],
+          displayAnswer: `Does he go to school every day? Yes, he does.`,
+          explain: `עם he שואלים עם Does והפועל נשאר בצורת הבסיס go. בתשובה קצרה: Yes, he does.`
+        },
+        {
+          id: `ps6`,
+          type: `text`,
+          prompt: `She ___ (not / play) every day.`,
+          accepted: [`doesn't play`, `does not play`, `She doesn't play every day.`, `She doesn't play every day`],
+          displayAnswer: `doesn't play`,
+          explain: `שלילה עם she היא doesn't, ואחריה הפועל נשאר בצורת הבסיס play.`
+        }
+      ]
+    };
+
+    const EXTRA_GRAMMAR_POOL = {
+      be: [
+        { q: `The train ___ comfortable.`, opts: [`am`, `is`, `are`], ans: `is`, exp: `The train הוא יחיד (it), לכן is.` },
+        { q: `We ___ ready for the trip.`, opts: [`am`, `is`, `are`], ans: `are`, exp: `עם we משתמשים ב־are.` },
+        { q: `Is Noa in Japan? Yes, ___.`, opts: [`she is`, `she's`, `she does`], ans: `she is`, exp: `בתשובה חיובית קצרה לא מקצרים את הפועל (Yes, she is).` },
+        { q: `Ben and Dana ___ at the train station.`, opts: [`am`, `is`, `are`], ans: `are`, exp: `Ben and Dana הם רבים (they), לכן are.` }
+      ],
+      have: [
+        { q: `Noa and her aunt ___ a small dog.`, opts: [`have`, `has`], ans: `have`, exp: `Noa and her aunt הם רבים (they), לכן have.` },
+        { q: `___ you have two tickets?`, opts: [`Do`, `Does`], ans: `Do`, exp: `עם you שואלים עם Do.` },
+        { q: `My brother doesn't ___ the flu.`, opts: [`have`, `has`], ans: `have`, exp: `אחרי doesn't תמיד בא have.` },
+        { q: `The town ___ a thousand people.`, opts: [`have`, `has`], ans: `has`, exp: `The town הוא יחיד (it), לכן has.` }
+      ],
+      ps: [
+        { q: `Noa ___ (take) a train every week.`, opts: [`take`, `takes`, `takees`], ans: `takes`, exp: `Noa היא יחידה (she), ובדרך כלל מוסיפים s.` },
+        { q: `Every week, she ___ (miss) the bus.`, opts: [`miss`, `misss`, `misses`], ans: `misses`, exp: `הפועל miss מסתיים ב־s, לכן מוסיפים es → misses.` },
+        { q: `Does her aunt ___ (live) near a mountain?`, opts: [`live`, `lives`], ans: `live`, exp: `בשאלה עם Does הפועל נשאר בצורת הבסיס live.` },
+        { q: `They ___ (not / order) pizza every day.`, opts: [`don't order`, `doesn't order`, `don't orders`], ans: `don't order`, exp: `עם they השלילה היא don't + צורת בסיס.` }
+      ]
+    };
+
+    const SPELLING_PRESETS = [`live`, `watch`, `go`, `fly`, `play`, `have`, `miss`, `catch`, `study`, `arrive`, `kiss`, `collect`];
+
+    const VOCAB_PARTS = [
+      { id: `all`, label: `הכל (78)` },
+      { id: `p1`, label: `Part 1 · טיול ליפן` },
+      { id: `p2`, label: `Part 2 · חיות ושלג` },
+      { id: `p3a`, label: `Part 3 · ביטויים עם take` },
+      { id: `p3b`, label: `Part 3 · נסיעה ברכבת` },
+      { id: `p4`, label: `Part 4 · תחרות` },
+      { id: `p5a`, label: `Part 5 · משאלות` },
+      { id: `p5b`, label: `Part 5 · בריאות ועוד` }
+    ];
+
+    const VOCAB_WORDS = [
+      // Part 1: טיול ליפן · עמ׳ 12 (13)
+      { id: `v01`, part: `p1`, partName: `עמ׳ 12 · Part 1 · טיול ליפן`, en: `afraid`, he: `פוחד` },
+      { id: `v02`, part: `p1`, partName: `עמ׳ 12 · Part 1 · טיול ליפן`, en: `anything`, he: `כל דבר, שום דבר` },
+      { id: `v03`, part: `p1`, partName: `עמ׳ 12 · Part 1 · טיול ליפן`, en: `Dear …`, he: `… היקר/ה (פתיחה למכתב)` },
+      { id: `v04`, part: `p1`, partName: `עמ׳ 12 · Part 1 · טיול ליפן`, en: `glad`, he: `שמח` },
+      { id: `v05`, part: `p1`, partName: `עמ׳ 12 · Part 1 · טיול ליפן`, en: `hit`, he: `להכות` },
+      { id: `v06`, part: `p1`, partName: `עמ׳ 12 · Part 1 · טיול ליפן`, en: `island`, he: `אי` },
+      { id: `v07`, part: `p1`, partName: `עמ׳ 12 · Part 1 · טיול ליפן`, en: `leave`, he: `להשאיר` },
+      { id: `v08`, part: `p1`, partName: `עמ׳ 12 · Part 1 · טיול ליפן`, en: `love`, he: `לאהוב` },
+      { id: `v09`, part: `p1`, partName: `עמ׳ 12 · Part 1 · טיול ליפן`, en: `million`, he: `מיליון` },
+      { id: `v10`, part: `p1`, partName: `עמ׳ 12 · Part 1 · טיול ליפן`, en: `order`, he: `להזמין` },
+      { id: `v11`, part: `p1`, partName: `עמ׳ 12 · Part 1 · טיול ליפן`, en: `pick`, he: `לבחור` },
+      { id: `v12`, part: `p1`, partName: `עמ׳ 12 · Part 1 · טיול ליפן`, en: `popular`, he: `פופולרי` },
+      { id: `v13`, part: `p1`, partName: `עמ׳ 12 · Part 1 · טיול ליפן`, en: `team`, he: `קבוצה` },
+
+      // Part 2: חיות חכמות ושלג · עמ׳ 20 (13)
+      { id: `v14`, part: `p2`, partName: `עמ׳ 20 · Part 2 · חיות חכמות ושלג`, en: `about`, he: `בערך` },
+      { id: `v15`, part: `p2`, partName: `עמ׳ 20 · Part 2 · חיות חכמות ושלג`, en: `clever`, he: `חכם` },
+      { id: `v16`, part: `p2`, partName: `עמ׳ 20 · Part 2 · חיות חכמות ושלג`, en: `decide`, he: `להחליט` },
+      { id: `v17`, part: `p2`, partName: `עמ׳ 20 · Part 2 · חיות חכמות ושלג`, en: `famous`, he: `מפורסם` },
+      { id: `v18`, part: `p2`, partName: `עמ׳ 20 · Part 2 · חיות חכמות ושלג`, en: `mountain`, he: `הר` },
+      { id: `v19`, part: `p2`, partName: `עמ׳ 20 · Part 2 · חיות חכמות ושלג`, en: `nature`, he: `טבע` },
+      { id: `v20`, part: `p2`, partName: `עמ׳ 20 · Part 2 · חיות חכמות ושלג`, en: `reason`, he: `סיבה` },
+      { id: `v21`, part: `p2`, partName: `עמ׳ 20 · Part 2 · חיות חכמות ושלג`, en: `return`, he: `לחזור` },
+      { id: `v22`, part: `p2`, partName: `עמ׳ 20 · Part 2 · חיות חכמות ושלג`, en: `saw`, he: `ראה` },
+      { id: `v23`, part: `p2`, partName: `עמ׳ 20 · Part 2 · חיות חכמות ושלג`, en: `several`, he: `כמה, אחדים` },
+      { id: `v24`, part: `p2`, partName: `עמ׳ 20 · Part 2 · חיות חכמות ושלג`, en: `still`, he: `עדיין` },
+      { id: `v25`, part: `p2`, partName: `עמ׳ 20 · Part 2 · חיות חכמות ושלג`, en: `the cold`, he: `הקור` },
+      { id: `v26`, part: `p2`, partName: `עמ׳ 20 · Part 2 · חיות חכמות ושלג`, en: `thousand`, he: `אלף` },
+
+      // Part 3a: ביטויים עם take · עמ׳ 28 (5)
+      { id: `v27`, part: `p3a`, partName: `עמ׳ 28 · Part 3 · ביטויים עם take`, en: `take a picture`, he: `לצלם` },
+      { id: `v28`, part: `p3a`, partName: `עמ׳ 28 · Part 3 · ביטויים עם take`, en: `take a train`, he: `לקחת רכבת, לנסוע ברכבת` },
+      { id: `v29`, part: `p3a`, partName: `עמ׳ 28 · Part 3 · ביטויים עם take`, en: `take (something) away`, he: `לקחת (משהו) משם` },
+      { id: `v30`, part: `p3a`, partName: `עמ׳ 28 · Part 3 · ביטויים עם take`, en: `Take care!`, he: `תשמור/י על עצמך!` },
+      { id: `v31`, part: `p3a`, partName: `עמ׳ 28 · Part 3 · ביטויים עם take`, en: `take (something) off`, he: `להוריד (משהו)` },
+
+      // Part 3b: נסיעה ברכבת · עמ׳ 29 (9)
+      { id: `v32`, part: `p3b`, partName: `עמ׳ 29 · Part 3 · נסיעה ברכבת`, en: `arrive`, he: `להגיע` },
+      { id: `v33`, part: `p3b`, partName: `עמ׳ 29 · Part 3 · נסיעה ברכבת`, en: `catch (a train)`, he: `לתפוס (רכבת)` },
+      { id: `v34`, part: `p3b`, partName: `עמ׳ 29 · Part 3 · נסיעה ברכבת`, en: `comfortable`, he: `נוח` },
+      { id: `v35`, part: `p3b`, partName: `עמ׳ 29 · Part 3 · נסיעה ברכבת`, en: `cost`, he: `לעלות (כסף)` },
+      { id: `v36`, part: `p3b`, partName: `עמ׳ 29 · Part 3 · נסיעה ברכבת`, en: `directly`, he: `ישירות` },
+      { id: `v37`, part: `p3b`, partName: `עמ׳ 29 · Part 3 · נסיעה ברכבת`, en: `get off`, he: `לרדת` },
+      { id: `v38`, part: `p3b`, partName: `עמ׳ 29 · Part 3 · נסיעה ברכבת`, en: `get on`, he: `לעלות` },
+      { id: `v39`, part: `p3b`, partName: `עמ׳ 29 · Part 3 · נסיעה ברכבת`, en: `visitor`, he: `אורח/ת, מבקר/ת` },
+      { id: `v40`, part: `p3b`, partName: `עמ׳ 29 · Part 3 · נסיעה ברכבת`, en: `welcome`, he: `ברוך/ה הבא/ה, ברוכים הבאים` },
+
+      // Part 4: תחרות · עמ׳ 34 (13)
+      { id: `v41`, part: `p4`, partName: `עמ׳ 34 · Part 4 · תחרות`, en: `against`, he: `נגד` },
+      { id: `v42`, part: `p4`, partName: `עמ׳ 34 · Part 4 · תחרות`, en: `all the time`, he: `כל הזמן` },
+      { id: `v43`, part: `p4`, partName: `עמ׳ 34 · Part 4 · תחרות`, en: `collect`, he: `לאסוף` },
+      { id: `v44`, part: `p4`, partName: `עמ׳ 34 · Part 4 · תחרות`, en: `competition`, he: `תחרות` },
+      { id: `v45`, part: `p4`, partName: `עמ׳ 34 · Part 4 · תחרות`, en: `could`, he: `היה יכול` },
+      { id: `v46`, part: `p4`, partName: `עמ׳ 34 · Part 4 · תחרות`, en: `instead`, he: `במקום` },
+      { id: `v47`, part: `p4`, partName: `עמ׳ 34 · Part 4 · תחרות`, en: `mean`, he: `פירושו` },
+      { id: `v48`, part: `p4`, partName: `עמ׳ 34 · Part 4 · תחרות`, en: `message`, he: `הודעה` },
+      { id: `v49`, part: `p4`, partName: `עמ׳ 34 · Part 4 · תחרות`, en: `only`, he: `רק` },
+      { id: `v50`, part: `p4`, partName: `עמ׳ 34 · Part 4 · תחרות`, en: `perfect`, he: `מושלם` },
+      { id: `v51`, part: `p4`, partName: `עמ׳ 34 · Part 4 · תחרות`, en: `pocket`, he: `כיס` },
+      { id: `v52`, part: `p4`, partName: `עמ׳ 34 · Part 4 · תחרות`, en: `so`, he: `כך ש־, לכן` },
+      { id: `v53`, part: `p4`, partName: `עמ׳ 34 · Part 4 · תחרות`, en: `tasty`, he: `טעים` },
+
+      // Part 5a: משאלות · עמ׳ 42 (12)
+      { id: `v54`, part: `p5a`, partName: `עמ׳ 42 · Part 5 · משאלות`, en: `come home`, he: `לחזור הביתה` },
+      { id: `v55`, part: `p5a`, partName: `עמ׳ 42 · Part 5 · משאלות`, en: `date`, he: `פגישה` },
+      { id: `v56`, part: `p5a`, partName: `עמ׳ 42 · Part 5 · משאלות`, en: `excellent`, he: `מצוין` },
+      { id: `v57`, part: `p5a`, partName: `עמ׳ 42 · Part 5 · משאלות`, en: `feel well`, he: `להרגיש טוב` },
+      { id: `v58`, part: `p5a`, partName: `עמ׳ 42 · Part 5 · משאלות`, en: `get the flu`, he: `לחלות בשפעת` },
+      { id: `v59`, part: `p5a`, partName: `עמ׳ 42 · Part 5 · משאלות`, en: `if`, he: `אם` },
+      { id: `v60`, part: `p5a`, partName: `עמ׳ 42 · Part 5 · משאלות`, en: `invite`, he: `להזמין` },
+      { id: `v61`, part: `p5a`, partName: `עמ׳ 42 · Part 5 · משאלות`, en: `keep`, he: `להמשיך` },
+      { id: `v62`, part: `p5a`, partName: `עמ׳ 42 · Part 5 · משאלות`, en: `make a mistake`, he: `לטעות` },
+      { id: `v63`, part: `p5a`, partName: `עמ׳ 42 · Part 5 · משאלות`, en: `really`, he: `מאוד` },
+      { id: `v64`, part: `p5a`, partName: `עמ׳ 42 · Part 5 · משאלות`, en: `should`, he: `רצוי, צריך` },
+      { id: `v65`, part: `p5a`, partName: `עמ׳ 42 · Part 5 · משאלות`, en: `tell a story`, he: `לספר סיפור` },
+
+      // Part 5b: בריאות ועוד · עמ׳ 47 (13)
+      { id: `v66`, part: `p5b`, partName: `עמ׳ 47 · Part 5 · בריאות ועוד`, en: `a while`, he: `זמן מה` },
+      { id: `v67`, part: `p5b`, partName: `עמ׳ 47 · Part 5 · בריאות ועוד`, en: `almost`, he: `כמעט` },
+      { id: `v68`, part: `p5b`, partName: `עמ׳ 47 · Part 5 · בריאות ועוד`, en: `believe`, he: `להאמין` },
+      { id: `v69`, part: `p5b`, partName: `עמ׳ 47 · Part 5 · בריאות ועוד`, en: `both`, he: `שני, שניהם` },
+      { id: `v70`, part: `p5b`, partName: `עמ׳ 47 · Part 5 · בריאות ועוד`, en: `full`, he: `מלא` },
+      { id: `v71`, part: `p5b`, partName: `עמ׳ 47 · Part 5 · בריאות ועוד`, en: `get better`, he: `להחלים` },
+      { id: `v72`, part: `p5b`, partName: `עמ׳ 47 · Part 5 · בריאות ועוד`, en: `kiss`, he: `נשיקה` },
+      { id: `v73`, part: `p5b`, partName: `עמ׳ 47 · Part 5 · בריאות ועוד`, en: `medical`, he: `רפואי` },
+      { id: `v74`, part: `p5b`, partName: `עמ׳ 47 · Part 5 · בריאות ועוד`, en: `miss`, he: `לפספס` },
+      { id: `v75`, part: `p5b`, partName: `עמ׳ 47 · Part 5 · בריאות ועוד`, en: `much`, he: `הרבה` },
+      { id: `v76`, part: `p5b`, partName: `עמ׳ 47 · Part 5 · בריאות ועוד`, en: `nurse`, he: `אחות` },
+      { id: `v77`, part: `p5b`, partName: `עמ׳ 47 · Part 5 · בריאות ועוד`, en: `see`, he: `לפגוש` },
+      { id: `v78`, part: `p5b`, partName: `עמ׳ 47 · Part 5 · בריאות ועוד`, en: `sorry`, he: `מצטער` }
+    ];
+
+    const CONTEXT_QUESTIONS = [
+      { id: `c01`, part: `Part 1 · טיול ליפן`, sentence: `You can (pick / hit) a game to play.`, opts: [`pick`, `hit`], ans: `pick`, speak: `You can pick a game to play.`, explain: `pick = לבחור.` },
+      { id: `c02`, part: `Part 1 · טיול ליפן`, sentence: `We (order / leave) pizza at the restaurant.`, opts: [`order`, `leave`], ans: `order`, speak: `We order pizza at the restaurant.`, explain: `order = להזמין.` },
+      { id: `c03`, part: `Part 2 · חיות ושלג`, sentence: `The town has (about / still) a thousand people.`, opts: [`about`, `still`], ans: `about`, speak: `The town has about a thousand people.`, explain: `about = בערך.` },
+      { id: `c04`, part: `Part 2 · חיות ושלג`, sentence: `The coat helps me in (the cold / nature).`, opts: [`the cold`, `nature`], ans: `the cold`, speak: `The coat helps me in the cold.`, explain: `the cold = הקור.` },
+      { id: `c05`, part: `Part 3 · ביטויים עם take`, sentence: `It is hot. You can (take your coat off / take a picture).`, opts: [`take your coat off`, `take a picture`], ans: `take your coat off`, speak: `It is hot. You can take your coat off.`, explain: `take (something) off = להוריד (משהו).` },
+      { id: `c06`, part: `Part 3 · ביטויים עם take`, sentence: `Bye, Ben! (Take care! / Take a train!) See you soon.`, opts: [`Take care!`, `Take a train!`], ans: `Take care!`, speak: `Bye, Ben! Take care! See you soon.`, explain: `Take care! = תשמור על עצמך!` },
+      { id: `c07`, part: `Part 3 · נסיעה ברכבת`, sentence: `The train is here. We can (get on / get off) now and start our trip.`, opts: [`get on`, `get off`], ans: `get on`, speak: `The train is here. We can get on now and start our trip.`, explain: `get on = לעלות (לרכבת).` },
+      { id: `c08`, part: `Part 3 · נסיעה ברכבת`, sentence: `How much does the ticket (cost / arrive)?`, opts: [`cost`, `arrive`], ans: `cost`, speak: `How much does the ticket cost?`, explain: `cost = לעלות (כסף).` },
+      { id: `c09`, part: `Part 4 · תחרות`, sentence: `Our team plays (against / instead) their team.`, opts: [`against`, `instead`], ans: `against`, speak: `Our team plays against their team.`, explain: `against = נגד.` },
+      { id: `c10`, part: `Part 4 · תחרות`, sentence: `This pizza is (tasty / famous). It tastes good.`, opts: [`tasty`, `famous`], ans: `tasty`, speak: `This pizza is tasty. It tastes good.`, explain: `tasty = טעים.` },
+      { id: `c11`, part: `Part 5 · משאלות`, sentence: `We want to (invite / keep) Dana to the party.`, opts: [`invite`, `keep`], ans: `invite`, speak: `We want to invite Dana to the party.`, explain: `invite = להזמין.` },
+      { id: `c12`, part: `Part 5 · משאלות`, sentence: `Grandpa can (tell a story / get the flu) about his trip to Japan.`, opts: [`tell a story`, `get the flu`], ans: `tell a story`, speak: `Grandpa can tell a story about his trip to Japan.`, explain: `tell a story = לספר סיפור.` },
+      { id: `c13`, part: `Part 5 · בריאות ועוד`, sentence: `The cup is (full / much) of water.`, opts: [`full`, `much`], ans: `full`, speak: `The cup is full of water.`, explain: `full = מלא.` },
+      { id: `c14`, part: `Part 5 · בריאות ועוד`, sentence: `My brother is sick. I want him to (get better / miss) soon.`, opts: [`get better`, `miss`], ans: `get better`, speak: `My brother is sick. I want him to get better soon.`, explain: `get better = להחלים.` }
+    ];
+
+    const READING_SENTENCES = [
+      `Noa lives in Japan.`,
+      `Every week, she takes a train to visit her aunt.`,
+      `The train is comfortable.`,
+      `Her aunt lives near a mountain and has a small dog.`,
+      `Noa and her aunt love nature.`,
+      `They take pictures of birds and eat tasty food together.`
+    ];
+
+    const READING_QUESTIONS = [
+      {
+        id: `r1`,
+        type: `text`,
+        prompt: `Where does Noa live?`,
+        accepted: [`In Japan`, `Japan`, `Noa lives in Japan`, `She lives in Japan`, `She live in Japan`, `Noa live in Japan`],
+        displayAnswer: `In Japan. / She lives in Japan.`
+      },
+      {
+        id: `r2`,
+        type: `text`,
+        prompt: `How often does Noa take the train?`,
+        accepted: [`Every week`, `Once a week`, `She takes a train every week`, `She takes the train every week`, `Every week she takes a train`, `Every week she takes a train to visit her aunt`, `She takes a train every week to visit her aunt`, `Noa takes a train every week`, `Noa takes the train every week`],
+        displayAnswer: `Every week.`
+      },
+      {
+        id: `r3`,
+        type: `choice`,
+        prompt: `Does her aunt have a dog?`,
+        options: [`Yes, she does.`, `No, she doesn't.`],
+        accepted: [`Yes, she does.`],
+        displayAnswer: `Yes, she does.`
+      },
+      {
+        id: `r4`,
+        type: `choice`,
+        prompt: `“Comfortable” means:`,
+        options: [`a. nice to sit in`, `b. very cold`],
+        accepted: [`a. nice to sit in`],
+        displayAnswer: `a. nice to sit in`
+      }
+    ];
+
+    const LISTENING_QUESTIONS = [
+      {
+        id: `l1`,
+        prompt: `Where are Ben and Dana?`,
+        options: [`at the train station`, `at school`],
+        ans: `at the train station`
+      },
+      {
+        id: `l2`,
+        prompt: `How many tickets do they have?`,
+        options: [`one`, `two`],
+        ans: `two`
+      },
+      {
+        id: `l3`,
+        prompt: `When does the train arrive?`,
+        options: [`at nine`, `at ten`],
+        ans: `at nine`
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE (saved in this browser with localStorage)
+    // =========================================================================
+    let appState = {
+      speechRate: 1.0,
+      beMode: `pos`,
+      bePronoun: `I`,
+      grammarAnswers: {},
+      grammarChecked: {},
+      grammarRevealed: { be: false, have: false, ps: false },
+      vocabFilterPart: `all`,
+      vocabSearch: ``,
+      hideMeanings: false,
+      onlyUnlearned: false,
+      knownWords: [],
+      reviewWords: [],
+      fcIndex: 0,
+      fcFlipped: false,
+      contextAnswers: {},
+      contextChecked: false,
+      contextRevealed: false,
+      readingAnswers: {},
+      readingChecked: false,
+      readingRevealed: false,
+      listeningAnswers: {},
+      listeningChecked: false,
+      writing: {
+        s1: `This is `,
+        s2: `She is `,
+        s3: `She has `,
+        s4: `Every week, she `
+      }
+    };
+
+    let fcOrder = VOCAB_WORDS.map((_, i) => i);
+    let currentExtra = { be: 0, have: 0, ps: 0 };
+    let currentDynVocab = null;
+    let activeSpeechBtn = null;
+
+    // =========================================================================
+    // AUDIO & SPEECH HELPERS
+    // =========================================================================
+    // Pre-recorded natural English voice clips (generated with a neural TTS model).
+    // Key = normalized text, value = file name inside ./audio/
+    const AUDIO_MAP = /*AUDIO_MAP_START*/{"i am happy. they are brothers. he is in tel aviv. is it cold today? yes, it is.": "9c462d6c9f.mp3", "i'm happy.": "be3f6c8deb.mp3", "they are brothers.": "e43626d405.mp3", "he is in tel aviv.": "74919ec44f.mp3", "i'm not late.": "6b3b176b9e.mp3", "she isn't hungry.": "5bd7b9d347.mp3", "they aren't ready.": "f6f8ffd2d2.mp3", "is it cold today? yes, it is.": "b1a95698ce.mp3", "are you ready? yes, i am. no, i'm not.": "a794ebafa1.mp3", "we have time. ben has a small cat. does the building have an elevator? yes, it does. ben doesn't have a dog.": "eb1acb2c78.mp3", "we have time.": "4d61ad4299.mp3", "ben has a small cat.": "0e393642a8.mp3", "does the building have an elevator? yes, it does. no, it doesn't.": "f66518fdb1.mp3", "ben doesn't have a dog.": "b91a284300.mp3", "they live in canada. he lives in canada. we study english every day. does she watch tv every day? yes, she does. she doesn't watch tv every day.": "c747f03851.mp3", "we study english every day.": "3bc1b2e201.mp3", "does she watch tv every day? yes, she does. no, she doesn't.": "43b861bf97.mp3", "she doesn't watch tv every day.": "1305a80221.mp3", "i am happy.": "dfbf06549d.mp3", "i'm not happy.": "2081ae99cc.mp3", "am i happy?": "da0d1ba89f.mp3", "he isn't in tel aviv.": "1618a1818f.mp3", "is he in tel aviv?": "56cd5b6b2a.mp3", "she is ready.": "c7bf093121.mp3", "she isn't ready.": "74d704ca8f.mp3", "is she ready?": "579bcbf952.mp3", "it is cold today.": "d5a793b6a5.mp3", "it isn't cold today.": "eb31e02f8d.mp3", "is it cold today?": "54c4e65e51.mp3", "you are hungry.": "434c02c06d.mp3", "you aren't hungry.": "29abc2d9b9.mp3", "are you hungry?": "fae0d9068e.mp3", "we are at school.": "216a94afcd.mp3", "we aren't at school.": "da11f27ad8.mp3", "are we at school?": "bbfe469a79.mp3", "they aren't brothers.": "5a28ed853c.mp3", "are they brothers?": "0cc26ce7d4.mp3", "live. he lives.": "ffee442453.mp3", "watch. he watches.": "063c0516c9.mp3", "go. he goes.": "94e56e87b3.mp3", "fly. he flies.": "788df680d9.mp3", "play. he plays.": "b9ac373555.mp3", "have. he has.": "58e75ef39c.mp3", "miss. he misses.": "d4d5784f53.mp3", "catch. he catches.": "08e3a7d00c.mp3", "study. he studies.": "5e40ea239b.mp3", "arrive. he arrives.": "69a7e523be.mp3", "kiss. he kisses.": "196884406b.mp3", "collect. he collects.": "98941c1a2a.mp3", "they're at school.": "08ff4b6df9.mp3", "is the cat under the bed?": "d72158e478.mp3", "no, i'm not.": "a51b7cb5a2.mp3", "dana has a big dog.": "c3cbcdd20f.mp3", "does ben have a cat?": "ea3387f764.mp3", "he doesn't have a dog.": "ffb87d74af.mp3", "watches": "2d6b6aad43.mp3", "flies": "995b570f44.mp3", "plays": "ed4018190d.mp3", "play": "a3b34c0871.mp3", "does he go to school every day? yes, he does.": "b5cc60efb3.mp3", "doesn't play": "46db6f4c2c.mp3", "afraid": "baacb61489.mp3", "anything": "f0e166dc34.mp3", "dear": "ff17bacf4c.mp3", "glad": "3ad10171fa.mp3", "hit": "f09328d495.mp3", "island": "3dbacfd76b.mp3", "leave": "6c374e7033.mp3", "love": "b5c0b187fe.mp3", "million": "bafd00e88d.mp3", "order": "70a17ffa72.mp3", "pick": "27cf1e3668.mp3", "popular": "5fa3852b08.mp3", "team": "f894427cc1.mp3", "about": "46b3931b99.mp3", "clever": "58b21a134b.mp3", "decide": "681647a719.mp3", "famous": "8d0b660470.mp3", "mountain": "ec6d9c8953.mp3", "nature": "405aaff660.mp3", "reason": "40bea8d637.mp3", "return": "e70c4df10e.mp3", "saw": "a07a8f8eab.mp3", "several": "c902a61794.mp3", "still": "df55340f75.mp3", "the cold": "b0291577d1.mp3", "thousand": "41b1df40c9.mp3", "take a picture": "1559609af7.mp3", "take a train": "eb496fc03b.mp3", "take something away": "b258175f3f.mp3", "take care!": "479ddb683b.mp3", "take something off": "807fa4a860.mp3", "arrive": "a2f26a443b.mp3", "catch (a train)": "b5ae038159.mp3", "comfortable": "ff52b9c1ee.mp3", "cost": "4e1566f079.mp3", "directly": "c674f043fc.mp3", "get off": "25c3ada138.mp3", "get on": "fc94b89254.mp3", "visitor": "127870930d.mp3", "welcome": "40be4e59b9.mp3", "against": "36a3839945.mp3", "all the time": "7a0c6efd49.mp3", "collect": "0788a6922b.mp3", "competition": "3190dbf13b.mp3", "could": "f044136648.mp3", "instead": "8dee491651.mp3", "mean": "b93db18857.mp3", "message": "78e731027d.mp3", "only": "6299ba2cbd.mp3", "perfect": "826ad6b033.mp3", "pocket": "9aa91f81de.mp3", "so": "b807023f87.mp3", "tasty": "eb0c28768b.mp3", "come home": "704e21f873.mp3", "date": "5fc7323119.mp3", "excellent": "7a3af604e5.mp3", "feel well": "be796a3c60.mp3", "get the flu": "421c32e158.mp3", "if": "39c8942e10.mp3", "invite": "f8f9a65ed8.mp3", "keep": "18ccf61d53.mp3", "make a mistake": "6ffa37a823.mp3", "really": "d2d92eb96f.mp3", "should": "55f195813a.mp3", "tell a story": "54399ff26a.mp3", "a while": "f079eb8f56.mp3", "almost": "5634275d69.mp3", "believe": "2d46f62865.mp3", "both": "f6cb3e8164.mp3", "full": "e9dc924f23.mp3", "get better": "111f4cab5c.mp3", "kiss": "4188679c1d.mp3", "medical": "7cbdd4e997.mp3", "miss": "de13fc4490.mp3", "much": "ef56b0b0dd.mp3", "nurse": "0701aa317d.mp3", "see": "1e8e42b87a.mp3", "sorry": "73cf0e3889.mp3", "you can pick a game to play.": "cc0f9bf2e9.mp3", "we order pizza at the restaurant.": "4bf89b0efd.mp3", "the town has about a thousand people.": "fcee1fed82.mp3", "the coat helps me in the cold.": "9b1205fe82.mp3", "it is hot. you can take your coat off.": "1f9ec48596.mp3", "bye, ben! take care! see you soon.": "8ef260b56d.mp3", "the train is here. we can get on now and start our trip.": "eb39fe5f92.mp3", "how much does the ticket cost?": "8ee5e752d4.mp3", "our team plays against their team.": "455a5c6167.mp3", "this pizza is tasty. it tastes good.": "12eb433f62.mp3", "we want to invite dana to the party.": "83aba002a7.mp3", "grandpa can tell a story about his trip to japan.": "b3489f02ac.mp3", "the cup is full of water.": "6d382586d3.mp3", "my brother is sick. i want him to get better soon.": "6e2d78613a.mp3", "noa lives in japan.": "b902d91115.mp3", "every week, she takes a train to visit her aunt.": "cfe1ce176c.mp3", "the train is comfortable.": "c63bca09bb.mp3", "her aunt lives near a mountain and has a small dog.": "b66472b9d7.mp3", "noa and her aunt love nature.": "f60c6cd2eb.mp3", "they take pictures of birds and eat tasty food together.": "95eb60391d.mp3", "where does noa live?": "fcde57d2df.mp3", "how often does noa take the train?": "0ed558a143.mp3", "does her aunt have a dog?": "191778fcce.mp3", "“comfortable” means:": "14cec18ecb.mp3", "where are ben and dana?": "aade035a09.mp3", "how many tickets do they have?": "42cd7af621.mp3", "when does the train arrive?": "2ad3ec56dd.mp3", "ben and dana are at the train station. they have two tickets for the train. the train arrives at nine o'clock.": "739d0fab11.mp3", "yes, it is.": "5fb2ba9ced.mp3", "are you ready?": "9e73efeca8.mp3", "yes, i am.": "1a47b9e93d.mp3", "does the building have an elevator?": "faaa3c08fd.mp3", "yes, it does.": "b4e550bcc8.mp3", "no, it doesn't.": "cd2e3fe808.mp3", "they live in canada.": "f3e9b4fd51.mp3", "he lives in canada.": "c2e2954116.mp3", "does she watch tv every day?": "fc0dda1138.mp3", "yes, she does.": "135f0d5074.mp3", "no, she doesn't.": "fffabf8ae3.mp3", "live.": "fbc077d4f4.mp3", "he lives.": "c1d4d77354.mp3", "watch.": "65acfa4b2a.mp3", "he watches.": "3090ed3281.mp3", "go.": "123a2b91ac.mp3", "he goes.": "358369bdf8.mp3", "fly.": "79e4e0404c.mp3", "he flies.": "7e5ccdd0bb.mp3", "play.": "1daa65a17b.mp3", "he plays.": "f00710e189.mp3", "have.": "1c7c6d46c5.mp3", "he has.": "74549a0d83.mp3", "miss.": "2a6567fe29.mp3", "he misses.": "6d953c3ad2.mp3", "catch.": "9260cfe28b.mp3", "he catches.": "be5b09e03e.mp3", "study.": "989f64789c.mp3", "he studies.": "bc580ac529.mp3", "arrive.": "eed8938160.mp3", "he arrives.": "2a6896fffc.mp3", "kiss.": "8325373464.mp3", "he kisses.": "edb3da9b4e.mp3", "collect.": "1dd2c8c6db.mp3", "he collects.": "16d1c5e511.mp3", "does he go to school every day?": "472b61bd7b.mp3", "yes, he does.": "39e07020a4.mp3", "it is hot.": "7459af449e.mp3", "you can take your coat off.": "cf76f916bf.mp3", "bye, ben!": "f3dfedbde2.mp3", "see you soon.": "5c96d81d71.mp3", "the train is here.": "c757751440.mp3", "we can get on now and start our trip.": "6fccab887f.mp3", "this pizza is tasty.": "435a7bc70b.mp3", "it tastes good.": "462b26186f.mp3", "my brother is sick.": "68ac539890.mp3", "i want him to get better soon.": "75297a4581.mp3", "ben and dana are at the train station.": "2fd2e1e511.mp3", "they have two tickets for the train.": "b298355f96.mp3", "the train arrives at nine o'clock.": "3b41a1b342.mp3"}/*AUDIO_MAP_END*/;
+    const audioPlayer = new Audio();
+    audioPlayer.preload = `auto`;
+    let audioQueueToken = 0;
+
+    function cleanForSpeech(text) {
+      return String(text || ``)
+        .replace(/\(something\)/g, `something`)
+        .replace(/…/g, ``)
+        .replace(/[’‘]/g, `'`)
+        .replace(/\s+/g, ` `)
+        .trim();
+    }
+
+    function audioKey(text) {
+      return cleanForSpeech(text).toLowerCase();
+    }
+
+    function clipFor(text) {
+      return AUDIO_MAP[audioKey(text)] || null;
+    }
+
+    function playFeedbackTone(isPositive) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = `sine`;
+        osc.frequency.setValueAtTime(isPositive ? 523.25 : 260, ctx.currentTime);
+        if (isPositive) {
+          osc.frequency.exponentialRampToValueAtTime(659.25, ctx.currentTime + 0.11);
+        }
+        gain.gain.setValueAtTime(0.06, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.23);
+      } catch (err) {
+        // Ignore audio context restriction errors silently
+      }
+    }
+
+    function clearSpeakingState() {
+      if (activeSpeechBtn) {
+        activeSpeechBtn.classList.remove(`is-speaking`);
+        activeSpeechBtn = null;
+      }
+      document.body.classList.remove(`is-playing`);
+      const spans = document.querySelectorAll(`.passage-sentence.is-reading`);
+      spans.forEach(sp => sp.classList.remove(`is-reading`));
+    }
+
+    function stopAllSpeech() {
+      audioQueueToken += 1;
+      try { audioPlayer.pause(); } catch (e) {}
+      if (`speechSynthesis` in window) {
+        window.speechSynthesis.cancel();
+      }
+      clearSpeakingState();
+    }
+
+    // Fallback only (for free text the student types): pick the most natural voice on the device
+    let cachedVoice = null;
+    function pickEnglishVoice() {
+      if (!(`speechSynthesis` in window)) return null;
+      if (cachedVoice) return cachedVoice;
+      const voices = (window.speechSynthesis.getVoices() || []).filter(v => v.lang && v.lang.toLowerCase().startsWith(`en`));
+      if (!voices.length) return null;
+      const score = v => {
+        const n = (v.name || ``).toLowerCase();
+        let s = 0;
+        if (/natural|neural|online/.test(n)) s += 50;
+        if (/premium|enhanced/.test(n)) s += 40;
+        if (/google us english|google uk english female/.test(n)) s += 35;
+        if (/samantha|ava|allison|aria|jenny|zoe|serena|karen|daniel/.test(n)) s += 25;
+        if (/en[-_]us/i.test(v.lang)) s += 10;
+        if (/en[-_]gb/i.test(v.lang)) s += 6;
+        if (/compact|espeak|robot|novelty|bad news|bells|boing|bubbles|cellos|whisper|zarvox|trinoids|albert|jester|organ|superstar|wobble/.test(n)) s -= 100;
+        return s;
+      };
+      cachedVoice = voices.sort((a, b) => score(b) - score(a))[0];
+      return cachedVoice;
+    }
+    if (`speechSynthesis` in window) {
+      window.speechSynthesis.onvoiceschanged = () => { cachedVoice = null; };
+    }
+
+    function speakWithDeviceVoice(text, rate, onDone) {
+      const statusEl = document.getElementById(`audio-status-note`);
+      if (!(`speechSynthesis` in window)) {
+        if (statusEl) statusEl.textContent = `הדפדפן לא תומך בהקראה של טקסט חופשי.`;
+        onDone && onDone();
+        return;
+      }
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = `en-US`;
+      utter.rate = rate;
+      const voice = pickEnglishVoice();
+      if (voice) utter.voice = voice;
+      utter.onend = () => onDone && onDone();
+      utter.onerror = () => onDone && onDone();
+      window.speechSynthesis.speak(utter);
+    }
+
+    function playClip(file, rate, onDone, onFail) {
+      audioPlayer.onended = () => onDone && onDone();
+      audioPlayer.onerror = () => onFail && onFail();
+      const packed = window.AUDIO_DATA && window.AUDIO_DATA[file];
+      audioPlayer.src = packed ? `data:audio/mpeg;base64,${packed}` : `audio/${file}`;
+      audioPlayer.playbackRate = rate;
+      try { audioPlayer.preservesPitch = true; audioPlayer.webkitPreservesPitch = true; } catch (e) {}
+      const p = audioPlayer.play();
+      if (p && p.catch) p.catch(() => onFail && onFail());
+    }
+
+    // Plays one piece of text: natural recording if we have it, device voice otherwise
+    function sayOne(text, rate, onDone) {
+      const token = audioQueueToken;
+      const done = () => { if (token === audioQueueToken) onDone && onDone(); };
+      const file = clipFor(text);
+      if (file) {
+        playClip(file, rate, done, () => { if (token === audioQueueToken) speakWithDeviceVoice(text, rate, done); });
+      } else {
+        speakWithDeviceVoice(text, rate, done);
+      }
+    }
+
+    function speakText(rawText, btnEl, rateOverride) {
+      const text = cleanForSpeech(rawText);
+      if (!text) return;
+      const wasActive = btnEl && activeSpeechBtn === btnEl;
+      stopAllSpeech();
+      if (wasActive) return; // second tap on the same button = stop
+      const rate = typeof rateOverride === `number` ? rateOverride : appState.speechRate;
+      if (btnEl) {
+        activeSpeechBtn = btnEl;
+        btnEl.classList.add(`is-speaking`);
+      }
+      document.body.classList.add(`is-playing`);
+      const statusEl = document.getElementById(`audio-status-note`);
+      if (statusEl) statusEl.textContent = ``;
+      // A recording for the whole text, or else play it sentence by sentence from recordings
+      if (clipFor(text)) {
+        sayOne(text, rate, clearSpeakingState);
+        return;
+      }
+      const parts = text.match(/[^.?!]+[.?!]+/g);
+      if (parts && parts.length > 1 && parts.every(p => clipFor(p.trim()))) {
+        playSequence(parts.map(p => p.trim()), rate, null, clearSpeakingState);
+        return;
+      }
+      sayOne(text, rate, clearSpeakingState);
+    }
+
+    function playSequence(list, rate, onEach, onFinish) {
+      let i = 0;
+      const token = audioQueueToken;
+      const next = () => {
+        if (token !== audioQueueToken) return;
+        if (i >= list.length) { onFinish && onFinish(); return; }
+        onEach && onEach(i);
+        const t = list[i];
+        i += 1;
+        sayOne(t, rate, next);
+      };
+      next();
+    }
+
+    function setSpeechRate(rate) {
+      appState.speechRate = rate;
+      const b1 = document.getElementById(`rate-normal`);
+      const b2 = document.getElementById(`rate-slow`);
+      if (b1) b1.setAttribute(`aria-pressed`, rate === 1.0 ? `true` : `false`);
+      if (b2) b2.setAttribute(`aria-pressed`, rate !== 1.0 ? `true` : `false`);
+      saveState();
+    }
+
+    // =========================================================================
+    // STATE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = `mika-english-unit1-v2`;
+    let saveTimer = null;
+    function saveState() {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+      }, 150);
+    }
+
+    // Lenient comparison: ignores case, extra spaces and punctuation (. , ? !), unifies apostrophes
+    function normalizeText(s) {
+      return String(s || ``)
+        .toLowerCase()
+        .replace(/[’‘`´]/g, `'`)
+        .replace(/[.,?!;:"“”/]/g, ` `)
+        .replace(/\s+/g, ` `)
+        .trim();
+    }
+
+    // Returns: 'empty' | 'correct' | 'almost' (only the apostrophe is missing) | 'wrong'
+    function evalAnswer(accepted, val) {
+      const v = normalizeText(val);
+      if (!v) return `empty`;
+      if (accepted.some(a => normalizeText(a) === v)) return `correct`;
+      const noApo = s => normalizeText(s).replace(/'/g, ``);
+      if (accepted.some(a => noApo(a) === noApo(val))) return `almost`;
+      return `wrong`;
+    }
+
+    function feedbackBadge(status, explain, okWord, badWord) {
+      if (status === `correct`) return `<span class="quiz-feedback is-correct">✓ ${okWord || `נכון מאוד!`} ${explain ? `· ${explain}` : ``}</span>`;
+      if (status === `almost`) return `<span class="quiz-feedback is-almost">כמעט! חסר גרש ( ' ) בקיצור. ${explain ? `· ${explain}` : ``}</span>`;
+      if (status === `empty`) return `<span class="quiz-feedback is-wrong">עוד לא ענית על השאלה הזו.</span>`;
+      return `<span class="quiz-feedback is-wrong">✗ ${badWord || `לא נכון, נסי שוב.`} ${explain ? `· רמז: ${explain}` : ``}</span>`;
+    }
+
+    function scoreBadge(right, total) {
+      const all = right === total;
+      return `<span class="score-badge ${all ? `is-all` : ``}">${all ? `🎉 ` : ``}${right} מתוך ${total} נכונות</span>`;
+    }
+
+    // =========================================================================
+    // GRAMMAR: VERB TO BE LAB & QUESTIONS
+    // =========================================================================
+    function setBeMode(mode) {
+      appState.beMode = mode;
+      [`pos`, `neg`, `q`].forEach(m => {
+        const el = document.getElementById(`be-mode-${m}`);
+        if (el) el.setAttribute(`aria-pressed`, m === mode ? `true` : `false`);
+      });
+      renderBeLab();
+      saveState();
+    }
+
+    function selectBePronoun(id) {
+      appState.bePronoun = id;
+      renderBeLab();
+      saveState();
+    }
+
+    function getBeLabOutput() {
+      const p = BE_PRONOUNS.find(item => item.id === appState.bePronoun) || BE_PRONOUNS[0];
+      if (appState.beMode === `pos`) {
+        return {
+          html: `${p.subj} <em>${p.verb}</em> ${p.adj}.`,
+          plain: `${p.subj} ${p.verb} ${p.adj}.`,
+          sub: `קיצור: ${p.shortPos} ${p.adj}. · ${p.he}`
+        };
+      }
+      if (appState.beMode === `neg`) {
+        return {
+          html: `${p.subj} <em>${p.neg}</em> ${p.adj}.`,
+          plain: `${p.shortNeg} ${p.adj}.`,
+          sub: `קיצור: ${p.shortNeg} ${p.adj}. · שלילה עם not`
+        };
+      }
+      const capVerb = p.verb.charAt(0).toUpperCase() + p.verb.slice(1);
+      const subjLower = p.subj === `I` ? `I` : p.subj.toLowerCase();
+      return {
+        html: `<em>${capVerb}</em> ${subjLower} ${p.adj}?`,
+        plain: `${capVerb} ${subjLower} ${p.adj}?`,
+        sub: p.id === `You`
+          ? `תשובה קצרה: Yes, I am. / No, I'm not.`
+          : `תשובה קצרה: Yes, ${subjLower} ${p.verb}. / No, ${p.id === `I` ? `I'm not` : p.shortNeg.charAt(0).toLowerCase() + p.shortNeg.slice(1)}.`
+      };
+    }
+
+    function renderBeLab() {
+      const row = document.getElementById(`be-pronouns`);
+      if (row) {
+        row.innerHTML = BE_PRONOUNS.map(p => {
+          const active = p.id === appState.bePronoun ? `true` : `false`;
+          return `<button type="button" class="chip" aria-pressed="${active}" onclick="selectBePronoun('${p.id}')"><bdi dir="ltr">${p.subj}</bdi></button>`;
+        }).join(``);
+      }
+      const out = getBeLabOutput();
+      const sEl = document.getElementById(`be-lab-sentence`);
+      const subEl = document.getElementById(`be-lab-sub`);
+      if (sEl) sEl.innerHTML = out.html;
+      if (subEl) subEl.textContent = out.sub;
+    }
+
+    function speakBeLab(btn) {
+      const out = getBeLabOutput();
+      speakText(out.plain, btn);
+    }
+
+    // =========================================================================
+    // GRAMMAR: SPELLING LAB (PRESENT SIMPLE)
+    // =========================================================================
+    function analyzeVerbSpelling(raw) {
+      const verb = String(raw || ``).trim().toLowerCase().replace(/[^a-z]/g, ``);
+      if (!verb) {
+        return { base: `...`, suffix: ``, result: `...`, rule: `הקלידי פועל באנגלית (למשל fly או watch).`, tag: `המתנה לקלט` };
+      }
+      if (verb === `have`) {
+        return { base: `have`, suffix: `has`, result: `has`, rule: `הפועל have הוא יוצא דופן והופך ל־has.`, tag: `יוצא דופן` };
+      }
+      if (/(s|ch|sh|x|o|z)$/.test(verb)) {
+        return {
+          base: verb,
+          suffix: `es`,
+          result: `${verb}<em>es</em>`,
+          rule: `הפועל מסתיים באחת האותיות s, ch, sh, x, o, z ← מוסיפים es.`,
+          tag: `סיומת +es`
+        };
+      }
+      if (/[^aeiou]y$/.test(verb)) {
+        const stem = verb.slice(0, -1);
+        return {
+          base: verb,
+          suffix: `ies`,
+          result: `${stem}<em>ies</em>`,
+          rule: `לפני האות y יש עיצור ← מחליפים את ה־y ב־ies.`,
+          tag: `עיצור + y`
+        };
+      }
+      if (/[aeiou]y$/.test(verb)) {
+        return {
+          base: verb,
+          suffix: `s`,
+          result: `${verb}<em>s</em>`,
+          rule: `לפני האות y יש אות ניקוד (a, e, i, o, u) ← מוסיפים רק s.`,
+          tag: `אות ניקוד + y`
+        };
+      }
+      return {
+        base: verb,
+        suffix: `s`,
+        result: `${verb}<em>s</em>`,
+        rule: `ברוב הפעלים מוסיפים s רגילה.`,
+        tag: `כלל רגיל +s`
+      };
+    }
+
+    function renderSpellingPresets(selected) {
+      const box = document.getElementById(`spelling-presets`);
+      if (!box) return;
+      box.innerHTML = SPELLING_PRESETS.map(v => {
+        const pressed = v === selected ? `true` : `false`;
+        return `<button type="button" class="chip" aria-pressed="${pressed}" onclick="pickSpellingPreset('${v}')"><bdi dir="ltr">${v}</bdi></button>`;
+      }).join(``);
+    }
+
+    function pickSpellingPreset(verb) {
+      const inp = document.getElementById(`spell-verb-input`);
+      if (inp) inp.value = verb;
+      updateSpellingLab(verb);
+    }
+
+    function updateSpellingLab(val) {
+      const info = analyzeVerbSpelling(val);
+      renderSpellingPresets(info.base);
+      const resEl = document.getElementById(`spell-lab-result`);
+      const whyEl = document.getElementById(`spell-lab-why`);
+      const tagEl = document.getElementById(`spell-lab-tag`);
+      if (resEl) resEl.innerHTML = info.base === `have` ? `have → <em>has</em>` : `${info.base} → ${info.result}`;
+      if (whyEl) whyEl.textContent = info.rule;
+      if (tagEl) tagEl.textContent = info.tag;
+    }
+
+    function speakSpellingLab(btn) {
+      const inp = document.getElementById(`spell-verb-input`);
+      const info = analyzeVerbSpelling(inp ? inp.value : `fly`);
+      const conjugated = info.result.replace(/<\/?em>/g, ``);
+      speakText(`${info.base}. He ${conjugated}.`, btn);
+    }
+
+    // =========================================================================
+    // GRAMMAR EXERCISES RENDERING & CHECKING
+    // =========================================================================
+    function renderGrammarSection(key) {
+      const container = document.getElementById(`quiz-${key}-list`);
+      if (!container) return;
+      const list = GRAMMAR_QUESTIONS[key];
+      const isChecked = !!appState.grammarChecked[key];
+      const isRevealed = !!appState.grammarRevealed[key];
+
+      if (!appState.itemChecked) appState.itemChecked = {};
+      const rightCount = list.filter(item => evalAnswer(item.accepted, appState.grammarAnswers[item.id]) === `correct`).length;
+      const scoreHtml = isChecked ? `<div>${scoreBadge(rightCount, list.length)}</div>` : ``;
+
+      container.innerHTML = scoreHtml + list.map((item, idx) => {
+        const userVal = appState.grammarAnswers[item.id] || ``;
+        const status = evalAnswer(item.accepted, userVal);
+        const showFb = isChecked || !!appState.itemChecked[item.id];
+        let controlHtml = ``;
+
+        if (item.type === `choice`) {
+          controlHtml = `<div class="chip-row">${item.options.map(opt => {
+            const pressed = normalizeText(userVal) === normalizeText(opt);
+            let cls = `chip`;
+            if (showFb && pressed) cls += status === `correct` ? ` is-correct` : ` is-wrong`;
+            return `<button type="button" class="${cls}" aria-pressed="${pressed}" onclick="setGrammarChoice('${key}','${item.id}',\`${opt}\`)"><bdi dir="ltr">${opt}</bdi></button>`;
+          }).join(``)}</div>`;
+        } else {
+          let inputCls = `input-pill en-block`;
+          if (showFb && status !== `empty`) inputCls += status === `correct` ? ` is-correct` : (status === `almost` ? ` is-almost` : ` is-wrong`);
+          controlHtml = `<div class="field-group answer-field">
+            <label for="inp-${item.id}" class="field-label">התשובה שלך (באנגלית)</label>
+            <div class="input-with-btn">
+              <input type="text" id="inp-${item.id}" class="${inputCls}" value="${escapeAttr(userVal)}" dir="ltr" lang="en" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="done"
+                oninput="setGrammarText('${item.id}', this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();checkGrammarItem('${key}','${item.id}');}">
+              <button type="button" class="btn btn-primary btn-sm" onclick="checkGrammarItem('${key}','${item.id}')">בדיקה</button>
+            </div>
+          </div>`;
+        }
+
+        const feedbackHtml = showFb ? feedbackBadge(status, item.explain) : ``;
+        const canHear = isRevealed || (showFb && status === `correct`);
+        const revealHtml = isRevealed
+          ? `<div class="answer-reveal-box"><strong>תשובה:</strong> <bdi dir="ltr">${item.displayAnswer}</bdi> · <span class="muted">${item.explain}</span></div>`
+          : ``;
+        const hearBtn = canHear
+          ? `<button type="button" class="btn-audio btn-audio-mini" onclick="speakText(\`${item.displayAnswer}\`, this)" aria-label="השמע את התשובה">🔊 שמעי</button>`
+          : ``;
+
+        return `<div class="quiz-item">
+          <div class="quiz-prompt-row">
+            <span class="quiz-prompt-en">${idx + 1}. ${item.prompt}</span>
+            ${hearBtn}
+          </div>
+          <div class="quiz-answer-row">${controlHtml}</div>
+          <div id="fb-${item.id}">${feedbackHtml}</div>
+          ${revealHtml}
+        </div>`;
+      }).join(``);
+
+      renderExtraGrammar(key);
+    }
+
+    function setGrammarChoice(key, qid, val) {
+      if (!appState.itemChecked) appState.itemChecked = {};
+      appState.grammarAnswers[qid] = val;
+      appState.itemChecked[qid] = true;
+      const item = GRAMMAR_QUESTIONS[key].find(q => q.id === qid);
+      playFeedbackTone(item && evalAnswer(item.accepted, val) === `correct`);
+      renderGrammarSection(key);
+      updateProgressStats();
+      saveState();
+    }
+
+    function setGrammarText(qid, val) {
+      appState.grammarAnswers[qid] = val;
+      clearItemFeedback(qid, `inp-${qid}`);
+      updateProgressStats();
+      saveState();
+    }
+
+    // While the student edits a checked answer, remove the old feedback without re-rendering (keeps keyboard open)
+    function clearItemFeedback(qid, inputId) {
+      if (appState.itemChecked && appState.itemChecked[qid]) appState.itemChecked[qid] = false;
+      const fb = document.getElementById(`fb-${qid}`);
+      if (fb) fb.innerHTML = ``;
+      const inp = document.getElementById(inputId);
+      if (inp) inp.classList.remove(`is-correct`, `is-wrong`, `is-almost`);
+    }
+
+    function checkGrammarItem(key, qid) {
+      if (!appState.itemChecked) appState.itemChecked = {};
+      const inp = document.getElementById(`inp-${qid}`);
+      if (inp) appState.grammarAnswers[qid] = inp.value;
+      appState.itemChecked[qid] = true;
+      const item = GRAMMAR_QUESTIONS[key].find(q => q.id === qid);
+      playFeedbackTone(item && evalAnswer(item.accepted, appState.grammarAnswers[qid]) === `correct`);
+      renderGrammarSection(key);
+      updateProgressStats();
+      saveState();
+    }
+
+    function checkGrammarSection(key) {
+      GRAMMAR_QUESTIONS[key].forEach(item => {
+        const inp = document.getElementById(`inp-${item.id}`);
+        if (inp) appState.grammarAnswers[item.id] = inp.value;
+      });
+      appState.grammarChecked[key] = true;
+      renderGrammarSection(key);
+      const list = GRAMMAR_QUESTIONS[key];
+      const allRight = list.every(item => evalAnswer(item.accepted, appState.grammarAnswers[item.id]) === `correct`);
+      playFeedbackTone(allRight);
+      updateProgressStats();
+      saveState();
+      const box = document.getElementById(`quiz-${key}-list`);
+      if (box) box.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function toggleGrammarReveal(key) {
+      appState.grammarRevealed[key] = !appState.grammarRevealed[key];
+      renderGrammarSection(key);
+      saveState();
+    }
+
+    function renderExtraGrammar(key, chosenOpt) {
+      const box = document.getElementById(`extra-${key}-box`);
+      if (!box) return;
+      const pool = EXTRA_GRAMMAR_POOL[key];
+      const item = pool[currentExtra[key] % pool.length];
+      let feedback = ``;
+      if (chosenOpt) {
+        const ok = chosenOpt === item.ans;
+        feedback = `<span class="quiz-feedback ${ok ? `is-correct` : `is-wrong`}">${ok ? `מצוין!` : `נסו שוב  · `} ${item.exp}</span>`;
+      }
+      box.innerHTML = `
+        <div class="chip-row" style="justify-content: space-between;">
+          <strong>תרגול נוסף (דינמי):</strong>
+          <button type="button" class="btn btn-soft btn-sm" onclick="nextExtraGrammar('${key}')">עוד שאלה</button>
+        </div>
+        <div class="quiz-prompt-en">${item.q}</div>
+        <div class="chip-row">
+          ${item.opts.map(opt => {
+            let cls = `chip`;
+            if (chosenOpt === opt) cls += opt === item.ans ? ` is-correct` : ` is-wrong`;
+            return `<button type="button" class="${cls}" onclick="answerExtraGrammar('${key}', \`${opt}\`)"><bdi dir="ltr">${opt}</bdi></button>`;
+          }).join(``)}
+        </div>
+        ${feedback}
+      `;
+    }
+
+    function answerExtraGrammar(key, opt) {
+      const pool = EXTRA_GRAMMAR_POOL[key];
+      const item = pool[currentExtra[key] % pool.length];
+      playFeedbackTone(opt === item.ans);
+      renderExtraGrammar(key, opt);
+    }
+
+    function nextExtraGrammar(key) {
+      currentExtra[key] = (currentExtra[key] + 1) % EXTRA_GRAMMAR_POOL[key].length;
+      renderExtraGrammar(key);
+    }
+
+    // =========================================================================
+    // VOCABULARY: FILTERS, FLASHCARDS, LIST & CONTEXT
+    // =========================================================================
+    function getFilteredVocab() {
+      const q = appState.vocabSearch.trim().toLowerCase();
+      return VOCAB_WORDS.filter(w => {
+        if (appState.vocabFilterPart !== `all` && w.part !== appState.vocabFilterPart) return false;
+        if (appState.onlyUnlearned && appState.knownWords.includes(w.id)) return false;
+        if (q && !w.en.toLowerCase().includes(q) && !w.he.includes(q)) return false;
+        return true;
+      });
+    }
+
+    function renderVocabFilters() {
+      const box = document.getElementById(`vocab-part-filters`);
+      if (!box) return;
+      box.innerHTML = VOCAB_PARTS.map(p => {
+        const pressed = appState.vocabFilterPart === p.id ? `true` : `false`;
+        return `<button type="button" class="chip" aria-pressed="${pressed}" onclick="setVocabFilter('${p.id}')">${p.label}</button>`;
+      }).join(``);
+    }
+
+    function setVocabFilter(partId) {
+      appState.vocabFilterPart = partId;
+      appState.fcIndex = 0;
+      appState.fcFlipped = false;
+      syncFlashcardOrder();
+      renderVocabFilters();
+      renderFlashcard();
+      renderVocabGrid();
+      saveState();
+    }
+
+    function setVocabSearch(val) {
+      appState.vocabSearch = val;
+      renderVocabGrid();
+    }
+
+    function toggleHideMeanings() {
+      appState.hideMeanings = !appState.hideMeanings;
+      const btn = document.getElementById(`btn-hide-meanings`);
+      if (btn) btn.setAttribute(`aria-pressed`, appState.hideMeanings ? `true` : `false`);
+      renderVocabGrid();
+      saveState();
+    }
+
+    function toggleOnlyUnlearned() {
+      appState.onlyUnlearned = !appState.onlyUnlearned;
+      const btn = document.getElementById(`btn-only-unlearned`);
+      if (btn) btn.setAttribute(`aria-pressed`, appState.onlyUnlearned ? `true` : `false`);
+      syncFlashcardOrder();
+      renderFlashcard();
+      renderVocabGrid();
+      saveState();
+    }
+
+    function syncFlashcardOrder() {
+      const filtered = getFilteredVocab();
+      fcOrder = filtered.map(w => VOCAB_WORDS.findIndex(x => x.id === w.id));
+      if (appState.fcIndex >= fcOrder.length) appState.fcIndex = 0;
+    }
+
+    function shuffleFlashcards() {
+      syncFlashcardOrder();
+      for (let i = fcOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = fcOrder[i];
+        fcOrder[i] = fcOrder[j];
+        fcOrder[j] = tmp;
+      }
+      appState.fcIndex = 0;
+      appState.fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      if (fcOrder.length === 0) syncFlashcardOrder();
+      const counter = document.getElementById(`fc-counter`);
+      const badge = document.getElementById(`fc-part-badge`);
+      const wordEl = document.getElementById(`fc-word`);
+      const meanEl = document.getElementById(`fc-meaning`);
+      const flipBtn = document.getElementById(`btn-fc-flip`);
+
+      if (fcOrder.length === 0) {
+        if (counter) counter.textContent = `אין כרטיסיות בסינון הנוכחי`;
+        if (wordEl) wordEl.textContent = `All mastered!`;
+        if (meanEl) { meanEl.textContent = `שלטי בכל המילים בחלק זה`; meanEl.hidden = false; }
+        return;
+      }
+
+      const word = VOCAB_WORDS[fcOrder[appState.fcIndex]];
+      if (counter) counter.textContent = `כרטיסייה ${appState.fcIndex + 1} מתוך ${fcOrder.length}`;
+      if (badge) badge.textContent = word.partName;
+      if (wordEl) wordEl.textContent = word.en;
+      if (meanEl) {
+        meanEl.textContent = word.he;
+        meanEl.hidden = !appState.fcFlipped;
+      }
+      if (flipBtn) flipBtn.textContent = appState.fcFlipped ? `הסתר פירוש` : `הפוך כרטיסייה`;
+    }
+
+    function flipFlashcard() {
+      appState.fcFlipped = !appState.fcFlipped;
+      renderFlashcard();
+    }
+
+    function nextFlashcard() {
+      if (fcOrder.length === 0) return;
+      appState.fcIndex = (appState.fcIndex + 1) % fcOrder.length;
+      appState.fcFlipped = false;
+      renderFlashcard();
+      saveState();
+    }
+
+    function prevFlashcard() {
+      if (fcOrder.length === 0) return;
+      appState.fcIndex = (appState.fcIndex - 1 + fcOrder.length) % fcOrder.length;
+      appState.fcFlipped = false;
+      renderFlashcard();
+      saveState();
+    }
+
+    function speakFlashcard(btn) {
+      if (fcOrder.length === 0) return;
+      const word = VOCAB_WORDS[fcOrder[appState.fcIndex]];
+      speakText(word.en, btn);
+    }
+
+    function markFlashcardKnown(isKnown) {
+      if (fcOrder.length === 0) return;
+      const word = VOCAB_WORDS[fcOrder[appState.fcIndex]];
+      toggleWordKnown(word.id, isKnown);
+      playFeedbackTone(isKnown);
+      nextFlashcard();
+    }
+
+    function toggleWordKnown(wordId, forceVal) {
+      const idx = appState.knownWords.indexOf(wordId);
+      const shouldAdd = typeof forceVal === `boolean` ? forceVal : idx === -1;
+      if (shouldAdd && idx === -1) {
+        appState.knownWords.push(wordId);
+      } else if (!shouldAdd && idx !== -1) {
+        appState.knownWords.splice(idx, 1);
+      }
+      renderVocabGrid();
+      updateProgressStats();
+      saveState();
+    }
+
+    function renderVocabGrid() {
+      const grid = document.getElementById(`vocab-grid`);
+      const countEl = document.getElementById(`vocab-visible-count`);
+      if (!grid) return;
+      const list = getFilteredVocab();
+      if (countEl) countEl.textContent = String(list.length);
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="well">לא נמצאו מילים בסינון זה. נסי לנקות את תיבת החיפוש או לבחור "הכל".</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(w => {
+        const known = appState.knownWords.includes(w.id);
+        const hideCls = appState.hideMeanings ? `vocab-he is-hidden` : `vocab-he`;
+        return `<div class="vocab-card ${known ? `is-known` : ``}">
+          <div class="vocab-top">
+            <div>
+              <div class="vocab-en">${w.en}</div>
+              <span class="muted" style="font-size: 0.75rem;">${w.partName}</span>
+            </div>
+            <button type="button" class="btn-audio btn-audio-mini" onclick="speakText(\`${w.en}\`, this)" aria-label="השמע ${w.en}">🔊</button>
+          </div>
+          <div class="${hideCls}" onclick="this.classList.remove('is-hidden')" title="לחצי לחשיפה">${w.he}</div>
+          <div class="vocab-actions">
+            <button type="button" class="chip" style="min-height: 36px; font-size: 0.82rem;" aria-pressed="${known ? `true` : `false`}" onclick="toggleWordKnown('${w.id}')">
+              ${known ? `יודעת` : `סמני כיודעת`}
+            </button>
+          </div>
+        </div>`;
+      }).join(``);
+    }
+
+    // Context Sentences
+    function renderContextQuiz() {
+      const box = document.getElementById(`context-quiz-list`);
+      if (!box) return;
+      if (!appState.itemChecked) appState.itemChecked = {};
+      const right = CONTEXT_QUESTIONS.filter(c => appState.contextAnswers[c.id] === c.ans).length;
+      const scoreHtml = appState.contextChecked ? `<div>${scoreBadge(right, CONTEXT_QUESTIONS.length)}</div>` : ``;
+      box.innerHTML = scoreHtml + CONTEXT_QUESTIONS.map((item, idx) => {
+        const sel = appState.contextAnswers[item.id] || ``;
+        const ok = sel === item.ans;
+        const showFb = appState.contextChecked || !!appState.itemChecked[item.id];
+        const pills = item.opts.map(opt => {
+          const pressed = sel === opt;
+          let cls = `chip`;
+          if (showFb && pressed) cls += ok ? ` is-correct` : ` is-wrong`;
+          return `<button type="button" class="${cls}" aria-pressed="${pressed}" onclick="setContextAnswer('${item.id}', \`${opt}\`)"><bdi dir="ltr">${opt}</bdi></button>`;
+        }).join(``);
+
+        const feedback = showFb
+          ? (sel
+              ? (ok ? `<span class="quiz-feedback is-correct">✓ נכון! ${item.explain}</span>`
+                    : `<span class="quiz-feedback is-wrong">✗ לא מתאים להקשר, נסי את האפשרות השנייה.</span>`)
+              : `<span class="quiz-feedback is-wrong">בחרי תשובה מהרשימה.</span>`)
+          : ``;
+        const reveal = appState.contextRevealed
+          ? `<div class="answer-reveal-box"><strong>המשפט המלא:</strong> <bdi dir="ltr">${item.speak}</bdi> · <span class="muted">${item.explain}</span></div>`
+          : ``;
+
+        return `<div class="quiz-item">
+          <div class="quiz-prompt-row">
+            <div>
+              <span class="muted" style="font-size: 0.78rem; display: block;">${item.part}</span>
+              <span class="quiz-prompt-en">${idx + 1}. ${item.sentence}</span>
+            </div>
+            ${(ok && showFb) || appState.contextRevealed ? `<button type="button" class="btn-audio btn-audio-mini" onclick="speakText(\`${item.speak}\`, this)">🔊 שמעי משפט</button>` : ``}
+          </div>
+          <div class="chip-row">${pills}</div>
+          ${feedback}
+          ${reveal}
+        </div>`;
+      }).join(``);
+    }
+
+    function setContextAnswer(id, val) {
+      if (!appState.itemChecked) appState.itemChecked = {};
+      appState.contextAnswers[id] = val;
+      appState.itemChecked[id] = true;
+      const item = CONTEXT_QUESTIONS.find(c => c.id === id);
+      playFeedbackTone(item && item.ans === val);
+      renderContextQuiz();
+      saveState();
+    }
+
+    function checkAllContext() {
+      appState.contextChecked = true;
+      renderContextQuiz();
+      const allRight = CONTEXT_QUESTIONS.every(c => appState.contextAnswers[c.id] === c.ans);
+      playFeedbackTone(allRight);
+      saveState();
+    }
+
+    function toggleContextReveal() {
+      appState.contextRevealed = !appState.contextRevealed;
+      renderContextQuiz();
+      saveState();
+    }
+
+    function generateDynamicVocabQuiz(chosenId) {
+      const box = document.getElementById(`dynamic-vocab-box`);
+      if (!box) return;
+      if (!currentDynVocab || !chosenId) {
+        const pool = VOCAB_WORDS;
+        const target = pool[Math.floor(Math.random() * pool.length)];
+        const distractors = pool
+          .filter(w => w.id !== target.id)
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 3);
+        const options = [target, ...distractors].sort(() => Math.random() - 0.5);
+        currentDynVocab = { target, options };
+      }
+
+      const { target, options } = currentDynVocab;
+      const feedback = chosenId
+        ? (chosenId === target.id
+            ? `<span class="quiz-feedback is-correct">כל הכבוד! <bdi dir="ltr">${target.en}</bdi> = ${target.he}</span>`
+            : `<span class="quiz-feedback is-wrong">לא בדיוק · הפירוש של <bdi dir="ltr">${target.en}</bdi> הוא "${target.he}"</span>`)
+        : ``;
+
+      box.innerHTML = `
+        <div class="quiz-prompt-row" style="margin-bottom: var(--space-sm);">
+          <div style="font-size: 1.25rem; font-weight: 900;">מה הפירוש של <bdi dir="ltr" style="color: var(--primary);">${target.en}</bdi>?</div>
+          <button type="button" class="btn-audio btn-audio-mini" onclick="speakText(\`${target.en}\`, this)">השמע מילה</button>
+        </div>
+        <div class="chip-row">
+          ${options.map(opt => {
+            let cls = `chip`;
+            if (chosenId === opt.id) cls += opt.id === target.id ? ` is-correct` : ` is-wrong`;
+            return `<button type="button" class="${cls}" onclick="answerDynamicVocab('${opt.id}')">${opt.he}</button>`;
+          }).join(``)}
+        </div>
+        <div style="margin-top: var(--space-sm);">${feedback}</div>
+      `;
+    }
+
+    function answerDynamicVocab(chosenId) {
+      const ok = currentDynVocab && chosenId === currentDynVocab.target.id;
+      playFeedbackTone(ok);
+      generateDynamicVocabQuiz(chosenId);
+    }
+
+    // =========================================================================
+    // MINI-TEST: READING, LISTENING & GUIDED WRITING
+    // =========================================================================
+    function renderReadingPassage() {
+      const box = document.getElementById(`reading-passage`);
+      if (!box) return;
+      box.innerHTML = READING_SENTENCES.map((s, i) =>
+        `<span class="passage-sentence" id="rsent-${i}">${s}</span>`
+      ).join(` `);
+    }
+
+    function readPassageAloud(btn) {
+      const wasActive = activeSpeechBtn === btn;
+      stopAllSpeech();
+      if (wasActive) return;
+      if (btn) {
+        activeSpeechBtn = btn;
+        btn.classList.add(`is-speaking`);
+      }
+      document.body.classList.add(`is-playing`);
+      playSequence(READING_SENTENCES, appState.speechRate, i => {
+        document.querySelectorAll(`.passage-sentence.is-reading`).forEach(el => el.classList.remove(`is-reading`));
+        const span = document.getElementById(`rsent-${i}`);
+        if (span) span.classList.add(`is-reading`);
+      }, clearSpeakingState);
+    }
+
+    function renderReadingQuestions() {
+      const box = document.getElementById(`reading-questions`);
+      if (!box) return;
+      if (!appState.itemChecked) appState.itemChecked = {};
+      const right = READING_QUESTIONS.filter(item => evalAnswer(item.accepted, appState.readingAnswers[item.id]) === `correct`).length;
+      const scoreHtml = appState.readingChecked ? `<div>${scoreBadge(right, READING_QUESTIONS.length)}</div>` : ``;
+      box.innerHTML = scoreHtml + READING_QUESTIONS.map((item, idx) => {
+        const val = appState.readingAnswers[item.id] || ``;
+        const status = evalAnswer(item.accepted, val);
+        const showFb = appState.readingChecked || !!appState.itemChecked[item.id];
+        let ctrl = ``;
+        if (item.type === `choice`) {
+          ctrl = `<div class="chip-row">${item.options.map(opt => {
+            const pressed = val === opt;
+            let cls = `chip`;
+            if (showFb && pressed) cls += status === `correct` ? ` is-correct` : ` is-wrong`;
+            return `<button type="button" class="${cls}" aria-pressed="${pressed}" onclick="setReadingAnswer('${item.id}', \`${opt}\`)"><bdi dir="ltr">${opt}</bdi></button>`;
+          }).join(``)}</div>`;
+        } else {
+          let cls = `input-pill en-block`;
+          if (showFb && status !== `empty`) cls += status === `correct` ? ` is-correct` : (status === `almost` ? ` is-almost` : ` is-wrong`);
+          ctrl = `<div class="field-group answer-field">
+            <label for="read-inp-${item.id}" class="field-label">התשובה שלך מהטקסט (באנגלית)</label>
+            <div class="input-with-btn">
+              <input type="text" id="read-inp-${item.id}" class="${cls}" value="${escapeAttr(val)}" dir="ltr" lang="en" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="done"
+                oninput="setReadingText('${item.id}', this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();checkReadingItem('${item.id}');}">
+              <button type="button" class="btn btn-primary btn-sm" onclick="checkReadingItem('${item.id}')">בדיקה</button>
+            </div>
+          </div>`;
+        }
+        const fb = showFb ? feedbackBadge(status, ``, `מצוין!`, `בדקי שוב בטקסט.`) : ``;
+        const rev = appState.readingRevealed
+          ? `<div class="answer-reveal-box"><strong>תשובה לדוגמה:</strong> <bdi dir="ltr">${item.displayAnswer}</bdi></div>`
+          : ``;
+
+        return `<div class="quiz-item">
+          <div class="quiz-prompt-row">
+            <span class="quiz-prompt-en">${idx + 1}. ${item.prompt}</span>
+            <button type="button" class="btn-audio btn-audio-mini" onclick="speakText(\`${item.prompt}\`, this)">🔊 שאלה</button>
+          </div>
+          <div class="quiz-answer-row">${ctrl}</div>
+          <div id="fb-${item.id}">${fb}</div>
+          ${rev}
+        </div>`;
+      }).join(``);
+    }
+
+    function setReadingAnswer(id, val) {
+      if (!appState.itemChecked) appState.itemChecked = {};
+      appState.readingAnswers[id] = val;
+      appState.itemChecked[id] = true;
+      const item = READING_QUESTIONS.find(q => q.id === id);
+      playFeedbackTone(item && evalAnswer(item.accepted, val) === `correct`);
+      renderReadingQuestions();
+      updateProgressStats();
+      saveState();
+    }
+
+    function setReadingText(id, val) {
+      appState.readingAnswers[id] = val;
+      clearItemFeedback(id, `read-inp-${id}`);
+      updateProgressStats();
+      saveState();
+    }
+
+    function checkReadingItem(id) {
+      if (!appState.itemChecked) appState.itemChecked = {};
+      const inp = document.getElementById(`read-inp-${id}`);
+      if (inp) appState.readingAnswers[id] = inp.value;
+      appState.itemChecked[id] = true;
+      const item = READING_QUESTIONS.find(q => q.id === id);
+      playFeedbackTone(item && evalAnswer(item.accepted, appState.readingAnswers[id]) === `correct`);
+      renderReadingQuestions();
+      updateProgressStats();
+      saveState();
+    }
+
+    function checkReading() {
+      READING_QUESTIONS.forEach(item => {
+        const inp = document.getElementById(`read-inp-${item.id}`);
+        if (inp) appState.readingAnswers[item.id] = inp.value;
+      });
+      appState.readingChecked = true;
+      renderReadingQuestions();
+      const allRight = READING_QUESTIONS.every(item => evalAnswer(item.accepted, appState.readingAnswers[item.id]) === `correct`);
+      playFeedbackTone(allRight);
+      updateProgressStats();
+      saveState();
+    }
+
+    function toggleReadingReveal() {
+      appState.readingRevealed = !appState.readingRevealed;
+      renderReadingQuestions();
+      saveState();
+    }
+
+    // Listening Comprehension
+    function playListeningAudio(rate, btn) {
+      const script = `Ben and Dana are at the train station. They have two tickets for the train. The train arrives at nine o'clock.`;
+      speakText(script, btn, rate);
+    }
+
+    function toggleListeningScript() {
+      const box = document.getElementById(`listening-script-box`);
+      const btn = document.getElementById(`btn-toggle-script`);
+      if (!box || !btn) return;
+      box.hidden = !box.hidden;
+      btn.textContent = box.hidden ? `הצג טקסט למקריא/ה` : `הסתר טקסט למקריא/ה`;
+    }
+
+    function renderListeningQuestions() {
+      const box = document.getElementById(`listening-questions`);
+      if (!box) return;
+      if (!appState.itemChecked) appState.itemChecked = {};
+      const right = LISTENING_QUESTIONS.filter(q => appState.listeningAnswers[q.id] === q.ans).length;
+      const scoreHtml = appState.listeningChecked ? `<div>${scoreBadge(right, LISTENING_QUESTIONS.length)}</div>` : ``;
+      box.innerHTML = scoreHtml + LISTENING_QUESTIONS.map((item, idx) => {
+        const val = appState.listeningAnswers[item.id] || ``;
+        const ok = val === item.ans;
+        const showFb = appState.listeningChecked || !!appState.itemChecked[item.id];
+        const pills = item.options.map(opt => {
+          const pressed = val === opt;
+          let cls = `chip`;
+          if (showFb && pressed) cls += ok ? ` is-correct` : ` is-wrong`;
+          return `<button type="button" class="${cls}" aria-pressed="${pressed}" onclick="setListeningAnswer('${item.id}', \`${opt}\`)"><bdi dir="ltr">${opt}</bdi></button>`;
+        }).join(``);
+        const fb = showFb
+          ? (val
+              ? `<span class="quiz-feedback ${ok ? `is-correct` : `is-wrong`}">${ok ? `✓ נכון מאוד!` : `✗ האזיני שוב ונסי לתקן.`}</span>`
+              : `<span class="quiz-feedback is-wrong">בחרי תשובה.</span>`)
+          : ``;
+        return `<div class="quiz-item">
+          <div class="quiz-prompt-row">
+            <span class="quiz-prompt-en">${idx + 1}. ${item.prompt}</span>
+            <button type="button" class="btn-audio btn-audio-mini" onclick="speakText(\`${item.prompt}\`, this)">🔊 שאלה</button>
+          </div>
+          <div class="chip-row">${pills}</div>
+          ${fb}
+        </div>`;
+      }).join(``);
+    }
+
+    function setListeningAnswer(id, val) {
+      if (!appState.itemChecked) appState.itemChecked = {};
+      appState.listeningAnswers[id] = val;
+      appState.itemChecked[id] = true;
+      const q = LISTENING_QUESTIONS.find(x => x.id === id);
+      playFeedbackTone(q && q.ans === val);
+      renderListeningQuestions();
+      updateProgressStats();
+      saveState();
+    }
+
+    function checkListening() {
+      appState.listeningChecked = true;
+      renderListeningQuestions();
+      const allRight = LISTENING_QUESTIONS.every(item => appState.listeningAnswers[item.id] === item.ans);
+      playFeedbackTone(allRight);
+      updateProgressStats();
+      saveState();
+    }
+
+    // Guided Writing
+    function getWritingSentences() {
+      return [
+        document.getElementById(`w-s1`)?.value.trim() || ``,
+        document.getElementById(`w-s2`)?.value.trim() || ``,
+        document.getElementById(`w-s3`)?.value.trim() || ``,
+        document.getElementById(`w-s4`)?.value.trim() || ``
+      ];
+    }
+
+    function evaluateWriting() {
+      const s = getWritingSentences();
+      const nonEmpty = s.filter(x => x.replace(/^(This is|She is|He is|She has|He has|Every week, she|Every week, he)\s*/i, ``).trim().length > 1);
+      const fourFull = nonEmpty.length === 4;
+      const capsAndDots = s.every(line => /^[A-Z]/.test(line) && /\.$/.test(line));
+      const combined = s.join(` `).toLowerCase();
+      const hasBeAndHas = /\b(is|am|are)\b/.test(combined) && /\b(has|have)\b/.test(combined);
+      const hasTimeExpr = /\b(every day|every week|every month|every year|once a week|twice a week)\b/.test(combined);
+      // Present Simple: after she / he (in sentence 4) the verb needs s / es / ies
+      const m = (s[3] || ``).toLowerCase().match(/\b(she|he|it)\s+(doesn't\s+|does\s+not\s+)?([a-z']+)/);
+      let verbS = false;
+      if (m && m[3]) {
+        verbS = m[2] ? !/s$/.test(m[3]) || /(ss)$/.test(m[3]) : /s$/.test(m[3]);
+      }
+      // Only give credit once the sentences really have content (not just the pre-filled openings)
+      return { s, fourFull, capsAndDots: capsAndDots && fourFull, hasBeAndHas: hasBeAndHas && fourFull, hasTimeExpr: hasTimeExpr && fourFull, verbS };
+    }
+
+    function renderWritingChecklist() {
+      const list = document.getElementById(`writing-checklist`);
+      if (!list) return;
+      const ev = evaluateWriting();
+      const checks = [
+        { ok: ev.fourFull, label: `השלמת ארבעה משפטים מלאים באנגלית` },
+        { ok: ev.capsAndDots, label: `כל משפט מתחיל באות גדולה ומסתיים בנקודה (.)` },
+        { ok: ev.hasBeAndHas, label: `שימוש בתיאור (is/am/are) ובשייכות (has/have)` },
+        { ok: ev.hasTimeExpr, label: `שימוש בביטוי זמן (למשל every week / every day / once a week)` },
+        { ok: ev.verbS, label: `במשפט 4: אחרי she / he הפועל מקבל s (למשל she takes, he watches)` }
+      ];
+      list.innerHTML = checks.map(c =>
+        `<li class="checklist-item ${c.ok ? `is-pass` : ``}">
+          <span>${c.ok ? `✓` : `○`}</span>
+          <span>${c.label}</span>
+        </li>`
+      ).join(``);
+    }
+
+    function updateWritingState() {
+      const s = getWritingSentences();
+      appState.writing = { s1: s[0], s2: s[1], s3: s[2], s4: s[3] };
+      renderWritingChecklist();
+      updateProgressStats();
+      saveState();
+    }
+
+    function speakStudentWriting(btn) {
+      const s = getWritingSentences().filter(Boolean).join(` `);
+      speakText(s, btn);
+    }
+
+    function toggleSampleWriting() {
+      const box = document.getElementById(`sample-writing-box`);
+      if (box) box.hidden = !box.hidden;
+    }
+
+    // =========================================================================
+    // OVERALL PROGRESS STATS & RESET
+    // =========================================================================
+    function updateProgressStats() {
+      const allG = [...GRAMMAR_QUESTIONS.be, ...GRAMMAR_QUESTIONS.have, ...GRAMMAR_QUESTIONS.ps];
+      const gScore = allG.filter(item =>
+        evalAnswer(item.accepted, appState.grammarAnswers[item.id]) === `correct`
+      ).length;
+
+      const vScore = appState.knownWords.length;
+
+      const rScore = READING_QUESTIONS.filter(item =>
+        evalAnswer(item.accepted, appState.readingAnswers[item.id]) === `correct`
+      ).length;
+      const lScore = LISTENING_QUESTIONS.filter(item => appState.listeningAnswers[item.id] === item.ans).length;
+      const wEval = evaluateWriting();
+      const wScore = (wEval.fourFull ? 1 : 0) + (wEval.capsAndDots ? 1 : 0) + (wEval.hasBeAndHas ? 1 : 0) + (wEval.hasTimeExpr ? 1 : 0) + (wEval.verbS ? 1 : 0);
+      const miniTotal = READING_QUESTIONS.length + LISTENING_QUESTIONS.length + 5;
+      const miniScore = rScore + lScore + wScore;
+
+      const gText = document.getElementById(`stat-grammar-val`);
+      const vText = document.getElementById(`stat-vocab-val`);
+      const mText = document.getElementById(`stat-mini-val`);
+      const gBar = document.getElementById(`bar-grammar`);
+      const vBar = document.getElementById(`bar-vocab`);
+      const mBar = document.getElementById(`bar-mini`);
+
+      if (gText) gText.textContent = `${gScore} / ${allG.length}`;
+      if (vText) vText.textContent = `${vScore} / ${VOCAB_WORDS.length}`;
+      if (mText) mText.textContent = `${miniScore} / ${miniTotal}`;
+      if (gBar) gBar.style.width = `${Math.round((gScore / allG.length) * 100)}%`;
+      if (vBar) vBar.style.width = `${Math.round((vScore / VOCAB_WORDS.length) * 100)}%`;
+      if (mBar) mBar.style.width = `${Math.round((miniScore / miniTotal) * 100)}%`;
+    }
+
+    function handleResetAll(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `לחצי שוב לאיפוס מלא`;
+        setTimeout(() => {
+          if (btn && btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `איפוס התקדמות`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `איפוס התקדמות`;
+      appState = {
+        speechRate: 1.0,
+        beMode: `pos`,
+        bePronoun: `I`,
+        grammarAnswers: {},
+        grammarChecked: {},
+        grammarRevealed: { be: false, have: false, ps: false },
+        vocabFilterPart: `all`,
+        vocabSearch: ``,
+        hideMeanings: false,
+        onlyUnlearned: false,
+        knownWords: [],
+        reviewWords: [],
+        fcIndex: 0,
+        fcFlipped: false,
+        contextAnswers: {},
+        contextChecked: false,
+        contextRevealed: false,
+        readingAnswers: {},
+        readingChecked: false,
+        readingRevealed: false,
+        listeningAnswers: {},
+        listeningChecked: false,
+        writing: { s1: `This is `, s2: `She is `, s3: `She has `, s4: `Every week, she ` }
+      };
+      restoreUI();
+      saveState();
+    }
+
+    function escapeAttr(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`);
+    }
+
+    function restoreUI() {
+      setSpeechRate(appState.speechRate || 1.0);
+      setBeMode(appState.beMode || `pos`);
+      renderBeLab();
+      updateSpellingLab(`fly`);
+      renderGrammarSection(`be`);
+      renderGrammarSection(`have`);
+      renderGrammarSection(`ps`);
+      renderVocabFilters();
+      const sInp = document.getElementById(`vocab-search`);
+      if (sInp) sInp.value = appState.vocabSearch || ``;
+      const hmBtn = document.getElementById(`btn-hide-meanings`);
+      if (hmBtn) hmBtn.setAttribute(`aria-pressed`, appState.hideMeanings ? `true` : `false`);
+      const uBtn = document.getElementById(`btn-only-unlearned`);
+      if (uBtn) uBtn.setAttribute(`aria-pressed`, appState.onlyUnlearned ? `true` : `false`);
+      syncFlashcardOrder();
+      renderFlashcard();
+      renderVocabGrid();
+      renderContextQuiz();
+      generateDynamicVocabQuiz();
+      renderReadingPassage();
+      renderReadingQuestions();
+      renderListeningQuestions();
+
+      const w = appState.writing || {};
+      const w1 = document.getElementById(`w-s1`);
+      const w2 = document.getElementById(`w-s2`);
+      const w3 = document.getElementById(`w-s3`);
+      const w4 = document.getElementById(`w-s4`);
+      if (w1) w1.value = w.s1 || `This is `;
+      if (w2) w2.value = w.s2 || `She is `;
+      if (w3) w3.value = w.s3 || `She has `;
+      if (w4) w4.value = w.s4 || `Every week, she `;
+      renderWritingChecklist();
+      updateProgressStats();
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    async function initApp() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const saved = raw ? JSON.parse(raw) : null;
+        if (saved && typeof saved === `object`) {
+          appState = Object.assign({}, appState, saved);
+        }
+      } catch (e) {
+        // Fallback to default state
+      }
+      if (!appState.itemChecked) appState.itemChecked = {};
+
+      restoreUI();
+
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+  <!-- All English recordings in one file (loads in the background) -->
+  <script src="audio-pack.js" defer></script>
+</body>
+</html>
