@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#2e1a28">
+  <title>לוח בקרה · BriefPrep</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f4f9; --surface: #ffffff; --surface-2: #f2ecf5; --line: #e4d9ea;
+      --ink: #2e1a28; --ink-2: #604868; --ink-3: #8d7895;
+      --brand: #c2207f; --brand-2: #7c52aa; --bar: #7c52aa; --bar-soft: #e9e0f3;
+      --good: #157f4b; --good-bg: #e3f8ec; --warn: #a15206; --warn-bg: #fef3db; --bad: #c53030; --bad-bg: #fde8e8;
+      --r: 14px; --shadow: 0 4px 18px rgb(46 26 40 / 0.07);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: Heebo, system-ui, sans-serif; font-size: 15px; line-height: 1.5; }
+    button, input, select { font: inherit; color: inherit; }
+    .ltr { direction: ltr; unicode-bidi: isolate; }
+    .muted { color: var(--ink-3); }
+    .hidden { display: none !important; }
+
+    /* Login */
+    .login { min-height: 100vh; display: grid; place-items: center; padding: 20px; background: linear-gradient(160deg, #2e1a28, #7c52aa); }
+    .login-card { width: 100%; max-width: 380px; background: #fff; border-radius: 22px; padding: 28px 22px; display: grid; gap: 14px; box-shadow: 0 20px 50px rgb(0 0 0 / .3); }
+    .login-card h1 { margin: 0; text-align: center; font-size: 1.5rem; font-weight: 900; }
+    .field { display: grid; gap: 4px; }
+    .field label { font-size: .8rem; font-weight: 700; color: var(--ink-2); }
+    .input, select.input { min-height: 44px; border: 1.5px solid var(--line); border-radius: 12px; padding: 8px 12px; background: #fff; font-size: 16px; width: 100%; }
+    .input:focus { outline: none; border-color: var(--brand-2); box-shadow: 0 0 0 3px rgb(124 82 170 / .15); }
+    .input.en { direction: ltr; text-align: left; }
+    .btn { min-height: 42px; border: 0; border-radius: 999px; padding: 8px 18px; font-weight: 800; cursor: pointer; background: var(--surface-2); color: var(--ink); white-space: nowrap; }
+    .btn:disabled { opacity: .55; cursor: default; }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-dark { background: var(--ink); color: #fff; }
+    .btn-danger { background: var(--bad-bg); color: var(--bad); }
+    .btn-sm { min-height: 34px; padding: 4px 12px; font-size: .85rem; }
+    .err { background: var(--bad-bg); color: var(--bad); border-radius: 10px; padding: 8px 12px; font-weight: 700; font-size: .9rem; }
+    .okmsg { background: var(--good-bg); color: var(--good); border-radius: 10px; padding: 8px 12px; font-weight: 700; font-size: .9rem; }
+
+    /* App shell */
+    header.top { position: sticky; top: 0; z-index: 20; background: var(--ink); color: #fff; padding: 10px 16px calc(10px); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    header.top .brand { font-weight: 900; font-size: 1.1rem; }
+    header.top .who { margin-inline-start: auto; font-size: .88rem; opacity: .9; }
+    header.top .btn { background: rgb(255 255 255 / .14); color: #fff; }
+    .filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; padding: 12px 16px; background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 56px; z-index: 15; }
+    .filters select { min-width: 180px; width: auto; }
+    .tabs { display: flex; gap: 4px; padding: 0 16px; background: var(--surface); border-bottom: 1px solid var(--line); overflow-x: auto; }
+    .tab { border: 0; background: none; padding: 12px 14px; font-weight: 800; color: var(--ink-3); border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap; }
+    .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--brand); }
+    main { max-width: 1180px; margin: 0 auto; padding: 18px 16px 60px; display: grid; gap: 16px; }
+    .card { background: var(--surface); border-radius: var(--r); box-shadow: var(--shadow); padding: 16px; }
+    .card h2 { margin: 0 0 4px; font-size: 1.05rem; font-weight: 900; }
+    .card .sub { margin: 0 0 12px; font-size: .85rem; color: var(--ink-3); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 16px; }
+
+    /* KPI tiles */
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+    .kpi { background: var(--surface); border-radius: var(--r); box-shadow: var(--shadow); padding: 14px 16px; }
+    .kpi .v { font-size: 1.9rem; font-weight: 900; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .kpi .l { font-size: .82rem; color: var(--ink-2); font-weight: 600; }
+    .kpi .s { font-size: .75rem; color: var(--ink-3); }
+
+    /* Bars */
+    .vbars { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: end; gap: 4px; height: 170px; padding-top: 18px; direction: ltr; }
+    .vbar { position: relative; display: grid; align-items: end; height: 100%; cursor: default; }
+    .vbar .fill { background: var(--bar); border-radius: 4px 4px 0 0; min-height: 2px; }
+    .vbar .fill.zero { background: var(--line); }
+    .vbar .num { position: absolute; left: 0; right: 0; text-align: center; font-size: .7rem; font-weight: 800; color: var(--ink-2); transform: translateY(-16px); }
+    .vlabels { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; direction: ltr; font-size: .68rem; color: var(--ink-3); text-align: center; margin-top: 4px; border-top: 1px solid var(--line); padding-top: 4px; }
+    .hbars { display: grid; gap: 8px; }
+    .hbar { display: grid; grid-template-columns: minmax(110px, 34%) 1fr 52px; gap: 10px; align-items: center; font-size: .88rem; }
+    .hbar .name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .hbar .track { height: 14px; background: var(--bar-soft); border-radius: 4px; overflow: hidden; }
+    .hbar .fill { height: 100%; background: var(--bar); border-radius: 0 4px 4px 0; }
+    .hbar .val { font-weight: 800; font-variant-numeric: tabular-nums; text-align: left; direction: ltr; }
+    [data-tip] { position: relative; }
+    .tip { position: fixed; z-index: 100; pointer-events: none; background: var(--ink); color: #fff; padding: 6px 10px; border-radius: 8px; font-size: .8rem; max-width: 260px; box-shadow: 0 6px 18px rgb(0 0 0 / .25); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+    th { text-align: start; font-size: .75rem; color: var(--ink-3); font-weight: 800; padding: 8px 10px; border-bottom: 2px solid var(--line); white-space: nowrap; }
+    td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    tbody tr.click { cursor: pointer; }
+    tbody tr.click:hover { background: var(--surface-2); }
+    .num { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+    .pill { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: .78rem; font-weight: 800; }
+    .pill.good { background: var(--good-bg); color: var(--good); }
+    .pill.warn { background: var(--warn-bg); color: var(--warn); }
+    .pill.bad { background: var(--bad-bg); color: var(--bad); }
+    .pill.gray { background: var(--surface-2); color: var(--ink-2); }
+    .mini { display: inline-block; width: 70px; height: 8px; background: var(--bar-soft); border-radius: 4px; overflow: hidden; vertical-align: middle; margin-inline-start: 6px; }
+    .mini > span { display: block; height: 100%; background: var(--bar); }
+
+    /* Drawer */
+    .drawer-bg { position: fixed; inset: 0; background: rgb(46 26 40 / .45); z-index: 50; }
+    .drawer { position: fixed; top: 0; bottom: 0; inset-inline-start: 0; width: min(560px, 100vw); background: var(--bg); z-index: 51; overflow-y: auto; box-shadow: 0 0 40px rgb(0 0 0 / .3); padding: 0 0 40px; }
+    .drawer-head { position: sticky; top: 0; background: var(--surface); padding: 14px 16px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--line); z-index: 2; }
+    .drawer-head h2 { margin: 0; font-size: 1.15rem; font-weight: 900; flex: 1; }
+    .drawer-body { padding: 14px 16px; display: grid; gap: 14px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .timeline { display: grid; gap: 2px; max-height: 420px; overflow-y: auto; }
+    .ev { display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; padding: 6px 4px; border-bottom: 1px dashed var(--line); font-size: .85rem; align-items: start; }
+    .ev .t { color: var(--ink-3); font-size: .75rem; white-space: nowrap; }
+    .ev .en { direction: ltr; unicode-bidi: isolate; font-weight: 700; }
+    .stars { color: #f5b301; letter-spacing: 1px; }
+    .stars .off { color: var(--line); }
+    .station-edit { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: center; font-size: .9rem; }
+
+    /* Modal */
+    .modal-bg { position: fixed; inset: 0; background: rgb(46 26 40 / .5); z-index: 60; display: grid; place-items: center; padding: 16px; }
+    .modal { background: #fff; border-radius: 18px; padding: 20px; width: 100%; max-width: 420px; display: grid; gap: 12px; box-shadow: 0 20px 50px rgb(0 0 0 / .3); }
+    .modal h3 { margin: 0; font-size: 1.15rem; font-weight: 900; }
+    .cred { background: var(--surface-2); border-radius: 12px; padding: 12px; font-size: .9rem; white-space: pre-wrap; }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; align-items: end; }
+    .empty { text-align: center; color: var(--ink-3); padding: 24px; }
+
+    @media (max-width: 640px) {
+      .filters { top: 92px; }
+      .filters select { min-width: 0; flex: 1; }
+      .kpi .v { font-size: 1.5rem; }
+      .hide-sm { display: none; }
+      .hbar { grid-template-columns: minmax(90px, 40%) 1fr 44px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Login -->
+  <section id="view-login" class="login">
+    <form class="login-card" id="login-form">
+      <div style="font-size:2.4rem;text-align:center">📊</div>
+      <h1>לוח בקרה למנהלים</h1>
+      <p class="muted" style="margin:0;text-align:center">כניסה למורים, הורים ומנהלים</p>
+      <div class="field"><label for="lu">שם משתמש</label><input id="lu" class="input en" autocomplete="username" autocapitalize="off" spellcheck="false" required></div>
+      <div class="field"><label for="lp">סיסמה</label><input id="lp" class="input en" type="password" autocomplete="current-password" required></div>
+      <div id="login-err" class="err hidden"></div>
+      <button class="btn btn-primary" type="submit" id="login-btn" style="min-height:48px">כניסה</button>
+    </form>
+  </section>
+
+  <!-- App -->
+  <div id="view-app" class="hidden">
+    <header class="top">
+      <span class="brand">📊 BriefPrep · לוח בקרה</span>
+      <span class="who" id="who"></span>
+      <button class="btn btn-sm" id="logout-btn" type="button">יציאה</button>
+    </header>
+    <div class="filters">
+      <select id="f-course" class="input" aria-label="קורס"></select>
+      <select id="f-group" class="input" aria-label="קבוצה"></select>
+      <button class="btn btn-sm" id="refresh-btn" type="button">↻ רענון</button>
+      <span class="muted" id="updated-at" style="font-size:.8rem"></span>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="overview" aria-selected="true">סקירת הקבוצה</button>
+      <button class="tab" role="tab" data-tab="learners" aria-selected="false">לומדים</button>
+      <button class="tab" role="tab" data-tab="items" aria-selected="false">שאלות קשות</button>
+      <button class="tab" role="tab" data-tab="manage" aria-selected="false">ניהול משתמשים</button>
+      <button class="tab hidden" role="tab" data-tab="admins" aria-selected="false" id="tab-admins">מנהלים</button>
+    </nav>
+    <main id="main"></main>
+  </div>
+
+  <div id="tip" class="tip hidden"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+  <script src="bp-config.js"></script>
+  <script>
+  (function () {
+    const CFG = window.BP_CONFIG;
+    const sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, { auth: { persistSession: true, storageKey: 'bp-admin-auth' } });
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    const S = { me: null, courses: [], groups: [], admins: [], course: null, group: '', tab: 'overview', data: {} };
+
+    // Course-specific labels (extend for each new course)
+    const SECTION_LABELS = {
+      grammar_be: 'דקדוק: Verb to be', grammar_have: 'דקדוק: Have / Has', grammar_ps: 'דקדוק: Present Simple',
+      extra_be: 'תרגול נוסף: to be', extra_have: 'תרגול נוסף: have/has', extra_ps: 'תרגול נוסף: Present Simple',
+      context: 'מילים בהקשר', vocab_quiz: 'חידון מילים', vocab: 'אוצר מילים', reading: 'הבנת הנקרא', listening: 'הבנת הנשמע',
+      writing: 'כתיבה', game_s1: 'משחק · טוקיו (פירוש מילים)', game_s2: 'משחק · קיוטו (האזנה)', game_s3: 'משחק · אוסקה (be / have)',
+      game_s4: 'משחק · פוג׳י (Present Simple)', game_s5: 'משחק · נארה (הקשר)', game_s6: 'משחק · אתגר הסיום',
+      'sec-grammar': 'פרק הדקדוק', 'sec-vocab': 'פרק אוצר המילים', 'sec-minitest': 'המיני־מבחן', 'sec-game': 'המשחק', site: 'האתר'
+    };
+    const GAME_STATIONS = [['s1', 'טוקיו'], ['s2', 'קיוטו'], ['s3', 'אוסקה'], ['s4', 'הר פוג׳י'], ['s5', 'נארה'], ['s6', 'אתגר הסיום']];
+    const secName = s => SECTION_LABELS[s] || s || '';
+
+    // ---------------- helpers ----------------
+    function ago(ts) {
+      if (!ts) return 'עוד לא נכנס/ה';
+      const d = (Date.now() - new Date(ts).getTime()) / 1000;
+      if (d < 90) return 'עכשיו';
+      if (d < 3600) return `לפני ${Math.round(d / 60)} דק׳`;
+      if (d < 86400) return `לפני ${Math.round(d / 3600)} שע׳`;
+      if (d < 172800) return 'אתמול';
+      if (d < 86400 * 14) return `לפני ${Math.round(d / 86400)} ימים`;
+      return new Date(ts).toLocaleDateString('he-IL');
+    }
+    const fmtTime = ts => new Date(ts).toLocaleString('he-IL', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' });
+    function pctPill(p) {
+      if (p == null) return '<span class="pill gray">אין עדיין</span>';
+      const cls = p >= 80 ? 'good' : p >= 60 ? 'warn' : 'bad';
+      return `<span class="pill ${cls} num">${p}%</span>`;
+    }
+    function minutes(m) {
+      m = +m || 0;
+      if (m < 1) return m > 0 ? 'פחות מדקה' : '0';
+      if (m < 60) return `${Math.round(m)} דק׳`;
+      return `${Math.floor(m / 60)} שע׳ ${Math.round(m % 60)} דק׳`;
+    }
+    function genPassword() {
+      const words = ['tiger', 'sun', 'star', 'moon', 'river', 'lemon', 'panda', 'cloud', 'rocket', 'apple', 'ocean', 'pixel'];
+      return words[Math.floor(Math.random() * words.length)] + Math.floor(1000 + Math.random() * 9000);
+    }
+    async function rpc(fn, args) {
+      const { data, error } = await sb.rpc(fn, args);
+      if (error) throw new Error(error.message);
+      return data;
+    }
+    function toast(msg, bad) {
+      const t = document.createElement('div');
+      t.className = bad ? 'err' : 'okmsg';
+      t.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:200;box-shadow:0 8px 24px rgb(0 0 0/.2);max-width:92vw';
+      t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3500);
+    }
+
+    // Tooltip for bars
+    document.addEventListener('mousemove', e => {
+      const el = e.target.closest('[data-tip]'); const tip = $('#tip');
+      if (!el) { tip.classList.add('hidden'); return; }
+      tip.textContent = el.dataset.tip; tip.classList.remove('hidden');
+      tip.style.left = Math.min(e.clientX + 12, innerWidth - 270) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
+    });
+
+    // ---------------- auth ----------------
+    $('#login-form').onsubmit = async e => {
+      e.preventDefault();
+      const err = $('#login-err'); err.classList.add('hidden');
+      const btn = $('#login-btn'); btn.disabled = true; btn.textContent = 'נכנסים...';
+      const u = $('#lu').value.trim().toLowerCase();
+      const { error } = await sb.auth.signInWithPassword({ email: `${u}@${CFG.emailDomain}`, password: $('#lp').value });
+      btn.disabled = false; btn.textContent = 'כניסה';
+      if (error) { err.textContent = /banned/i.test(error.message) ? 'החשבון נעול' : 'שם המשתמש או הסיסמה לא נכונים'; err.classList.remove('hidden'); return; }
+      boot();
+    };
+    $('#logout-btn').onclick = async () => { await sb.auth.signOut(); location.reload(); };
+
+    async function boot() {
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session) { show('login'); return; }
+      const { data: me } = await sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle();
+      if (!me || !['admin', 'super'].includes(me.role)) {
+        await sb.auth.signOut();
+        show('login');
+        const err = $('#login-err'); err.textContent = 'הכניסה כאן מיועדת למנהלים בלבד. לומדים נכנסים דרך האתר עצמו.'; err.classList.remove('hidden');
+        return;
+      }
+      S.me = me;
+      $('#who').textContent = `${me.display_name || me.username} · ${me.role === 'super' ? 'מנהל-על' : 'מנהל/ת'}`;
+      if (me.role === 'super') $('#tab-admins').classList.remove('hidden');
+      show('app');
+      await loadMeta();
+      render();
+    }
+    function show(v) { $('#view-login').classList.toggle('hidden', v !== 'login'); $('#view-app').classList.toggle('hidden', v !== 'app'); }
+
+    async function loadMeta() {
+      const [c, g] = await Promise.all([
+        sb.from('courses').select('*').order('created_at'),
+        sb.from('groups').select('*').order('created_at')
+      ]);
+      S.courses = c.data || []; S.groups = g.data || [];
+      if (S.me.role === 'super') {
+        const { data } = await sb.from('profiles').select('*').in('role', ['admin', 'super']).order('created_at');
+        S.admins = data || [];
+      }
+      if (!S.course && S.courses.length) S.course = S.courses[0].id;
+      $('#f-course').innerHTML = S.courses.map(c => `<option value="${esc(c.id)}" ${c.id === S.course ? 'selected' : ''}>${esc(c.title)}</option>`).join('');
+      $('#f-group').innerHTML = `<option value="">כל הקבוצות שלי</option>` +
+        S.groups.map(g => `<option value="${g.id}" ${g.id === S.group ? 'selected' : ''}>${esc(g.name)}${S.me.role === 'super' ? ' · ' + esc(adminName(g.admin_id)) : ''}</option>`).join('');
+    }
+    const adminName = id => { const a = S.admins.find(x => x.id === id); return a ? (a.display_name || a.username) : ''; };
+
+    $('#f-course').onchange = e => { S.course = e.target.value; render(); };
+    $('#f-group').onchange = e => { S.group = e.target.value; render(); };
+    $('#refresh-btn').onclick = async () => { await loadMeta(); render(); };
+    document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
+      document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === t ? 'true' : 'false'));
+      S.tab = t.dataset.tab; render();
+    });
+
+    // ---------------- render ----------------
+    async function render() {
+      const main = $('#main');
+      main.innerHTML = '<div class="empty">טוען נתונים...</div>';
+      $('#updated-at').textContent = 'עודכן ' + new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
+      try {
+        if (S.tab === 'overview') await renderOverview(main);
+        if (S.tab === 'learners') await renderLearners(main);
+        if (S.tab === 'items') await renderItems(main);
+        if (S.tab === 'manage') await renderManage(main);
+        if (S.tab === 'admins') await renderAdmins(main);
+      } catch (e) { main.innerHTML = `<div class="err">שגיאה בטעינת הנתונים: ${esc(e.message)}</div>`; }
+    }
+    const gid = () => S.group || null;
+
+    async function renderOverview(main) {
+      const [rows, daily, sections] = await Promise.all([
+        rpc('admin_overview', { p_course: S.course, p_group: gid() }),
+        rpc('admin_daily_activity', { p_course: S.course, p_group: gid(), p_days: 14 }),
+        rpc('admin_section_stats', { p_course: S.course, p_group: gid(), p_user: null })
+      ]);
+      S.data.rows = rows;
+      const n = rows.length;
+      const week = Date.now() - 7 * 86400000;
+      const active7 = rows.filter(r => r.last_seen && new Date(r.last_seen).getTime() > week).length;
+      const answers = rows.reduce((a, r) => a + +r.answers, 0);
+      const correct = rows.reduce((a, r) => a + +r.correct_answers, 0);
+      const mins = rows.reduce((a, r) => a + +r.minutes_total, 0);
+      const never = rows.filter(r => !r.last_seen).length;
+      if (!n) { main.innerHTML = `<div class="card empty">אין עדיין לומדים בקבוצה הזו. אפשר להוסיף בלשונית <b>ניהול משתמשים</b>.</div>`; return; }
+
+      const maxD = Math.max(1, ...daily.map(d => +d.answers));
+      const sec = sections.filter(s => !/^(sec-|site)/.test(s.section)).sort((a, b) => a.success_pct - b.success_pct);
+
+      main.innerHTML = `
+        <div class="kpis">
+          <div class="kpi"><div class="v num">${n}</div><div class="l">לומדים בקבוצה</div><div class="s">${never ? `${never} עוד לא נכנסו` : 'כולם כבר נכנסו'}</div></div>
+          <div class="kpi"><div class="v num">${active7}</div><div class="l">פעילים ב־7 ימים</div><div class="s">${Math.round(100 * active7 / n)}% מהקבוצה</div></div>
+          <div class="kpi"><div class="v num">${answers ? Math.round(100 * correct / answers) + '%' : '–'}</div><div class="l">הצלחה ממוצעת</div><div class="s"><span class="num">${answers}</span> תשובות</div></div>
+          <div class="kpi"><div class="v">${minutes(mins)}</div><div class="l">זמן למידה כולל</div><div class="s">ממוצע ${minutes(mins / n)} ללומד</div></div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h2>פעילות יומית</h2><p class="sub">מספר תשובות ביום, 14 הימים האחרונים</p>
+            <div class="vbars">${daily.map(d => {
+              const h = Math.round(100 * (+d.answers) / maxD);
+              return `<div class="vbar" data-tip="${new Date(d.day).toLocaleDateString('he-IL')}: ${d.answers} תשובות, ${d.active_learners} לומדים פעילים">
+                ${+d.answers ? `<span class="num" style="bottom:${h}%;position:absolute;left:0;right:0;text-align:center;font-size:.68rem;font-weight:800;color:var(--ink-2)">${d.answers}</span>` : ''}
+                <div class="fill ${+d.answers ? '' : 'zero'}" style="height:${Math.max(h, 1)}%"></div></div>`;
+            }).join('')}</div>
+            <div class="vlabels">${daily.map((d, i) => `<span>${i % 2 === 0 || daily.length < 8 ? new Date(d.day).getDate() + '/' + (new Date(d.day).getMonth() + 1) : ''}</span>`).join('')}</div>
+          </div>
+          <div class="card">
+            <h2>הצלחה לפי נושא</h2><p class="sub">אחוז תשובות נכונות של כל הקבוצה (החלש ביותר למעלה)</p>
+            ${sec.length ? `<div class="hbars">${sec.map(s => `
+              <div class="hbar" data-tip="${esc(secName(s.section))}: ${s.correct} נכונות מתוך ${s.attempts}, ${s.learners} לומדים">
+                <span class="name">${esc(secName(s.section))}</span>
+                <span class="track"><span class="fill" style="width:${s.success_pct}%;display:block"></span></span>
+                <span class="val">${s.success_pct}%</span></div>`).join('')}</div>` : '<div class="empty">עוד אין תשובות</div>'}
+          </div>
+        </div>
+        <div class="card">
+          <h2>מי צריך תשומת לב</h2><p class="sub">לא נכנסו 5 ימים או יותר, או הצלחה מתחת ל־60%</p>
+          ${learnerTable(rows.filter(r => !r.last_seen || Date.now() - new Date(r.last_seen).getTime() > 5 * 86400000 || (r.success_pct != null && +r.success_pct < 60)), true)}
+        </div>`;
+      bindRows(main);
+    }
+
+    function learnerTable(rows, compact) {
+      if (!rows.length) return '<div class="empty">אין כרגע 🎉</div>';
+      return `<div class="table-wrap"><table>
+        <thead><tr><th>לומד/ת</th>${S.me.role === 'super' || !S.group ? '<th class="hide-sm">קבוצה</th>' : ''}<th>כניסה אחרונה</th>
+          <th class="hide-sm">כניסות</th><th>זמן</th><th class="hide-sm">תשובות</th><th>הצלחה</th>${compact ? '' : '<th class="hide-sm">ניקוד משחק</th>'}</tr></thead>
+        <tbody>${rows.map(r => `<tr class="click" data-user="${r.user_id}">
+          <td><b>${esc(r.display_name || r.username)}</b> ${r.locked ? '<span class="pill bad">נעול</span>' : ''}<div class="muted ltr" style="font-size:.75rem">${esc(r.username)}</div></td>
+          ${S.me.role === 'super' || !S.group ? `<td class="hide-sm">${esc(r.group_name || '')}</td>` : ''}
+          <td>${ago(r.last_seen)}</td>
+          <td class="hide-sm num">${r.sessions_count}</td>
+          <td>${minutes(r.minutes_total)}</td>
+          <td class="hide-sm num">${r.answers}</td>
+          <td>${pctPill(r.success_pct == null ? null : +r.success_pct)}</td>
+          ${compact ? '' : `<td class="hide-sm num">${(+r.game_score).toLocaleString('en-US')}</td>`}
+        </tr>`).join('')}</tbody></table></div>`;
+    }
+    function bindRows(root) { root.querySelectorAll('tr[data-user]').forEach(tr => tr.onclick = () => openLearner(tr.dataset.user)); }
+
+    async function renderLearners(main) {
+      const rows = await rpc('admin_overview', { p_course: S.course, p_group: gid() });
+      S.data.rows = rows;
+      main.innerHTML = `<div class="card">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
+          <h2 style="flex:1">כל הלומדים (${rows.length})</h2>
+          <input id="search" class="input" placeholder="חיפוש לפי שם" style="max-width:220px">
+        </div>
+        <p class="sub">לחיצה על שורה פותחת את הפירוט המלא ואת הפעולות (איפוס, נעילה, עריכת התקדמות)</p>
+        <div id="ltable">${learnerTable(rows, false)}</div></div>`;
+      bindRows(main);
+      $('#search').oninput = e => {
+        const q = e.target.value.trim().toLowerCase();
+        $('#ltable').innerHTML = learnerTable(rows.filter(r => (r.display_name || '').toLowerCase().includes(q) || r.username.includes(q)), false);
+        bindRows($('#ltable'));
+      };
+    }
+
+    async function renderItems(main) {
+      const items = await rpc('admin_item_stats', { p_course: S.course, p_group: gid() });
+      const hard = items.filter(i => +i.attempts >= 1);
+      main.innerHTML = `<div class="card">
+        <h2>השאלות שהכי קשות לקבוצה</h2>
+        <p class="sub">ממוין מהאחוז הנמוך לגבוה. כדאי לחזור על הנושאים האלה בכיתה.</p>
+        ${hard.length ? `<div class="table-wrap"><table><thead><tr><th>שאלה</th><th class="hide-sm">נושא</th><th>הצלחה</th><th class="hide-sm">ניסיונות</th><th class="hide-sm">לומדים</th></tr></thead>
+        <tbody>${hard.slice(0, 60).map(i => {
+          const prompt = (i.sample && (i.sample.prompt || i.sample.correct_answer)) || i.item_id;
+          return `<tr><td><span class="ltr" style="font-weight:700">${esc(prompt)}</span>${i.sample && i.sample.correct_answer ? `<div class="muted" style="font-size:.78rem">תשובה נכונה: <span class="ltr">${esc(i.sample.correct_answer)}</span></div>` : ''}</td>
+            <td class="hide-sm">${esc(secName(i.section))}</td>
+            <td>${pctPill(+i.success_pct)} <span class="mini"><span style="width:${i.success_pct}%"></span></span></td>
+            <td class="hide-sm num">${i.attempts}</td><td class="hide-sm num">${i.learners}</td></tr>`;
+        }).join('')}</tbody></table></div>` : '<div class="empty">עוד אין תשובות בקבוצה</div>'}
+      </div>`;
+    }
+
+    // ---------------- learner drawer ----------------
+    async function openLearner(uid) {
+      const r = (S.data.rows || []).find(x => x.user_id === uid);
+      if (!r) return;
+      const bg = document.createElement('div'); bg.className = 'drawer-bg';
+      const dr = document.createElement('aside'); dr.className = 'drawer';
+      dr.innerHTML = `<div class="drawer-head"><h2>${esc(r.display_name || r.username)}</h2><button class="btn btn-sm" id="dclose">✕</button></div>
+        <div class="drawer-body"><div class="empty">טוען...</div></div>`;
+      document.body.append(bg, dr);
+      const close = () => { bg.remove(); dr.remove(); };
+      bg.onclick = close; dr.querySelector('#dclose').onclick = close;
+
+      const [sections, evs, prog] = await Promise.all([
+        rpc('admin_section_stats', { p_course: S.course, p_group: null, p_user: uid }),
+        sb.from('events').select('*').eq('user_id', uid).eq('course_id', S.course).order('created_at', { ascending: false }).limit(80),
+        sb.from('progress').select('state,updated_at').eq('user_id', uid).eq('course_id', S.course).maybeSingle()
+      ]);
+      const state = (prog.data && prog.data.state) || {};
+      const game = state.game || {};
+      const stars = game.stars || {};
+      const sec = sections.filter(s => !/^(sec-|site)/.test(s.section));
+      const vocabKnown = (state.knownWords || []).length;
+
+      dr.querySelector('.drawer-body').innerHTML = `
+        <div class="kpis" style="grid-template-columns:repeat(2,1fr)">
+          <div class="kpi"><div class="v" style="font-size:1.3rem">${ago(r.last_seen)}</div><div class="l">כניסה אחרונה</div><div class="s">${r.sessions_count} כניסות · ${minutes(r.minutes_total)}</div></div>
+          <div class="kpi"><div class="v" style="font-size:1.3rem">${r.success_pct == null ? '–' : r.success_pct + '%'}</div><div class="l">הצלחה כללית</div><div class="s">${r.correct_answers} נכונות מתוך ${r.answers}</div></div>
+          <div class="kpi"><div class="v" style="font-size:1.3rem">${Object.values(stars).reduce((a, b) => a + b, 0)}/18 ⭐</div><div class="l">כוכבים במשחק</div><div class="s">${(+r.game_score).toLocaleString('en-US')} נקודות</div></div>
+          <div class="kpi"><div class="v" style="font-size:1.3rem">${vocabKnown}</div><div class="l">מילים שסימנה "יודעת"</div><div class="s">מתוך 78</div></div>
+        </div>
+        <div class="card"><h2>הצלחה לפי נושא</h2>
+          ${sec.length ? `<div class="hbars" style="margin-top:8px">${sec.map(s => `<div class="hbar" data-tip="${s.correct} מתוך ${s.attempts}">
+            <span class="name">${esc(secName(s.section))}</span><span class="track"><span class="fill" style="width:${s.success_pct}%;display:block"></span></span><span class="val">${s.success_pct}%</span></div>`).join('')}</div>` : '<div class="empty">עוד אין תשובות</div>'}
+        </div>
+        <div class="card"><h2>התקדמות במשחק</h2><p class="sub">אפשר לשנות כוכבים ולפתוח תחנות, ואז "שמירת שינויים"</p>
+          <div class="station-edit">${GAME_STATIONS.map(([id, name]) => `
+            <span>${name}</span>
+            <select class="input" data-star="${id}" style="width:auto;min-height:36px">${[0, 1, 2, 3].map(n => `<option value="${n}" ${(stars[id] || 0) === n ? 'selected' : ''}>${n ? '★'.repeat(n) : 'לא עברה'}</option>`).join('')}</select>`).join('')}
+            <span>תחנות פתוחות</span>
+            <select class="input" id="unlocked" style="width:auto;min-height:36px">${[1, 2, 3, 4, 5, 6].map(n => `<option ${(game.unlocked || 1) === n ? 'selected' : ''}>${n}</option>`).join('')}</select>
+          </div>
+          <div class="actions" style="margin-top:10px"><button class="btn btn-dark btn-sm" id="save-prog">שמירת שינויים</button></div>
+        </div>
+        <div class="card"><h2>פעולות</h2>
+          <div class="actions">
+            <button class="btn btn-sm" id="a-pass">🔑 סיסמה חדשה</button>
+            <button class="btn btn-sm" id="a-lock">${r.locked ? '🔓 שחרור נעילה' : '🔒 נעילת משתמש'}</button>
+            <button class="btn btn-sm btn-danger" id="a-reset">↺ איפוס התקדמות</button>
+            <button class="btn btn-sm btn-danger" id="a-del">🗑 מחיקת משתמש</button>
+          </div>
+        </div>
+        <div class="card"><h2>מה עשה/תה לאחרונה</h2>
+          <div class="timeline">${(evs.data || []).map(evRow).join('') || '<div class="empty">אין פעילות עדיין</div>'}</div>
+        </div>`;
+
+      const name = r.display_name || r.username;
+      dr.querySelector('#save-prog').onclick = async () => {
+        const st = JSON.parse(JSON.stringify(state));
+        st.game = st.game || {};
+        st.game.stars = {};
+        dr.querySelectorAll('[data-star]').forEach(s => { const v = +s.value; if (v) st.game.stars[s.dataset.star] = v; });
+        st.game.unlocked = Math.max(+dr.querySelector('#unlocked').value, 1);
+        st.game.best = st.game.best || {}; if (typeof st.game.totalScore !== 'number') st.game.totalScore = 0;
+        try { await rpc('admin_set_progress', { p_user: uid, p_course: S.course, p_state: st }); toast('ההתקדמות עודכנה ✓'); }
+        catch (e) { toast(e.message, true); }
+      };
+      dr.querySelector('#a-pass').onclick = () => {
+        const pw = genPassword();
+        modal(`סיסמה חדשה ל${esc(name)}`, `<div class="field"><label>סיסמה חדשה</label><input class="input en" id="m-pw" value="${pw}"></div>`, 'שמירה', async m => {
+          const v = m.querySelector('#m-pw').value.trim();
+          await rpc('admin_set_password', { p_user: uid, p_password: v });
+          showCreds(name, r.username, v);
+        });
+      };
+      dr.querySelector('#a-lock').onclick = async () => {
+        try { await rpc('admin_set_locked', { p_user: uid, p_locked: !r.locked }); toast(r.locked ? 'הנעילה שוחררה' : 'המשתמש ננעל'); close(); render(); }
+        catch (e) { toast(e.message, true); }
+      };
+      dr.querySelector('#a-reset').onclick = () => modal(`איפוס ההתקדמות של ${esc(name)}`,
+        `<p style="margin:0">כל ההתקדמות באתר (תשובות, מילים, כוכבים במשחק) תימחק, והלומד/ת יתחילו מההתחלה. אי אפשר לבטל.</p>
+         <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="m-hist"> למחוק גם את היסטוריית הפעילות מהדוחות</label>`,
+        'איפוס', async m => {
+          await rpc('admin_reset_progress', { p_user: uid, p_course: S.course, p_clear_history: m.querySelector('#m-hist').checked });
+          toast('ההתקדמות אופסה'); close(); render();
+        }, true);
+      dr.querySelector('#a-del').onclick = () => modal(`מחיקת ${esc(name)}`,
+        `<p style="margin:0">המשתמש, ההתקדמות וכל ההיסטוריה יימחקו לגמרי. אי אפשר לבטל.</p>`, 'מחיקה', async () => {
+          await rpc('admin_delete_user', { p_user: uid }); toast('המשתמש נמחק'); close(); render();
+        }, true);
+    }
+
+    function evRow(e) {
+      const d = e.detail || {};
+      let icon = '•', text = '';
+      if (e.type === 'answer') {
+        icon = e.correct ? '✅' : '❌';
+        const ans = d.answer != null ? (typeof d.answer === 'string' ? d.answer : JSON.stringify(d.answer)) : '';
+        text = `${esc(secName(e.section))}: <span class="en">${esc(d.prompt || e.item_id || '')}</span>${ans ? ` · ענה/תה <span class="en">${esc(ans)}</span>` : ''}${!e.correct && d.correct_answer ? ` (נכון: <span class="en">${esc(d.correct_answer)}</span>)` : ''}`;
+      } else if (e.type === 'game_finish') {
+        icon = d.passed ? '🏁' : '🚧';
+        text = `${esc(secName(e.section))}: ${d.passed ? 'עבר/ה' : 'לא עבר/ה'} · ${d.correct}/${d.total} נכונות · <span class="num">${e.score}</span> נק׳ ${d.passed ? `<span class="stars">${'★'.repeat(d.stars || 0)}<span class="off">${'★'.repeat(3 - (d.stars || 0))}</span></span>` : ''}`;
+      } else if (e.type === 'open') { icon = '🟢'; text = 'נכנס/ה לאתר'; }
+      else if (e.type === 'view') { icon = '👀'; text = `צפה/תה ב${esc(secName(e.section))}`; }
+      else if (e.type === 'vocab_known') { icon = d.known ? '📗' : '📕'; text = `${d.known ? 'סימן/ה כ"יודעת"' : 'ביטל/ה "יודעת"'}: <span class="en">${esc(e.item_id)}</span>`; }
+      else if (e.type === 'writing') { icon = '✍️'; text = `כתיבה: ${e.score}/5 בדיקות עברו${d.sentences ? `<div class="en muted" style="font-weight:400;font-size:.8rem">${esc(d.sentences.filter(Boolean).join(' '))}</div>` : ''}`; }
+      else if (e.type === 'section_check') { icon = '📝'; text = `בדק/ה את ${esc(secName(e.section))}: ${e.score}/${d.total} נכונות`; }
+      else if (e.type === 'admin_reset') { icon = '↺'; text = 'ההתקדמות אופסה על ידי מנהל'; }
+      else if (e.type === 'admin_edit') { icon = '✏️'; text = 'ההתקדמות נערכה על ידי מנהל'; }
+      else { text = esc(e.type); }
+      return `<div class="ev"><span>${icon}</span><span>${text}</span><span class="t">${fmtTime(e.created_at)}</span></div>`;
+    }
+
+    // ---------------- manage users ----------------
+    async function renderManage(main) {
+      const myGroups = S.groups.filter(g => S.me.role === 'super' || g.admin_id === S.me.id);
+      const { data: users } = await sb.from('profiles').select('*').eq('role', 'user').order('created_at', { ascending: false });
+      const course = S.courses.find(c => c.id === S.course);
+      main.innerHTML = `
+        <div class="grid-2">
+          <div class="card"><h2>הוספת לומד/ת</h2><p class="sub">שם משתמש באנגלית (אותיות, ספרות, נקודה או מקף). הסיסמה נוצרת אוטומטית ואפשר לשנות.</p>
+            ${myGroups.length ? `<form id="add-user" style="display:grid;gap:10px">
+              <div class="form-row">
+                <div class="field"><label>שם לתצוגה</label><input class="input" id="nu-name" placeholder="מיקה" required></div>
+                <div class="field"><label>שם משתמש</label><input class="input en" id="nu-user" placeholder="mika" autocapitalize="off" spellcheck="false" required></div>
+              </div>
+              <div class="form-row">
+                <div class="field"><label>סיסמה</label><input class="input en" id="nu-pass" value="${genPassword()}" required></div>
+                <div class="field"><label>קבוצה</label><select class="input" id="nu-group">${myGroups.map(g => `<option value="${g.id}" ${g.id === S.group ? 'selected' : ''}>${esc(g.name)}</option>`).join('')}</select></div>
+              </div>
+              <button class="btn btn-primary" type="submit">הוספה</button>
+            </form>` : '<div class="empty">קודם צריך ליצור קבוצה (משמאל)</div>'}
+          </div>
+          <div class="card"><h2>קבוצות</h2><p class="sub">כיתה, משפחה, צוות עובדים או מחזור קליטה</p>
+            <form id="add-group" class="form-row" style="margin-bottom:12px">
+              <div class="field"><label>שם קבוצה חדשה</label><input class="input" id="ng-name" placeholder="כיתה ו׳ 2" required></div>
+              ${S.me.role === 'super' ? `<div class="field"><label>מנהל/ת הקבוצה</label><select class="input" id="ng-admin">${S.admins.map(a => `<option value="${a.id}">${esc(a.display_name || a.username)}${a.role === 'super' ? ' (אני)' : ''}</option>`).join('')}</select></div>` : ''}
+              <button class="btn btn-dark" type="submit">יצירה</button>
+            </form>
+            <div class="table-wrap"><table><thead><tr><th>קבוצה</th>${S.me.role === 'super' ? '<th>מנהל/ת</th>' : ''}<th>לומדים</th></tr></thead><tbody>
+              ${S.groups.map(g => `<tr><td><b>${esc(g.name)}</b></td>${S.me.role === 'super' ? `<td>${esc(adminName(g.admin_id))}</td>` : ''}<td class="num">${(users || []).filter(u => u.group_id === g.id).length}</td></tr>`).join('') || '<tr><td colspan="3" class="empty">אין עדיין קבוצות</td></tr>'}
+            </tbody></table></div>
+          </div>
+        </div>
+        <div class="card"><h2>כל המשתמשים (${(users || []).length})</h2>
+          <div class="table-wrap"><table><thead><tr><th>שם</th><th>שם משתמש</th><th>קבוצה</th><th class="hide-sm">נוצר</th><th>מצב</th></tr></thead><tbody>
+          ${(users || []).map(u => `<tr><td><b>${esc(u.display_name || '')}</b></td><td class="ltr">${esc(u.username)}</td>
+            <td>${esc((S.groups.find(g => g.id === u.group_id) || {}).name || '')}</td><td class="hide-sm">${new Date(u.created_at).toLocaleDateString('he-IL')}</td>
+            <td>${u.locked ? '<span class="pill bad">נעול</span>' : '<span class="pill good">פעיל</span>'}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">אין עדיין משתמשים</td></tr>'}
+          </tbody></table></div>
+        </div>`;
+
+      const fu = $('#add-user');
+      if (fu) fu.onsubmit = async e => {
+        e.preventDefault();
+        const name = $('#nu-name').value.trim(), user = $('#nu-user').value.trim().toLowerCase(), pass = $('#nu-pass').value.trim();
+        try {
+          await rpc('admin_create_user', { p_username: user, p_password: pass, p_display_name: name, p_group: $('#nu-group').value });
+          showCreds(name, user, pass, course);
+          render();
+        } catch (err) { toast(err.message, true); }
+      };
+      $('#add-group').onsubmit = async e => {
+        e.preventDefault();
+        try {
+          await rpc('admin_create_group', { p_name: $('#ng-name').value.trim(), p_admin: S.me.role === 'super' ? $('#ng-admin').value : null });
+          toast('הקבוצה נוצרה ✓'); await loadMeta(); render();
+        } catch (err) { toast(err.message, true); }
+      };
+    }
+
+    async function renderAdmins(main) {
+      main.innerHTML = `<div class="grid-2">
+        <div class="card"><h2>הוספת מנהל/ת</h2><p class="sub">מורה, הורה או מנהל/ת שיוכלו ליצור קבוצות ולומדים ולראות את הדוחות שלהם בלבד</p>
+          <form id="add-admin" style="display:grid;gap:10px">
+            <div class="form-row">
+              <div class="field"><label>שם לתצוגה</label><input class="input" id="na-name" required></div>
+              <div class="field"><label>שם משתמש</label><input class="input en" id="na-user" autocapitalize="off" spellcheck="false" required></div>
+            </div>
+            <div class="field"><label>סיסמה</label><input class="input en" id="na-pass" value="${genPassword()}" required></div>
+            <button class="btn btn-primary" type="submit">הוספת מנהל/ת</button>
+          </form></div>
+        <div class="card"><h2>מנהלים (${S.admins.length})</h2>
+          <div class="table-wrap"><table><thead><tr><th>שם</th><th>שם משתמש</th><th>קבוצות</th></tr></thead><tbody>
+          ${S.admins.map(a => `<tr><td><b>${esc(a.display_name || '')}</b> ${a.role === 'super' ? '<span class="pill gray">מנהל-על</span>' : ''}</td><td class="ltr">${esc(a.username)}</td>
+            <td>${S.groups.filter(g => g.admin_id === a.id).map(g => esc(g.name)).join(', ') || '<span class="muted">אין</span>'}</td></tr>`).join('')}
+          </tbody></table></div></div></div>`;
+      $('#add-admin').onsubmit = async e => {
+        e.preventDefault();
+        const name = $('#na-name').value.trim(), user = $('#na-user').value.trim().toLowerCase(), pass = $('#na-pass').value.trim();
+        try {
+          await rpc('admin_create_admin', { p_username: user, p_password: pass, p_display_name: name });
+          await loadMeta();
+          showCreds(name, user, pass, { url: location.href.replace(/[^/]*$/, 'admin.html'), title: 'לוח הבקרה' });
+          render();
+        } catch (err) { toast(err.message, true); }
+      };
+    }
+
+    // ---------------- modals ----------------
+    function modal(title, body, okText, onOk, danger) {
+      const bg = document.createElement('div'); bg.className = 'modal-bg';
+      bg.innerHTML = `<div class="modal"><h3>${title}</h3>${body}<div class="err hidden" id="m-err"></div>
+        <div class="actions" style="justify-content:flex-start"><button class="btn ${danger ? 'btn-danger' : 'btn-primary'}" id="m-ok">${okText}</button><button class="btn" id="m-cancel">ביטול</button></div></div>`;
+      document.body.appendChild(bg);
+      bg.querySelector('#m-cancel').onclick = () => bg.remove();
+      bg.onclick = e => { if (e.target === bg) bg.remove(); };
+      bg.querySelector('#m-ok').onclick = async () => {
+        const b = bg.querySelector('#m-ok'); b.disabled = true;
+        try { await onOk(bg); bg.remove(); }
+        catch (e) { const er = bg.querySelector('#m-err'); er.textContent = e.message; er.classList.remove('hidden'); b.disabled = false; }
+      };
+      return bg;
+    }
+    function showCreds(name, user, pass, course) {
+      const c = course || S.courses.find(x => x.id === S.course) || {};
+      const text = `שלום ${name}! 👋\nהנה פרטי הכניסה שלך ל${c.title || 'אתר'}:\nכתובת: ${c.url || location.origin}\nשם משתמש: ${user}\nסיסמה: ${pass}`;
+      const bg = modal('פרטי הכניסה מוכנים לשליחה ✓', `<p style="margin:0" class="muted">אפשר להעתיק ולשלוח בוואטסאפ. כדאי לשמור, כי הסיסמה לא תוצג שוב.</p><div class="cred" id="cred-text">${esc(text)}</div>`, '📋 העתקה', async () => {
+        try { await navigator.clipboard.writeText(text); toast('הועתק ✓'); } catch (e) { toast('לא הצלחתי להעתיק. אפשר לסמן ולהעתיק ידנית', true); throw e; }
+      });
+      const wa = document.createElement('a');
+      wa.className = 'btn'; wa.textContent = 'שליחה בוואטסאפ'; wa.target = '_blank'; wa.rel = 'noopener';
+      wa.href = 'https://wa.me/?text=' + encodeURIComponent(text);
+      bg.querySelector('.actions').appendChild(wa);
+    }
+
+    sb.auth.getSession().then(({ data }) => { if (data.session) boot(); else show('login'); });
+  })();
+  </script>
+</body>
+</html>

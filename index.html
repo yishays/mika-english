@@ -1718,6 +1718,10 @@
     </div>
   </div>
 
+  <!-- BriefPrep platform: login, progress sync, activity tracking -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+  <script src="bp-config.js"></script>
+  <script src="bp-platform.js"></script>
   <script>
     // =========================================================================
     // DATA DEFINITIONS (100% grounded in source material, backtick strings)
@@ -2190,6 +2194,17 @@
       }
     };
 
+    const DEFAULT_STATE = JSON.parse(JSON.stringify(appState));
+    const COURSE_ID = `mika-english-unit1`;
+
+    // Activity tracking (only for logged-in learners; guests are not tracked)
+    function trackAnswer(section, itemId, value, correct, detail) {
+      if (window.BP) BP.trackAnswer(section, itemId, value, correct, detail);
+    }
+    function trackEvent(type, section, itemId, correct, score, detail) {
+      if (window.BP) BP.track(type, section, itemId, correct, score, detail);
+    }
+
     let fcOrder = VOCAB_WORDS.map((_, i) => i);
     let currentExtra = { be: 0, have: 0, ps: 0 };
     let currentDynVocab = null;
@@ -2388,7 +2403,9 @@
     function saveState() {
       clearTimeout(saveTimer);
       saveTimer = setTimeout(() => {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+        const key = window.BP ? BP.storageKey() : STORAGE_KEY;
+        try { localStorage.setItem(key, JSON.stringify(appState)); } catch (e) {}
+        if (window.BP) BP.saveProgress(appState);
       }, 150);
     }
 
@@ -2640,6 +2657,7 @@
       appState.itemChecked[qid] = true;
       const item = GRAMMAR_QUESTIONS[key].find(q => q.id === qid);
       playFeedbackTone(item && evalAnswer(item.accepted, val) === `correct`);
+      if (item) trackAnswer(`grammar_${key}`, qid, val, evalAnswer(item.accepted, val) === `correct`, { prompt: item.prompt });
       renderGrammarSection(key);
       updateProgressStats();
       saveState();
@@ -2667,7 +2685,9 @@
       if (inp) appState.grammarAnswers[qid] = inp.value;
       appState.itemChecked[qid] = true;
       const item = GRAMMAR_QUESTIONS[key].find(q => q.id === qid);
-      playFeedbackTone(item && evalAnswer(item.accepted, appState.grammarAnswers[qid]) === `correct`);
+      const st = item ? evalAnswer(item.accepted, appState.grammarAnswers[qid]) : `empty`;
+      playFeedbackTone(st === `correct`);
+      if (item && st !== `empty`) trackAnswer(`grammar_${key}`, qid, appState.grammarAnswers[qid], st === `correct`, { prompt: item.prompt });
       renderGrammarSection(key);
       updateProgressStats();
       saveState();
@@ -2683,6 +2703,12 @@
       const list = GRAMMAR_QUESTIONS[key];
       const allRight = list.every(item => evalAnswer(item.accepted, appState.grammarAnswers[item.id]) === `correct`);
       playFeedbackTone(allRight);
+      list.forEach(item => {
+        const st = evalAnswer(item.accepted, appState.grammarAnswers[item.id]);
+        if (st !== `empty`) trackAnswer(`grammar_${key}`, item.id, appState.grammarAnswers[item.id], st === `correct`, { prompt: item.prompt });
+      });
+      trackEvent(`section_check`, `grammar_${key}`, null, null,
+        list.filter(item => evalAnswer(item.accepted, appState.grammarAnswers[item.id]) === `correct`).length, { total: list.length });
       updateProgressStats();
       saveState();
       const box = document.getElementById(`quiz-${key}-list`);
@@ -2726,6 +2752,7 @@
       const pool = EXTRA_GRAMMAR_POOL[key];
       const item = pool[currentExtra[key] % pool.length];
       playFeedbackTone(opt === item.ans);
+      trackAnswer(`extra_${key}`, item.q, opt, opt === item.ans, { prompt: item.q });
       renderExtraGrammar(key, opt);
     }
 
@@ -2878,6 +2905,8 @@
       } else if (!shouldAdd && idx !== -1) {
         appState.knownWords.splice(idx, 1);
       }
+      const w = VOCAB_WORDS.find(x => x.id === wordId);
+      if (w && (idx === -1) === shouldAdd) trackEvent(`vocab_known`, `vocab`, w.en, null, null, { known: shouldAdd, he: w.he });
       renderVocabGrid();
       updateProgressStats();
       saveState();
@@ -2965,6 +2994,7 @@
       appState.itemChecked[id] = true;
       const item = CONTEXT_QUESTIONS.find(c => c.id === id);
       playFeedbackTone(item && item.ans === val);
+      if (item) trackAnswer(`context`, id, val, item.ans === val, { prompt: item.sentence });
       renderContextQuiz();
       saveState();
     }
@@ -3023,6 +3053,10 @@
     function answerDynamicVocab(chosenId) {
       const ok = currentDynVocab && chosenId === currentDynVocab.target.id;
       playFeedbackTone(ok);
+      if (currentDynVocab) {
+        const chosen = VOCAB_WORDS.find(w => w.id === chosenId);
+        trackAnswer(`vocab_quiz`, currentDynVocab.target.en, chosen ? chosen.he : chosenId, !!ok, { prompt: currentDynVocab.target.en });
+      }
       generateDynamicVocabQuiz(chosenId);
     }
 
@@ -3106,6 +3140,7 @@
       appState.itemChecked[id] = true;
       const item = READING_QUESTIONS.find(q => q.id === id);
       playFeedbackTone(item && evalAnswer(item.accepted, val) === `correct`);
+      if (item) trackAnswer(`reading`, id, val, evalAnswer(item.accepted, val) === `correct`, { prompt: item.prompt });
       renderReadingQuestions();
       updateProgressStats();
       saveState();
@@ -3124,7 +3159,9 @@
       if (inp) appState.readingAnswers[id] = inp.value;
       appState.itemChecked[id] = true;
       const item = READING_QUESTIONS.find(q => q.id === id);
-      playFeedbackTone(item && evalAnswer(item.accepted, appState.readingAnswers[id]) === `correct`);
+      const rst = item ? evalAnswer(item.accepted, appState.readingAnswers[id]) : `empty`;
+      playFeedbackTone(rst === `correct`);
+      if (item && rst !== `empty`) trackAnswer(`reading`, id, appState.readingAnswers[id], rst === `correct`, { prompt: item.prompt });
       renderReadingQuestions();
       updateProgressStats();
       saveState();
@@ -3139,6 +3176,10 @@
       renderReadingQuestions();
       const allRight = READING_QUESTIONS.every(item => evalAnswer(item.accepted, appState.readingAnswers[item.id]) === `correct`);
       playFeedbackTone(allRight);
+      READING_QUESTIONS.forEach(item => {
+        const st = evalAnswer(item.accepted, appState.readingAnswers[item.id]);
+        if (st !== `empty`) trackAnswer(`reading`, item.id, appState.readingAnswers[item.id], st === `correct`, { prompt: item.prompt });
+      });
       updateProgressStats();
       saveState();
     }
@@ -3201,6 +3242,7 @@
       appState.itemChecked[id] = true;
       const q = LISTENING_QUESTIONS.find(x => x.id === id);
       playFeedbackTone(q && q.ans === val);
+      if (q) trackAnswer(`listening`, id, val, q.ans === val, { prompt: q.prompt });
       renderListeningQuestions();
       updateProgressStats();
       saveState();
@@ -3262,9 +3304,16 @@
       ).join(``);
     }
 
+    let writingTrackTimer = null;
     function updateWritingState() {
       const s = getWritingSentences();
       appState.writing = { s1: s[0], s2: s[1], s3: s[2], s4: s[3] };
+      clearTimeout(writingTrackTimer);
+      writingTrackTimer = setTimeout(() => {
+        const ev = evaluateWriting();
+        const score = [ev.fourFull, ev.capsAndDots, ev.hasBeAndHas, ev.hasTimeExpr, ev.verbS].filter(Boolean).length;
+        trackEvent(`writing`, `writing`, null, null, score, { sentences: ev.s, checks: { fourFull: ev.fourFull, capsAndDots: ev.capsAndDots, beHas: ev.hasBeAndHas, timeExpr: ev.hasTimeExpr, verbS: ev.verbS } });
+      }, 8000);
       renderWritingChecklist();
       updateProgressStats();
       saveState();
@@ -3609,6 +3658,8 @@
       const q = g.qs[g.i];
       const chosen = idx >= 0 ? q.options[idx] : null;
       const ok = chosen === q.answer;
+      trackEvent(`answer`, `game_${g.station.id}`, q.sentence || (q.kind === `vocab` ? q.big : q.answer), ok, null,
+        { kind: q.kind, prompt: q.sentence || q.big || q.promptHe, answer: chosen, correct_answer: q.answer, timeout: idx < 0 });
       const btns = document.querySelectorAll(`.g-opt`);
       btns.forEach(b => {
         b.disabled = true;
@@ -3685,6 +3736,8 @@
         if (gs.unlocked < idx + 2 && idx + 1 < GAME_STATIONS.length) { gs.unlocked = idx + 2; newUnlock = true; }
       }
       const newBest = !gs.best[g.station.id] || g.score > gs.best[g.station.id];
+      trackEvent(`game_finish`, `game_${g.station.id}`, null, null, g.score,
+        { passed, stars, correct: g.correct, total: g.i + 1, best_streak: g.bestStreak, mistakes: g.mistakes.map(m => m.sentence || m.big || m.answer) });
       if (newBest && g.score > 0) gs.best[g.station.id] = g.score;
       saveState();
 
@@ -3824,19 +3877,54 @@
     // =========================================================================
     // INIT
     // =========================================================================
-    async function initApp() {
+    function readLocalState(key) {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(key);
         const saved = raw ? JSON.parse(raw) : null;
-        if (saved && typeof saved === `object`) {
-          appState = Object.assign({}, appState, saved);
-        }
-      } catch (e) {
-        // Fallback to default state
-      }
-      if (!appState.itemChecked) appState.itemChecked = {};
+        return saved && typeof saved === `object` ? saved : null;
+      } catch (e) { return null; }
+    }
 
+    function applyState(saved) {
+      appState = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), saved || {});
+      if (!appState.itemChecked) appState.itemChecked = {};
       restoreUI();
+    }
+
+    function hasProgress(st) {
+      if (!st) return false;
+      const n = o => Object.keys(o || {}).length;
+      return (st.knownWords || []).length > 0 || n(st.grammarAnswers) > 0 || n(st.contextAnswers) > 0 ||
+        n(st.readingAnswers) > 0 || n(st.listeningAnswers) > 0 || (st.game && n(st.game.stars) > 0);
+    }
+
+    function watchSections() {
+      if (!(`IntersectionObserver` in window)) return;
+      const seen = new Set();
+      const io = new IntersectionObserver(entries => entries.forEach(en => {
+        if (en.isIntersecting && !seen.has(en.target.id)) { seen.add(en.target.id); trackEvent(`view`, en.target.id); }
+      }), { threshold: 0.25 });
+      [`sec-grammar`, `sec-vocab`, `sec-minitest`, `sec-game`].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+    }
+
+    async function initApp() {
+      // Show the guest copy right away, then the platform decides (login / guest)
+      applyState(readLocalState(STORAGE_KEY));
+      watchSections();
+      if (!window.BP) return;
+      await BP.init({
+        courseId: COURSE_ID,
+        title: `חזרה למבחן באנגלית · יחידה 1`,
+        storageKey: STORAGE_KEY,
+        readGuestState: () => readLocalState(STORAGE_KEY),
+        hasProgress,
+        onReady: ({ mode, state, serverOk }) => {
+          // Server copy is the truth (an admin may have reset or edited it); local cache only when offline
+          if (mode === `user`) applyState(serverOk ? state : (state || readLocalState(BP.storageKey())));
+          else applyState(readLocalState(STORAGE_KEY));
+        },
+        onLogout: () => applyState(readLocalState(STORAGE_KEY))
+      });
 
     }
 
