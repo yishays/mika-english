@@ -162,6 +162,7 @@
       <button class="tab" role="tab" data-tab="learners" aria-selected="false">לומדים</button>
       <button class="tab" role="tab" data-tab="items" aria-selected="false">שאלות קשות</button>
       <button class="tab" role="tab" data-tab="manage" aria-selected="false">ניהול משתמשים</button>
+      <button class="tab hidden" role="tab" data-tab="traffic" aria-selected="false" id="tab-traffic">תנועה ומבקרים</button>
       <button class="tab hidden" role="tab" data-tab="admins" aria-selected="false" id="tab-admins">מנהלים</button>
     </nav>
     <main id="main"></main>
@@ -174,6 +175,10 @@
   <script>
   (function () {
     const CFG = window.BP_CONFIG;
+    if (!window.supabase || !CFG) {
+      document.getElementById('login-form').innerHTML = '<div class="err">לא הצלחתי להתחבר לשרת. כדאי לבדוק את החיבור לאינטרנט ולרענן את הדף.</div>';
+      return;
+    }
     const sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, { auth: { persistSession: true, storageKey: 'bp-admin-auth' } });
     const $ = s => document.querySelector(s);
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -264,7 +269,7 @@
       }
       S.me = me;
       $('#who').textContent = `${me.display_name || me.username} · ${me.role === 'super' ? 'מנהל-על' : 'מנהל/ת'}`;
-      if (me.role === 'super') $('#tab-admins').classList.remove('hidden');
+      if (me.role === 'super') { $('#tab-admins').classList.remove('hidden'); $('#tab-traffic').classList.remove('hidden'); }
       show('app');
       await loadMeta();
       render();
@@ -276,7 +281,7 @@
         sb.from('courses').select('*').order('created_at'),
         sb.from('groups').select('*').order('created_at')
       ]);
-      S.courses = c.data || []; S.groups = g.data || [];
+      S.allCourses = c.data || []; S.courses = S.allCourses.filter(x => (x.kind || 'course') === 'course'); S.groups = g.data || [];
       if (S.me.role === 'super') {
         const { data } = await sb.from('profiles').select('*').in('role', ['admin', 'super']).order('created_at');
         S.admins = data || [];
@@ -299,6 +304,7 @@
     // ---------------- render ----------------
     async function render() {
       const main = $('#main');
+      $('.filters').classList.toggle('hidden', S.tab === 'traffic' || S.tab === 'admins');
       main.innerHTML = '<div class="empty">טוען נתונים...</div>';
       $('#updated-at').textContent = 'עודכן ' + new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
       try {
@@ -307,6 +313,7 @@
         if (S.tab === 'items') await renderItems(main);
         if (S.tab === 'manage') await renderManage(main);
         if (S.tab === 'admins') await renderAdmins(main);
+        if (S.tab === 'traffic') await renderTraffic(main);
       } catch (e) { main.innerHTML = `<div class="err">שגיאה בטעינת הנתונים: ${esc(e.message)}</div>`; }
     }
     const gid = () => S.group || null;
@@ -613,6 +620,139 @@
           render();
         } catch (err) { toast(err.message, true); }
       };
+    }
+
+
+    // ---------------- traffic & visitors (super only) ----------------
+    const EVENT_LABELS = {
+      open: 'כניסה לדף', view: 'צפייה בפרק', answer: 'תשובה', game_finish: 'סיום תחנה במשחק', vocab_known: 'סימון מילה',
+      writing: 'כתיבה', section_check: 'בדיקת תרגיל', scroll: 'גלילה', cta_click: 'לחיצה על "דמו חינם" / בחירת חבילה',
+      lead_submit: 'שליחת טופס (ליד)', lead_error: 'שליחת טופס נכשלה', demo_tab: 'החלפת תרחיש בדמו', demo_quiz: 'תשובה בדמו',
+      demo_audio: 'הפעלת שמע בדמו', currency: 'החלפת מטבע', faq_open: 'פתיחת שאלה נפוצה', outbound: 'יציאה לקישור חיצוני',
+      admin_reset: 'איפוס על ידי מנהל', admin_edit: 'עריכה על ידי מנהל'
+    };
+    const SOURCE_LABELS = { whatsapp: 'וואטסאפ', google: 'גוגל', facebook: 'פייסבוק', instagram: 'אינסטגרם', linkedin: 'לינקדאין', x: 'X (טוויטר)' };
+    const DEVICE_LABELS = { mobile: '📱 טלפון', desktop: '💻 מחשב', tablet: 'טאבלט' };
+    S.tr = S.tr || { days: 30, page: '' };
+
+    function hbarList(rows, labelFn, valKey, total, tipFn) {
+      const max = Math.max(1, ...rows.map(r => +r[valKey]));
+      return `<div class="hbars">${rows.map(r => {
+        const v = +r[valKey];
+        return `<div class="hbar" data-tip="${esc(tipFn ? tipFn(r) : '')}"><span class="name">${esc(labelFn(r))}</span>
+          <span class="track"><span class="fill" style="width:${Math.round(100 * v / max)}%;display:block"></span></span>
+          <span class="val">${v}${total ? '' : ''}</span></div>`;
+      }).join('')}</div>`;
+    }
+
+    async function renderTraffic(main) {
+      const days = S.tr.days, page = S.tr.page || null;
+      const [summary, daily, sources, guests] = await Promise.all([
+        rpc('super_traffic_summary', { p_days: days }),
+        rpc('super_traffic_daily', { p_course: page, p_days: Math.min(days, 60) }),
+        rpc('super_traffic_sources', { p_course: page, p_days: days }),
+        rpc('super_guests', { p_course: page, p_days: days })
+      ]);
+      const funnelCourse = page || 'briefprep-landing';
+      const counts = await rpc('super_event_counts', { p_course: funnelCourse, p_days: days });
+      const pageRows = page ? summary.filter(r => r.course_id === page) : summary;
+      const tot = pageRows.reduce((a, r) => ({ visits: a.visits + +r.visits, guests: a.guests + +r.guests, members: a.members + +r.members,
+        minutes: a.minutes + +r.minutes_total, answers: a.answers + +r.answers, correct: a.correct + +r.correct_answers, visitors: a.visitors + +r.visitors }),
+        { visits: 0, guests: 0, members: 0, minutes: 0, answers: 0, correct: 0, visitors: 0 });
+      const maxD = Math.max(1, ...daily.map(d => +d.visitors));
+      const src = sources.filter(r => r.dimension === 'source');
+      const dev = sources.filter(r => r.dimension === 'device');
+      const ev = t => counts.filter(c => c.type === t).reduce((a, c) => a + +c.visitors, 0);
+      const landing = summary.find(r => r.course_id === 'briefprep-landing') || { visitors: 0 };
+
+      main.innerHTML = `
+        <div class="card" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <h2 style="flex:1;min-width:200px">תנועה ומבקרים <span class="muted" style="font-weight:600;font-size:.85rem">(כולל אורחים לא מזוהים)</span></h2>
+          <select class="input" id="tr-page" style="width:auto">
+            <option value="">כל האתרים והדפים</option>
+            ${S.allCourses.map(c => `<option value="${esc(c.id)}" ${c.id === S.tr.page ? 'selected' : ''}>${esc(c.title)}</option>`).join('')}
+          </select>
+          <select class="input" id="tr-days" style="width:auto">
+            ${[7, 30, 90].map(d => `<option value="${d}" ${d === days ? 'selected' : ''}>${d} ימים אחרונים</option>`).join('')}
+          </select>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="v num">${tot.visitors}</div><div class="l">מבקרים ייחודיים</div><div class="s">${page ? '' : 'סכום לפי דף'}</div></div>
+          <div class="kpi"><div class="v num">${tot.visits}</div><div class="l">כניסות (ביקורים)</div><div class="s">${tot.visitors ? (tot.visits / tot.visitors).toFixed(1) + ' בממוצע למבקר' : ''}</div></div>
+          <div class="kpi"><div class="v num">${tot.guests}</div><div class="l">אורחים לא מזוהים</div><div class="s"><span class="num">${tot.members}</span> משתמשים רשומים</div></div>
+          <div class="kpi"><div class="v">${tot.visits ? minutes(tot.minutes / tot.visits) : '–'}</div><div class="l">זמן ממוצע לביקור</div><div class="s">סה״כ ${minutes(tot.minutes)}</div></div>
+          <div class="kpi"><div class="v num">${tot.answers ? Math.round(100 * tot.correct / tot.answers) + '%' : '–'}</div><div class="l">הצלחה בתרגול</div><div class="s"><span class="num">${tot.answers}</span> תשובות (כולל אורחים)</div></div>
+        </div>
+        <div class="grid-2">
+          <div class="card"><h2>מבקרים ייחודיים ביום</h2><p class="sub">${page ? esc((S.allCourses.find(c => c.id === page) || {}).title || '') : 'כל הדפים'} · מעבר עכבר מראה פירוק אורחים / רשומים</p>
+            <div class="vbars">${daily.map(d => {
+              const h = Math.round(100 * (+d.visitors) / maxD);
+              return `<div class="vbar" data-tip="${new Date(d.day).toLocaleDateString('he-IL')}: ${d.visitors} מבקרים (${d.guests} אורחים, ${d.members} רשומים), ${d.visits} כניסות">
+                ${+d.visitors ? `<span class="num" style="bottom:${h}%;position:absolute;left:0;right:0;text-align:center;font-size:.68rem;font-weight:800;color:var(--ink-2)">${d.visitors}</span>` : ''}
+                <div class="fill ${+d.visitors ? '' : 'zero'}" style="height:${Math.max(h, 1)}%"></div></div>`;
+            }).join('')}</div>
+            <div class="vlabels">${daily.map((d, i) => `<span>${(daily.length <= 10 || i % Math.ceil(daily.length / 10) === 0) ? new Date(d.day).getDate() + '/' + (new Date(d.day).getMonth() + 1) : ''}</span>`).join('')}</div>
+          </div>
+          <div class="card"><h2>מאיפה הגיעו</h2><p class="sub">מקור התנועה (לפי מבקרים)</p>
+            ${src.length ? hbarList(src, r => SOURCE_LABELS[r.value] || r.value, 'visitors', false, r => `${r.visitors} מבקרים, ${r.visits} כניסות`) : '<div class="empty">אין עדיין נתונים</div>'}
+            <h2 style="margin-top:16px">מכשירים</h2>
+            ${dev.length ? hbarList(dev, r => DEVICE_LABELS[r.value] || r.value, 'visitors', false, r => `${r.visitors} מבקרים`) : '<div class="empty">אין עדיין נתונים</div>'}
+          </div>
+        </div>
+        <div class="card"><h2>לפי אתר / דף</h2><p class="sub">טיפ: להוסיף לקישור ששולחים <span class="ltr">?src=whatsapp</span> או <span class="ltr">?src=linkedin</span> כדי לדעת בדיוק מאיפה הגיעו</p>
+          <div class="table-wrap"><table><thead><tr><th>דף</th><th>מבקרים</th><th class="hide-sm">אורחים</th><th class="hide-sm">רשומים</th><th>כניסות</th><th class="hide-sm">זמן ממוצע</th><th class="hide-sm">תשובות</th><th>ביקור אחרון</th></tr></thead><tbody>
+          ${summary.map(r => `<tr><td><b>${esc(r.title)}</b>${r.kind === 'page' ? ' <span class="pill gray">דף</span>' : ''}</td><td class="num">${r.visitors}</td><td class="hide-sm num">${r.guests}</td><td class="hide-sm num">${r.members}</td>
+            <td class="num">${r.visits}</td><td class="hide-sm">${+r.visits ? minutes(r.minutes_total / r.visits) : '–'}</td><td class="hide-sm num">${r.answers}</td><td>${ago(r.last_visit)}</td></tr>`).join('')}
+          </tbody></table></div>
+        </div>
+        ${funnelCourse === 'briefprep-landing' ? `<div class="card"><h2>משפך המרה · דף הנחיתה BriefPrep</h2><p class="sub">כמה מבקרים התקדמו בכל שלב (${days} ימים)</p>
+          ${hbarList([
+            { n: 'נכנסו לדף', v: +landing.visitors },
+            { n: 'גללו למטה בדף', v: ev('scroll') },
+            { n: 'ניסו את הדמו', v: ev('demo_tab') + ev('demo_quiz') + ev('demo_audio') },
+            { n: 'לחצו "דמו חינם" / חבילה', v: ev('cta_click') },
+            { n: 'שלחו טופס (לידים)', v: ev('lead_submit') }
+          ], r => r.n, 'v', false, r => `${r.v} מבקרים`)}
+          <p class="muted" style="font-size:.78rem;margin:8px 0 0">"ניסו את הדמו" סופר פעולות שונות בדמו, ולכן יכול לכלול את אותו מבקר יותר מפעם אחת.</p></div>` : ''}
+        ${page ? `<div class="card"><h2>מה עשו בדף</h2><div class="table-wrap"><table><thead><tr><th>פעולה</th><th>אזור</th><th>פעמים</th><th>מבקרים</th></tr></thead><tbody>
+          ${counts.map(c => `<tr><td>${esc(EVENT_LABELS[c.type] || c.type)}</td><td>${esc(secName(c.section))}</td><td class="num">${c.total}</td><td class="num">${c.visitors}</td></tr>`).join('') || '<tr><td colspan="4" class="empty">אין עדיין</td></tr>'}
+          </tbody></table></div></div>` : ''}
+        <div class="card"><h2>אורחים לא מזוהים (${guests.length})</h2><p class="sub">כל אורח מזוהה רק במספר אקראי שנשמר במכשיר שלו. אורח שהתחבר בהמשך עובר לרשימת הלומדים עם כל ההיסטוריה.</p>
+          ${guests.length ? `<div class="table-wrap"><table><thead><tr><th>אורח</th><th>ביקור אחרון</th><th>כניסות</th><th>זמן</th><th class="hide-sm">תשובות</th><th>הצלחה</th><th class="hide-sm">מכשיר</th><th class="hide-sm">מקור</th><th class="hide-sm">דפים</th></tr></thead><tbody>
+          ${guests.map(g => `<tr class="click" data-guest="${g.guest_id}"><td><b>אורח #${g.guest_id.slice(0, 4).toUpperCase()}</b></td><td>${ago(g.last_seen)}</td><td class="num">${g.visits}</td><td>${minutes(g.minutes_total)}</td>
+            <td class="hide-sm num">${g.answers}</td><td>${pctPill(+g.answers ? Math.round(100 * g.correct_answers / g.answers) : null)}</td>
+            <td class="hide-sm">${esc(DEVICE_LABELS[g.device] || g.device || '')}</td><td class="hide-sm">${esc(SOURCE_LABELS[g.referrer] || g.referrer || 'ישיר')}</td>
+            <td class="hide-sm" style="font-size:.78rem">${esc((g.courses || '').split(', ').map(id => ((S.allCourses.find(c => c.id === id) || {}).title || id).slice(0, 22)).join(' · '))}</td></tr>`).join('')}
+          </tbody></table></div>` : '<div class="empty">עוד אין אורחים בתקופה הזו</div>'}
+        </div>`;
+
+      $('#tr-page').onchange = e => { S.tr.page = e.target.value; render(); };
+      $('#tr-days').onchange = e => { S.tr.days = +e.target.value; render(); };
+      main.querySelectorAll('tr[data-guest]').forEach(tr => tr.onclick = () => openGuest(tr.dataset.guest, guests.find(g => g.guest_id === tr.dataset.guest)));
+    }
+
+    async function openGuest(gid, g) {
+      const bg = document.createElement('div'); bg.className = 'drawer-bg';
+      const dr = document.createElement('aside'); dr.className = 'drawer';
+      dr.innerHTML = `<div class="drawer-head"><h2>אורח #${gid.slice(0, 4).toUpperCase()}</h2><button class="btn btn-sm" id="dclose">✕</button></div><div class="drawer-body"><div class="empty">טוען...</div></div>`;
+      document.body.append(bg, dr);
+      const close = () => { bg.remove(); dr.remove(); };
+      bg.onclick = close; dr.querySelector('#dclose').onclick = close;
+      const { data: evs } = await sb.from('events').select('*').eq('guest_id', gid).is('user_id', null).order('created_at', { ascending: false }).limit(150);
+      dr.querySelector('.drawer-body').innerHTML = `
+        <div class="kpis" style="grid-template-columns:repeat(2,1fr)">
+          <div class="kpi"><div class="v" style="font-size:1.3rem">${ago(g && g.last_seen)}</div><div class="l">ביקור אחרון</div><div class="s">${g ? g.visits : 0} כניסות · ${minutes(g && g.minutes_total)}</div></div>
+          <div class="kpi"><div class="v" style="font-size:1.3rem">${g && +g.answers ? Math.round(100 * g.correct_answers / g.answers) + '%' : '–'}</div><div class="l">הצלחה בתרגול</div><div class="s">${g ? g.answers : 0} תשובות</div></div>
+        </div>
+        <div class="card"><h2>מה עשה/תה</h2><p class="sub">${esc(DEVICE_LABELS[g && g.device] || '')} · מקור: ${esc((g && (SOURCE_LABELS[g.referrer] || g.referrer)) || 'ישיר')}</p>
+          <div class="timeline">${(evs || []).map(e => {
+            const pageName = (S.allCourses.find(c => c.id === e.course_id) || {}).title || e.course_id;
+            if (['answer', 'game_finish', 'view', 'vocab_known', 'writing', 'section_check'].includes(e.type)) return evRow(e);
+            const label = EVENT_LABELS[e.type] || e.type;
+            return `<div class="ev"><span>${e.type === 'open' ? '🟢' : e.type === 'lead_submit' ? '🎯' : e.type === 'cta_click' ? '👆' : '•'}</span>
+              <span>${esc(label)}${e.item_id ? `: <span class="muted">${esc(e.item_id)}${e.type === 'scroll' ? '%' : ''}</span>` : ''} <span class="muted" style="font-size:.75rem">· ${esc(pageName)}</span></span>
+              <span class="t">${fmtTime(e.created_at)}</span></div>`;
+          }).join('') || '<div class="empty">אין פעילות</div>'}</div></div>`;
     }
 
     // ---------------- modals ----------------

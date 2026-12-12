@@ -13,6 +13,41 @@
   const SESSION_GAP_MS = 30 * 60 * 1000;
   const HEARTBEAT_MS = 30 * 1000;
 
+  // ---------------- anonymous visitor identity (random, stays on this device) ----------------
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+      const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+    });
+  }
+  function guestId() {
+    let g = null;
+    try { g = localStorage.getItem('bp-guest-id'); if (!g) { g = uuid(); localStorage.setItem('bp-guest-id', g); } } catch (e) { g = g || uuid(); }
+    return g;
+  }
+  function deviceType() {
+    const ua = navigator.userAgent;
+    if (/iPad|Tablet|Android(?!.*Mobile)/i.test(ua)) return 'tablet';
+    return /Mobi|iPhone|Android/i.test(ua) ? 'mobile' : 'desktop';
+  }
+  function trafficSource() {
+    const q = new URLSearchParams(location.search);
+    const utm = q.get('utm_source') || q.get('src');
+    if (utm) return utm.slice(0, 60);
+    try {
+      if (!document.referrer) return '';
+      const h = new URL(document.referrer).hostname.replace(/^www\./, '');
+      if (h === location.hostname) return '';
+      if (/whatsapp|wa\.me/.test(h)) return 'whatsapp';
+      if (/google\./.test(h)) return 'google';
+      if (/facebook|fb\./.test(h)) return 'facebook';
+      if (/instagram/.test(h)) return 'instagram';
+      if (/linkedin|lnkd/.test(h)) return 'linkedin';
+      if (/t\.co$|twitter|x\.com/.test(h)) return 'x';
+      return h.slice(0, 60);
+    } catch (e) { return ''; }
+  }
+
   const BP = {
     sb, configured: !!sb, courseId: null, user: null, profile: null, mode: 'guest',
     accessToken: null, sessionId: null, locked: false, _opts: null,
@@ -104,7 +139,7 @@
         <button class="bp-btn bp-btn-primary" type="submit" id="bp-go">כניסה</button>
         <div class="bp-or">או</div>
         <button class="bp-btn bp-btn-ghost" type="button" id="bp-guest">${fromBar ? 'חזרה כאורח' : 'המשך כאורח'}</button>
-        <div class="bp-note">במצב אורח ההתקדמות נשמרת רק במכשיר הזה, ונמחקת אם מנקים את הדפדפן.</div>
+        <div class="bp-note">במצב אורח ההתקדמות נשמרת רק במכשיר הזה, ונמחקת אם מנקים את הדפדפן. לשיפור הלמידה נאסף מידע שימוש אנונימי, בלי שם ובלי פרטים מזהים.</div>
       </form>`;
     document.body.appendChild(g);
     document.body.classList.add('bp-gate-open');
@@ -149,12 +184,15 @@
 
   // ---------------- start modes ----------------
   function startGuest() {
-    BP.mode = 'guest'; BP.user = null; BP.profile = null;
+    BP.mode = 'guest'; BP.user = null; BP.profile = null; BP.sessionId = null;
     renderBar();
     if (BP._opts.onReady) BP._opts.onReady({ mode: 'guest' });
+    startSession();
   }
 
   async function startUser(session, freshLogin) {
+    if (BP.mode === 'guest' && BP._queue.length) await flushEvents(false); // guest events first, under the guest id
+    BP.sessionId = null;
     BP.user = session.user; BP.accessToken = session.access_token; BP.mode = 'user';
     try { localStorage.removeItem(GUEST_FLAG); } catch (e) {}
     const { data: prof } = await sb.from('profiles').select('id,username,display_name,role,locked,group_id').eq('id', BP.user.id).maybeSingle();
@@ -162,6 +200,10 @@
     BP.locked = !!(prof && prof.locked);
     renderBar();
     if (BP.locked) showLockedBanner();
+    // Anonymous history from this device joins the account
+    if (freshLogin && !BP.locked) {
+      try { await sb.rpc('claim_guest', { p_guest: BP.guestId }); } catch (e) {}
+    }
 
     // Progress: server copy wins; if the server is empty, the guest progress on this device moves into the account
     let state = null;
@@ -189,19 +231,42 @@
   }
 
   // ---------------- sessions (time on site) ----------------
+  function canTrack() { return BP.configured && !(BP.mode === 'user' && (!BP.user || BP.locked)); }
+
   async function startSession() {
-    if (!BP.user || BP.locked) return;
-    const { data, error } = await sb.from('sessions')
-      .insert({ course_id: BP.courseId, user_agent: navigator.userAgent.slice(0, 180) }).select('id').single();
-    if (error) { setDot('off'); return; }
-    BP.sessionId = data.id; BP._lastActive = Date.now();
+    if (!canTrack()) return;
+    const id = uuid();
+    const isUser = BP.mode === 'user';
+    const okRes = await restPost('sessions', {
+      id, course_id: BP.courseId,
+      user_id: isUser ? BP.user.id : null, guest_id: isUser ? null : BP.guestId,
+      user_agent: navigator.userAgent.slice(0, 280), device: deviceType(),
+      referrer: BP._source, landing: (location.pathname + location.search).slice(0, 280)
+    });
+    if (!okRes) { if (isUser) setDot('off'); return; }
+    BP.sessionId = id; BP._lastActive = Date.now();
     BP.track('open', 'site', null, null, null, { path: location.pathname });
   }
 
   async function heartbeat() {
-    if (!BP.user || !BP.sessionId || BP.locked || document.hidden) return;
+    if (!canTrack() || !BP.sessionId || document.hidden) return;
     if (Date.now() - BP._lastActive > SESSION_GAP_MS) { BP.sessionId = null; await startSession(); return; }
-    await sb.from('sessions').update({ last_seen_at: new Date().toISOString() }).eq('id', BP.sessionId);
+    pingSession(false);
+  }
+
+  function pingSession(keepalive) {
+    if (!BP.sessionId || !canTrack()) return;
+    const headers = authHeaders();
+    if (BP.mode === 'user') {
+      fetch(`${CFG.supabaseUrl}/rest/v1/sessions?id=eq.${BP.sessionId}`, {
+        method: 'PATCH', keepalive, headers: Object.assign(headers, { Prefer: 'return=minimal' }),
+        body: JSON.stringify({ last_seen_at: new Date().toISOString() })
+      }).catch(() => {});
+    } else {
+      fetch(`${CFG.supabaseUrl}/rest/v1/rpc/guest_heartbeat`, {
+        method: 'POST', keepalive, headers, body: JSON.stringify({ p_session: BP.sessionId, p_guest: BP.guestId })
+      }).catch(() => {});
+    }
   }
   ['click', 'keydown', 'touchstart', 'scroll'].forEach(ev =>
     window.addEventListener(ev, () => { BP._lastActive = Date.now(); }, { passive: true }));
@@ -216,9 +281,11 @@
   // ---------------- tracking ----------------
   // type: 'answer' | 'game_finish' | 'view' | 'vocab_known' | ... ; correct: true/false/null
   BP.track = function (type, section, itemId, correct, score, detail) {
-    if (BP.mode !== 'user' || !BP.user || BP.locked) return;
+    if (!canTrack()) return;
+    const isUser = BP.mode === 'user';
     BP._queue.push({
-      user_id: BP.user.id, course_id: BP.courseId, session_id: BP.sessionId, type,
+      user_id: isUser ? BP.user.id : null, guest_id: isUser ? null : BP.guestId,
+      course_id: BP.courseId, session_id: BP.sessionId, type,
       section: section || null, item_id: itemId == null ? null : String(itemId).slice(0, 200),
       correct: typeof correct === 'boolean' ? correct : null,
       score: Number.isFinite(score) ? Math.round(score) : null,
@@ -237,15 +304,20 @@
     BP.track('answer', section, itemId, correct, null, Object.assign({ answer: value }, detail || {}));
   };
 
+  // Logged-in: the user's token. Guest: only the public key (anonymous, insert-only)
+  function authHeaders() {
+    const h = { apikey: CFG.supabaseAnonKey, 'Content-Type': 'application/json' };
+    if (BP.mode === 'user' && BP.accessToken) h.Authorization = `Bearer ${BP.accessToken}`;
+    return h;
+  }
+
   async function restPost(path, body, extraPrefer, keepalive) {
-    if (!BP.accessToken) return false;
+    if (!BP.configured) return false;
+    if (BP.mode === 'user' && !BP.accessToken) return false;
     try {
       const res = await fetch(`${CFG.supabaseUrl}/rest/v1/${path}`, {
         method: 'POST', keepalive: !!keepalive,
-        headers: {
-          apikey: CFG.supabaseAnonKey, Authorization: `Bearer ${BP.accessToken}`,
-          'Content-Type': 'application/json', Prefer: 'return=minimal' + (extraPrefer ? ',' + extraPrefer : '')
-        },
+        headers: Object.assign(authHeaders(), { Prefer: 'return=minimal' + (extraPrefer ? ',' + extraPrefer : '') }),
         body: JSON.stringify(body)
       });
       return res.ok;
@@ -253,7 +325,7 @@
   }
 
   async function flushEvents(keepalive) {
-    if (!BP._queue.length || !BP.user) return;
+    if (!BP._queue.length || !canTrack()) return;
     const batch = BP._queue.splice(0, 50);
     setDot('busy');
     const okRes = await restPost('events', batch, null, keepalive);
@@ -283,13 +355,7 @@
   function flushAll(keepalive) {
     if (BP._pendingState) pushProgress(BP._pendingState, keepalive);
     flushEvents(keepalive);
-    if (BP.sessionId && BP.user && !BP.locked && BP.accessToken) {
-      fetch(`${CFG.supabaseUrl}/rest/v1/sessions?id=eq.${BP.sessionId}`, {
-        method: 'PATCH', keepalive: true,
-        headers: { apikey: CFG.supabaseAnonKey, Authorization: `Bearer ${BP.accessToken}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-        body: JSON.stringify({ last_seen_at: new Date().toISOString() })
-      }).catch(() => {});
-    }
+    pingSession(true);
   }
 
   BP.logout = async function () {
@@ -301,12 +367,14 @@
     toast('יצאת מהחשבון. עכשיו את/ה במצב אורח.');
     renderBar();
     if (BP._opts.onLogout) BP._opts.onLogout();
+    startSession();
   };
 
   // ---------------- init ----------------
   // opts: { courseId, title, storageKey, readGuestState(), hasProgress(state), onReady({mode,state}), onLogout() }
   BP.init = async function (opts) {
     BP._opts = opts || {}; BP.courseId = opts.courseId;
+    BP.guestId = guestId(); BP._source = trafficSource();
     injectCss();
     if (!BP.configured) { startGuest(); return; }
     sb.auth.onAuthStateChange((event, session) => {

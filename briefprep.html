@@ -369,7 +369,11 @@
     </div>
   </div>
 
+  <!-- Anonymous visit analytics (no personal data) -->
+  <script src="bp-config.js"></script>
+  <script src="bp-track.js" data-course="briefprep-landing"></script>
   <script>
+    const T = (type, section, item, detail) => { if (window.BPT) BPT.event(type, section, item, detail); };
     const demos = {
       onboarding: {
         url: 'briefprep.io/onboarding-demo',
@@ -460,6 +464,7 @@
         btn.className = 'w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-right text-xs font-medium text-slate-700 transition hover:border-sky-400 hover:bg-sky-50';
         btn.textContent = opt.text;
         btn.addEventListener('click', () => {
+          T('demo_quiz', 'demo', currentDemoKey, { correct: !!opt.correct });
           Array.from(optsEl.children).forEach((c) => {
             c.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'border-rose-400', 'bg-rose-50', 'text-rose-900');
           });
@@ -487,6 +492,7 @@
         tab.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
         tab.classList.remove('text-slate-600');
         renderDemo(tab.dataset.demo);
+        T('demo_tab', 'demo', tab.dataset.demo);
       });
     });
 
@@ -498,6 +504,7 @@
         return;
       }
       document.getElementById('playIcon').innerHTML = '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>';
+      T('demo_audio', 'demo', currentDemoKey);
       audioInterval = setInterval(() => {
         audioProgress += 5;
         if (audioProgress > 100) {
@@ -531,8 +538,8 @@
         currILS.classList.add('text-slate-600');
       }
     }
-    currILS.addEventListener('click', () => setCurrency('ils'));
-    currUSD.addEventListener('click', () => setCurrency('usd'));
+    currILS.addEventListener('click', () => { setCurrency('ils'); T('currency', 'pricing', 'ils'); });
+    currUSD.addEventListener('click', () => { setCurrency('usd'); T('currency', 'pricing', 'usd'); });
 
     // FAQ accordion
     document.querySelectorAll('.faq-btn').forEach((btn) => {
@@ -542,6 +549,7 @@
         const isOpen = !ans.classList.contains('hidden');
         ans.classList.toggle('hidden');
         icon.textContent = isOpen ? '+' : '−';
+        if (!isOpen) T('faq_open', 'faq', btn.querySelector('span').textContent.trim().slice(0, 120));
       });
     });
 
@@ -564,10 +572,10 @@
       modal.classList.remove('flex');
     }
 
-    document.getElementById('openPilotNavBtn').addEventListener('click', () => openModal('פיילוט דמו חינמי (אונבורדינג / הדרכה)'));
-    document.getElementById('openPilotHeroBtn').addEventListener('click', () => openModal('פיילוט דמו חינמי (אונבורדינג / הדרכה)'));
+    document.getElementById('openPilotNavBtn').addEventListener('click', () => { T('cta_click', 'nav', 'free-demo'); openModal('פיילוט דמו חינמי (אונבורדינג / הדרכה)'); });
+    document.getElementById('openPilotHeroBtn').addEventListener('click', () => { T('cta_click', 'hero', 'free-demo'); openModal('פיילוט דמו חינמי (אונבורדינג / הדרכה)'); });
     document.querySelectorAll('.plan-select-btn').forEach((btn) => {
-      btn.addEventListener('click', () => openModal(btn.dataset.plan));
+      btn.addEventListener('click', () => { T('cta_click', 'pricing', btn.dataset.plan); openModal(btn.dataset.plan); });
     });
     document.getElementById('closeModalBtn').addEventListener('click', closeModal);
     modal.addEventListener('click', (e) => {
@@ -604,10 +612,12 @@
         pilotForm.reset();
         pilotForm.classList.add('hidden');
         formSuccess.classList.remove('hidden');
+        T('lead_submit', 'form', lead.plan); // only the plan name, never the lead's name or contact
       } catch (err) {
         const body = encodeURIComponent('שם: ' + lead.name + '\nפרטי קשר: ' + lead.contact + '\nסוג שימוש: ' + lead.plan);
         formError.innerHTML = 'לא הצלחנו לשלוח כרגע. אפשר לשלוח לנו מייל ישירות: <a class="underline" href="mailto:' + LEAD_EMAIL + '?subject=' + encodeURIComponent('בקשת דמו BriefPrep') + '&body=' + body + '">לחצו כאן לשליחת מייל</a>';
         formError.classList.remove('hidden');
+        T('lead_error', 'form', lead.plan);
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = 'שלח בקשה לדמו';
