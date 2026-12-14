@@ -717,9 +717,9 @@
         ${page ? `<div class="card"><h2>מה עשו בדף</h2><div class="table-wrap"><table><thead><tr><th>פעולה</th><th>אזור</th><th>פעמים</th><th>מבקרים</th></tr></thead><tbody>
           ${counts.map(c => `<tr><td>${esc(EVENT_LABELS[c.type] || c.type)}</td><td>${esc(secName(c.section))}</td><td class="num">${c.total}</td><td class="num">${c.visitors}</td></tr>`).join('') || '<tr><td colspan="4" class="empty">אין עדיין</td></tr>'}
           </tbody></table></div></div>` : ''}
-        <div class="card"><h2>אורחים לא מזוהים (${guests.length})</h2><p class="sub">כל אורח מזוהה רק במספר אקראי שנשמר במכשיר שלו. אורח שהתחבר בהמשך עובר לרשימת הלומדים עם כל ההיסטוריה.</p>
+        <div class="card"><h2>אורחים לא מזוהים (${guests.length})</h2><p class="sub">כל אורח מזוהה במספר אקראי שנשמר במכשיר שלו, ובשם אם כתב אחד בכניסה. אורח שהתחבר בהמשך עובר לרשימת הלומדים עם כל ההיסטוריה.</p>
           ${guests.length ? `<div class="table-wrap"><table><thead><tr><th>אורח</th><th>ביקור אחרון</th><th>כניסות</th><th>זמן</th><th class="hide-sm">תשובות</th><th>הצלחה</th><th class="hide-sm">מכשיר</th><th class="hide-sm">מקור</th><th class="hide-sm">דפים</th></tr></thead><tbody>
-          ${guests.map(g => `<tr class="click" data-guest="${g.guest_id}"><td><b>אורח #${g.guest_id.slice(0, 4).toUpperCase()}</b></td><td>${ago(g.last_seen)}</td><td class="num">${g.visits}</td><td>${minutes(g.minutes_total)}</td>
+          ${guests.map(g => `<tr class="click" data-guest="${g.guest_id}"><td><b>${g.guest_name ? esc(g.guest_name) : 'אורח'}</b> <span class="sub" style="font-size:.72rem">#${g.guest_id.slice(0, 4).toUpperCase()}</span></td><td>${ago(g.last_seen)}</td><td class="num">${g.visits}</td><td>${minutes(g.minutes_total)}</td>
             <td class="hide-sm num">${g.answers}</td><td>${pctPill(+g.answers ? Math.round(100 * g.correct_answers / g.answers) : null)}</td>
             <td class="hide-sm">${esc(DEVICE_LABELS[g.device] || g.device || '')}</td><td class="hide-sm">${esc(SOURCE_LABELS[g.referrer] || g.referrer || 'ישיר')}</td>
             <td class="hide-sm" style="font-size:.78rem">${esc((g.courses || '').split(', ').map(id => ((S.allCourses.find(c => c.id === id) || {}).title || id).slice(0, 22)).join(' · '))}</td></tr>`).join('')}
@@ -734,7 +734,7 @@
     async function openGuest(gid, g) {
       const bg = document.createElement('div'); bg.className = 'drawer-bg';
       const dr = document.createElement('aside'); dr.className = 'drawer';
-      dr.innerHTML = `<div class="drawer-head"><h2>אורח #${gid.slice(0, 4).toUpperCase()}</h2><button class="btn btn-sm" id="dclose">✕</button></div><div class="drawer-body"><div class="empty">טוען...</div></div>`;
+      dr.innerHTML = `<div class="drawer-head"><h2>${g && g.guest_name ? esc(g.guest_name) + ' · ' : ''}אורח #${gid.slice(0, 4).toUpperCase()}</h2><button class="btn btn-sm" id="dclose">✕</button></div><div class="drawer-body"><div class="empty">טוען...</div></div>`;
       document.body.append(bg, dr);
       const close = () => { bg.remove(); dr.remove(); };
       bg.onclick = close; dr.querySelector('#dclose').onclick = close;

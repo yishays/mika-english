@@ -10,6 +10,8 @@
   }) : null;
 
   const GUEST_FLAG = 'bp-guest-chosen';
+  const GUEST_NAME = 'bp-guest-name';
+  function readGuestName() { try { return (localStorage.getItem(GUEST_NAME) || '').trim().slice(0, 40); } catch (e) { return ''; } }
   const SESSION_GAP_MS = 30 * 60 * 1000;
   const HEARTBEAT_MS = 30 * 1000;
 
@@ -111,7 +113,8 @@
         <button type="button" id="bp-logout">יציאה</button>`;
       bar.querySelector('#bp-logout').onclick = () => BP.logout();
     } else {
-      bar.innerHTML = `<span class="bp-dot"></span><span>מצב אורח</span>
+      const gn = readGuestName();
+      bar.innerHTML = `<span class="bp-dot"></span><span>${gn ? '👋 ' + esc(gn) + ' · ' : ''}מצב אורח</span>
         ${BP.configured ? `<button type="button" id="bp-login-open">כניסה</button>` : ''}`;
       const b = bar.querySelector('#bp-login-open'); if (b) b.onclick = () => showGate(true);
     }
@@ -138,12 +141,22 @@
         <div class="bp-err" id="bp-err"></div>
         <button class="bp-btn bp-btn-primary" type="submit" id="bp-go">כניסה</button>
         <div class="bp-or">או</div>
+        <div class="bp-field"><label for="bp-gname">כניסה כאורח: איך קוראים לך? (לא חובה)</label>
+          <input id="bp-gname" name="guestname" autocomplete="given-name" maxlength="40" placeholder="למשל: ג׳ואנה" value="${esc(readGuestName())}"></div>
         <button class="bp-btn bp-btn-ghost" type="button" id="bp-guest">${fromBar ? 'חזרה כאורח' : 'המשך כאורח'}</button>
-        <div class="bp-note">במצב אורח ההתקדמות נשמרת רק במכשיר הזה, ונמחקת אם מנקים את הדפדפן. לשיפור הלמידה נאסף מידע שימוש אנונימי, בלי שם ובלי פרטים מזהים.</div>
+        <div class="bp-note">במצב אורח ההתקדמות נשמרת רק במכשיר הזה, ונמחקת אם מנקים את הדפדפן. אם כתבת שם, הוא נשמר יחד עם נתוני השימוש כדי שנדע מי מתרגל. אפשר גם בלי שם.</div>
       </form>`;
     document.body.appendChild(g);
     document.body.classList.add('bp-gate-open');
-    g.querySelector('#bp-guest').onclick = () => { try { localStorage.setItem(GUEST_FLAG, '1'); } catch (e) {} closeGate(); if (!fromBar) startGuest(); };
+    g.querySelector('#bp-guest').onclick = () => {
+      const nm = (g.querySelector('#bp-gname').value || '').trim().slice(0, 40);
+      const changed = nm !== readGuestName();
+      try { localStorage.setItem(GUEST_FLAG, '1'); if (nm) localStorage.setItem(GUEST_NAME, nm); else localStorage.removeItem(GUEST_NAME); } catch (e) {}
+      BP.guestName = nm;
+      closeGate();
+      if (!fromBar) startGuest();
+      else { renderBar(); if (changed && BP.mode === 'guest') { BP.sessionId = null; startSession(); } }
+    };
     g.querySelector('#bp-login-form').onsubmit = async (e) => {
       e.preventDefault();
       const u = g.querySelector('#bp-u').value.trim().toLowerCase();
@@ -237,15 +250,18 @@
     if (!canTrack()) return;
     const id = uuid();
     const isUser = BP.mode === 'user';
-    const okRes = await restPost('sessions', {
+    const row = {
       id, course_id: BP.courseId,
       user_id: isUser ? BP.user.id : null, guest_id: isUser ? null : BP.guestId,
       user_agent: navigator.userAgent.slice(0, 280), device: deviceType(),
       referrer: BP._source, landing: (location.pathname + location.search).slice(0, 280)
-    });
+    };
+    const gn = isUser ? '' : readGuestName();
+    let okRes = await restPost('sessions', gn ? Object.assign({ guest_name: gn }, row) : row);
+    if (!okRes && gn) okRes = await restPost('sessions', row); // database not updated yet: send without the name
     if (!okRes) { if (isUser) setDot('off'); return; }
     BP.sessionId = id; BP._lastActive = Date.now();
-    BP.track('open', 'site', null, null, null, { path: location.pathname });
+    BP.track('open', 'site', null, null, null, gn ? { path: location.pathname, guest_name: gn } : { path: location.pathname });
   }
 
   async function heartbeat() {
@@ -374,7 +390,7 @@
   // opts: { courseId, title, storageKey, readGuestState(), hasProgress(state), onReady({mode,state}), onLogout() }
   BP.init = async function (opts) {
     BP._opts = opts || {}; BP.courseId = opts.courseId;
-    BP.guestId = guestId(); BP._source = trafficSource();
+    BP.guestId = guestId(); BP.guestName = readGuestName(); BP._source = trafficSource();
     injectCss();
     if (!BP.configured) { startGuest(); return; }
     sb.auth.onAuthStateChange((event, session) => {
