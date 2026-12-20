@@ -44,8 +44,10 @@ header .w{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wra
 
 <style>
 .hero{background:var(--deep);color:#fff;padding:44px 0 60px;transition:background .3s}
-.hero .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:center}
-.hero h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05}
+.hero .w{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:28px;align-items:center}
+.devs{position:relative}.devs::before{content:"";position:absolute;inset:-6% -4%;background:radial-gradient(closest-side,rgba(255,255,255,.18),transparent);z-index:0}
+.devs img{position:relative;z-index:1;display:block;width:100%;height:auto}
+.hero h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05}
 .hero p.l{font-size:19px;color:#D9D6F5;margin:18px 0 26px}
 body.biz .hero p.l{color:#CDE9E1}
 .kick{color:var(--sun);font-weight:700;margin:0 0 12px}
@@ -79,11 +81,7 @@ body.biz .hero p.l{color:#CDE9E1}
 <a class="btn b2" href="#price">למחירים</a>
 </div>
 </div>
-<div class="phones edu" aria-label="מסכים מאתרי התרגול באנגלית ובמתמטיקה">
-<div class="ph p2 x"><img src="briefprep-shots/english.png" alt="תרגול לקראת מבחן באנגלית, כיתה ו׳"></div>
-<div class="ph p1"><img src="briefprep-shots/home.png" alt="מסך הבית של אתר המתמטיקה"></div>
-<div class="ph p2"><img src="briefprep-shots/quiz.png" alt="שאלת תרגול בגאומטריה"></div>
-</div>
+<div class="devs edu"><img src="briefprep-shots/devices.webp" width="1800" height="802" alt="אתר המתמטיקה לכיתה ו׳ על מחשב נייד, טאבלט וטלפון"></div>
 <div class="phones bz">
 <div class="ph mock" role="img" aria-label="דוגמה למסך קליטת עובד בנייד">
 <div class="top"><span class="lg">הלוגו שלכם</span><b>ברוכים הבאים, דנה!</b><small>השבוע הראשון שלך · 3 מתוך 4 הושלמו</small></div>
@@ -161,7 +159,7 @@ body.biz .hero p.l{color:#CDE9E1}
 <ul class="edu"><li>נפתח בקישור אחד, בלי התקנה</li><li>כניסה עם מייל או כאורח עם שם</li><li>עובד גם בתרגול קצר של 10 דקות בדרך</li></ul>
 <ul class="bz"><li>אותה פלטפורמה שכבר בשימוש תלמידים</li><li>מיתוג מלא של החברה</li><li>דוח מי השלים ומי נתקע</li></ul>
 </div>
-<div><a class="btn b1 edu" href="https://yishays.github.io/mika-english/math6/" target="_blank" rel="noopener">פתחו את אתר הדוגמה</a><a class="btn b1 bz" href="#contact">שלחו מסמך לדמו</a></div>
+<div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap"><div class="ph p1 edu" style="flex:none"><img src="briefprep-shots/english.png" alt="תרגול לקראת מבחן באנגלית, כיתה ו׳"></div><div><a class="btn b1 edu" href="https://yishays.github.io/mika-english/math6/" target="_blank" rel="noopener">פתחו את אתר הדוגמה</a><a class="btn b1 bz" href="#contact">שלחו מסמך לדמו</a></div></div>
 </div></section>
 
 <style>
