@@ -29,7 +29,10 @@ body.biz .edu,body:not(.biz) .bz{display:none!important}
 <style>
 header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
 header .w{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap;padding-block:8px}
-.logo{font:800 22px Rubik,Arial,sans-serif;color:#fff;text-decoration:none;direction:ltr}
+.logo{font:800 22px Rubik,Arial,sans-serif;color:#fff;text-decoration:none;direction:ltr;display:inline-flex;align-items:center;gap:9px}
+.logo .mk{flex:none;width:34px;height:34px;border-radius:9px;background:var(--sun);display:grid;place-items:center}
+.logo .mk svg{width:20px;height:20px;fill:none;stroke:var(--deep);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.logo .bz{margin-inline-start:-4px}
 .logo span{color:var(--sun)}
 .sw{display:flex;background:rgba(255,255,255,.12);border-radius:999px;padding:4px;margin-inline-start:auto}
 .sw a{color:#fff;text-decoration:none;padding:8px 16px;border-radius:999px;font-weight:700;font-size:15px;min-height:40px;display:flex;align-items:center}
@@ -37,7 +40,7 @@ header .w{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wra
 @media(max-width:620px){.hdc{display:none}}
 </style>
 <header><div class="w">
-<a class="logo" href="#top">BriefPrep<span class="bz"> Onboarding</span></a>
+<a class="logo" href="#top" aria-label="BriefPrep"><span class="mk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg></span><b style="font:inherit">BriefPrep</b><span class="bz">&nbsp;Onboarding</span></a>
 <nav class="sw" aria-label="בחירת קהל"><a href="#edu" id="t-edu">לחינוך</a><a href="#business" id="t-biz">לחברות</a></nav>
 <a class="btn b1 hdc" href="#contact">דברו איתי</a>
 </div></header>
@@ -112,9 +115,10 @@ body.biz .hero p.l{color:#CDE9E1}
 @media(max-width:480px){.flow{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="mth"><div class="w">
-<h2>לא עוד אתר לימוד. שיטה ללמוד כל חומר בנייד</h2>
+<h2 class="edu">לא עוד אתר לימוד. שיטה ללמוד כל חומר בנייד</h2>
+<h2 class="bz">בלי מערכות LMS כבדות. שלושה שלבים וזה באוויר</h2>
 <p class="lead edu">חומר הכנה למבחן, דפי עבודה או צילומים מהספר: אנחנו הופכים אותם לחוויה שתלמידים באמת פותחים, בלי שתצטרכו לכתוב שום דבר מחדש.</p>
-<p class="lead bz">נוהל, מצגת הדרכה או חוברת מוצר: אנחנו הופכים אותם לחוויה שעובדים באמת עוברים, בלי שתצטרכו לכתוב שום דבר מחדש.</p>
+<p class="lead bz">עובדים ולקוחות לא פותחים קבצי PDF ארוכים ולא זוכרים סיסמאות. אנחנו הופכים את החומר הקיים שלכם, נוהל, מצגת הדרכה או חוברת מוצר, לחוויה אינטראקטיבית שנפתחת בקליק, בלי שתצטרכו לכתוב שום דבר מחדש.</p>
 <div class="flow">
 <div><b>כל חומר</b><p>PDF, מצגת, צילומים או מסמך, כמו שהוא.</p></div>
 <div><b>פרקים קצרים</b><p>החומר מפורק ליחידות של כמה דקות, מותאמות לטלפון.</p></div>
@@ -222,22 +226,26 @@ body.biz .hero p.l{color:#CDE9E1}
 .pc .v{font:800 40px/1.1 Rubik,Arial,sans-serif}.pc .v small{font-size:17px;font-weight:500;opacity:.8}
 .pc p{margin:0;color:var(--mut)}.pc.hl p{color:#D9D6F5}body.biz .pc.hl p{color:#CDE9E1}
 .note{color:var(--mut);font-size:15px;margin-top:12px}
+.inc{list-style:none;margin:10px 0 0;padding:12px 0 0;border-top:1px solid var(--line);display:grid;gap:7px;font-size:15px}
+.inc li{position:relative;padding-inline-start:22px}.inc li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--a);font-weight:800}
+.pc.hl .inc{border-color:rgba(255,255,255,.2)}.pc.hl .inc li::before{color:var(--sun)}
 @media(max-width:860px){.pr{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="price"><div class="w">
-<h2>המחיר</h2>
+<h2 class="edu">המחיר</h2>
+<h2 class="bz">תמחור שקוף לעסקים ולארגונים</h2>
 <div class="pr edu">
 <div class="pc"><span class="t">שלב 1 · חד־פעמי</span><h3>הקמה</h3><span class="v">1,150 ₪</span><p>הקמת המותג שלכם (לוגו, צבעים ושם) וקורס ראשון מלא.</p></div>
 <div class="pc hl"><span class="t">שלב 2 · מסלול א׳ · לכמה קורסים</span><h3>ריטיינר חודשי</h3><span class="v">650 ₪ <small>לחודש</small></span><p>עד 3 קורסים או מיני־סייטים, כולל אחסון, תחזוקה ועדכונים.</p></div>
 <div class="pc"><span class="t">שלב 2 · מסלול ב׳ · לפי צורך</span><h3>תשלום לפי אתר</h3><span class="v">250 ₪ <small>לאתר</small></span><p>ועוד 119 ₪ לחודש לאחסון ותחזוקה.</p></div>
 </div>
 <div class="pr bz">
-<div class="pc"><span class="t">שלב 1</span><h3>פיילוט</h3><span class="v">דמו</span><p>מיני־סייט אחד על חומר שלכם, לבדיקה עם הצוות.</p></div>
-<div class="pc hl"><span class="t">שלב 2 · מסלול א׳</span><h3>ריטיינר קליטה</h3><span class="v">לפי היקף</span><p>כמה מסלולים לתפקידים וצוותים, עדכוני נהלים, אחסון ותחזוקה.</p></div>
-<div class="pc"><span class="t">שלב 2 · מסלול ב׳</span><h3>לפי מסלול</h3><span class="v">לפי היקף</span><p>מסלול קליטה אחד בכל פעם, עם אחסון ותחזוקה חודשיים.</p></div>
+<div class="pc"><span class="t">מודול בודד · מוכן תוך 2 עד 3 ימים</span><h3>חבילת אתר הדרכה</h3><span class="v">1,800 ₪ <small>חד־פעמי</small></span><p>להדרכת מוצר ללקוחות, נוהל בטיחות או ערכת הכנה ממוקדת.</p><ul class="inc"><li>הפיכת מסמך או מצגת למיני־סייט לנייד</li><li>הקראה בעברית או באנגלית</li><li>בוחן אינטראקטיבי עם ציונים</li><li>אירוח וקוד QR לשיתוף</li></ul></div>
+<div class="pc hl"><span class="t">ריטיינר חודשי · הכי משתלם לצוותים</span><h3>מנוע קליטת עובדים</h3><span class="v">3,500 ₪ <small>לחודש</small></span><p>לחברות בצמיחה, רשתות שירות וסטארטאפים שרוצים קליטה חיה ומתעדכנת.</p><ul class="inc"><li>עד 4 מיני־סייטים חדשים בחודש</li><li>עדכוני נהלים וחומר תוך 24 שעות</li><li>מיתוג מלא: לוגו, צבעים ודומיין החברה</li><li>דשבורד השלמה וציונים למנהל</li></ul></div>
+<div class="pc"><span class="t">חבילה מוסדית · סדרה</span><h3>חבילת קורס או סדרה</h3><span class="v">4,500 ₪ <small>ל־5 מודולים</small></span><p>למכללות, מרכזי למידה, יועצים וצוותי הדרכה עם סדרת שיעורים.</p><ul class="inc"><li>5 מיני־סייטים מקושרים כמסלול למידה</li><li>הקראה מותאמת לקהל היעד</li><li>מסירה מלאה של קבצי האתר לבעלותכם</li><li>עברית ואנגלית, מימין לשמאל ומשמאל לימין</li></ul></div>
 </div>
 <p class="note edu">המחירים סופיים, ללא תוספת מע״מ. כל אתר מוכן תוך 2 עד 3 ימים. האתר עולה תחת הדומיין של BriefPrep, ודומיין משלכם בעלות נוספת, בתנאי שהוא פנוי.</p>
-<p class="note bz">הצעת מחיר לפי מספר העובדים, המסלולים ותדירות העדכונים. כל מסלול מוכן תוך 2 עד 3 ימים. דומיין של החברה בעלות נוספת, בתנאי שהוא פנוי.</p>
+<p class="note bz">המחירים סופיים, ללא תוספת מע״מ. הרבה יותר מהיר וזול מסוכנות לומדות, בלי התחייבות למערכת ארגונית. אפשר להתחיל בפיילוט על מסמך אחד שלכם. דומיין של החברה בחבילות שאינן ריטיינר בעלות נוספת, בתנאי שהוא פנוי.</p>
 </div></section>
 
 <style>
@@ -294,7 +302,7 @@ input:focus,select:focus,textarea:focus,.btn:focus-visible,.sw a:focus-visible{o
 const ic={phone:'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>',star:'<path d="M12 2l3 6 6 1-4.5 4.5L18 20l-6-3-6 3 1.5-6.5L3 9l6-1z"/>',doc:'<path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5"/>',check:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',ppl:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5.5"/>'};
 const F={edu:[['phone','בנוי קודם כול לנייד','נפתח בקישור, בלי התקנה. נוח לתרגול קצר בבית או בדרך.'],['star','המותג שלכם','הלוגו, הצבעים והשם שלכם. התלמידים וההורים רואים אתכם.'],['doc','החומרים שלכם','דפי עבודה, מצגות וחומרי מבחן הופכים לשיעורים ותרגולים.'],['check','סאונד, משחקים ומבחנים','הקראה של מילים ושאלות, משחקי תרגול, ומבחן לדוגמה עם ציון ונושאים לחזרה.'],['chart','ניטור למורה','לוח בקרה: מי תרגל, כמה זמן ומה צריך חיזוק, עם תזכורות ועדכון להורים.'],['ppl','קבוצות אחרי הלימודים','קבוצות תרגול וערב, הרשמה עם מייל או כניסה כאורח, ופנייה ישירה אליכם.']],
 biz:[['phone','מיני־סייט בנייד','העובד פותח קישור ומתחיל ללמוד, בלי התקנה ובלי LMS כבד.'],['star','במיתוג החברה','הלוגו, הצבעים והשפה שלכם. חוויה ראשונה מקצועית לעובד חדש.'],['doc','מהחומרים הקיימים','נהלים, מצגות והדרכות הופכים למסלול קליטה קצר וברור.'],['check','סאונד, משחקים ובחנים','הקראה של כל פרק, משחקי תרגול ובוחן קצר, כדי לוודא שהחומר הובן.'],['chart','ניטור למנהל הגיוס','לוח בקרה: מי סיים, כמה זמן לקח ואיפה נתקעו, עם תזכורות לעובדים.'],['ppl','לפי תפקיד או צוות','מסלול נפרד לכל תפקיד, מחלקה או מוצר.']]};
-const S={edu:[['שולחים חומרים ולוגו.','מה שיש לכם היום: קבצים, מצגות, מבחנים.'],['תוך 2 עד 3 ימים האתר מוכן.','מקבלים קישור לבדיקה ומבקשים שינויים.'],['משתפים עם התלמידים.','קישור בקבוצת הכיתה, והם מתחילים לתרגל.']],biz:[['שולחים חומר ולוגו.','נהלים, מצגות, חוברות מוצר.'],['תוך 2 עד 3 ימים המסלול מוכן.','מקבלים קישור לבדיקה עם הצוות.'],['שולחים לעובד החדש.','קישור במייל הקליטה, והוא מתחיל ביום הראשון.']]};
+const S={edu:[['שולחים חומרים ולוגו.','מה שיש לכם היום: קבצים, מצגות, מבחנים.'],['תוך 2 עד 3 ימים האתר מוכן.','מקבלים קישור לבדיקה ומבקשים שינויים.'],['משתפים עם התלמידים.','קישור בקבוצת הכיתה, והם מתחילים לתרגל.']],biz:[['שולחים חומר גלם קיים.','מצגת הדרכה, קובץ נהלים, חוברת מוצר או צילומים, בלי לכתוב שום דבר מחדש.'],['פירוק, שמע ובוחן אינטראקטיבי.','אנחנו מפרקים את התוכן לפרקים קצרים לנייד, מוסיפים הקראה בעברית ושאלון תרגול עם משוב מיידי.'],['קישור ממותג ומעקב השלמה.','תוך 2 עד 3 ימים מקבלים אתר בצבעים שלכם עם קוד QR, ודשבורד שמראה למנהל מי השלים ומה הציון.']]};
 const Q={edu:[['התלמידים צריכים להוריד אפליקציה?','לא. האתר נפתח בדפדפן בקישור אחד, ואפשר להיכנס כאורח עם שם או להירשם עם מייל.'],['אפשר להשתמש בחומרים שכבר יש לי?','כן. שולחים דפי עבודה, מצגות או צילומים מהספר, והם הופכים לשיעורים ולתרגולים.'],['אילו פרטים נשמרים על התלמידים?','שם או מייל לכניסה, והתקדמות בתרגול. לא נדרשים פרטים נוספים.'],['כמה זמן לוקח עד שהאתר מוכן?','2 עד 3 ימים לכל אתר, מהרגע שהחומר אצלנו.'],['האתר יהיה בכתובת שלי?','כברירת מחדל האתר עולה תחת הדומיין של BriefPrep. רוצים דומיין משלכם? יש עלות נוספת, בתנאי שהדומיין פנוי.']],biz:[['העובדים צריכים להתקין משהו?','לא. המסלול נפתח בדפדפן בקישור אחד, גם מהטלפון.'],['אפשר לעדכן נהלים אחרי שהאתר עלה?','כן. שולחים את הגרסה החדשה, והאתר מתעדכן.'],['אפשר לדעת מי השלים את ההדרכה?','כן. כל עובד נכנס עם מייל, ורואים מי סיים ומה הציון בבחנים.'],['כמה זמן לוקח עד שהמסלול מוכן?','2 עד 3 ימים לכל מסלול, מהרגע שהחומר אצלנו.'],['המיני־סייט יהיה על הדומיין של החברה?','כברירת מחדל הוא עולה תחת הדומיין של BriefPrep. אפשר גם על דומיין של החברה, בעלות נוספת, בתנאי שהדומיין פנוי.']]};
 const M=[['מי אנחנו',100],['הכלים שלנו',100],['נהלי אבטחת מידע',100],['המוצר שלנו',40]];
 const $=i=>document.getElementById(i);
