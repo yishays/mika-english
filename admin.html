@@ -135,7 +135,7 @@
   <section id="view-login" class="login">
     <form class="login-card" id="login-form">
       <div style="font-size:2.4rem;text-align:center">📊</div>
-      <h1>לוח בקרה למנהלים</h1>
+      <h1>לוח בקרה למורים ולמנהלים</h1>
       <p class="muted" style="margin:0;text-align:center">כניסה למורים, הורים ומנהלים</p>
       <div class="field"><label for="lu">שם משתמש</label><input id="lu" class="input en" autocomplete="username" autocapitalize="off" spellcheck="false" required></div>
       <div class="field"><label for="lp">סיסמה</label><input id="lp" class="input en" type="password" autocomplete="current-password" required></div>
@@ -264,11 +264,11 @@
       if (!me || !['admin', 'super'].includes(me.role)) {
         await sb.auth.signOut();
         show('login');
-        const err = $('#login-err'); err.textContent = 'הכניסה כאן מיועדת למנהלים בלבד. לומדים נכנסים דרך האתר עצמו.'; err.classList.remove('hidden');
+        const err = $('#login-err'); err.textContent = 'הכניסה כאן מיועדת למורים ולמנהלים בלבד. תלמידים נכנסים דרך האתר עצמו.'; err.classList.remove('hidden');
         return;
       }
       S.me = me;
-      $('#who').textContent = `${me.display_name || me.username} · ${me.role === 'super' ? 'מנהל-על' : 'מנהל/ת'}`;
+      $('#who').textContent = `${me.display_name || me.username} · ${me.role === 'super' ? 'מנהל-על' : 'מורה / מנהל'}`;
       if (me.role === 'super') { $('#tab-admins').classList.remove('hidden'); $('#tab-traffic').classList.remove('hidden'); }
       show('app');
       await loadMeta();
@@ -286,6 +286,8 @@
         const { data } = await sb.from('profiles').select('*').in('role', ['admin', 'super']).order('created_at');
         S.admins = data || [];
       }
+      const want = new URLSearchParams(location.search).get('course');
+      if (!S.course && want && S.courses.some(c => c.id === want)) S.course = want;
       if (!S.course && S.courses.length) S.course = S.courses[0].id;
       $('#f-course').innerHTML = S.courses.map(c => `<option value="${esc(c.id)}" ${c.id === S.course ? 'selected' : ''}>${esc(c.title)}</option>`).join('');
       $('#f-group').innerHTML = `<option value="">כל הקבוצות שלי</option>` +
@@ -317,6 +319,33 @@
       } catch (e) { main.innerHTML = `<div class="err">שגיאה בטעינת הנתונים: ${esc(e.message)}</div>`; }
     }
     const gid = () => S.group || null;
+
+    // ---------- WhatsApp messages (opens WhatsApp with a ready text; the teacher picks the contact) ----------
+    const curCourse = () => (S.allCourses || S.courses || []).find(c => c.id === S.course) || {};
+    const waLink = text => 'https://wa.me/?text=' + encodeURIComponent(text);
+    const daysAway = r => r.last_seen ? Math.floor((Date.now() - new Date(r.last_seen).getTime()) / 86400000) : null;
+    function remindText(r) {
+      const c = curCourse(), first = (r.display_name || r.username).split(' ')[0], d = daysAway(r);
+      const when = d == null ? 'עוד לא התחלת לתרגל' : d >= 2 ? `לא תרגלת כבר ${d} ימים` : 'כל הכבוד על התרגול';
+      return `היי ${first} 👋\n${when} ב"${c.title || 'אתר התרגול'}".\nעשר דקות היום זה כל מה שצריך${c.url ? ':\n' + c.url : '.'}`;
+    }
+    function parentText(r, sec) {
+      const c = curCourse(), name = r.display_name || r.username, d = daysAway(r);
+      const weak = (sec || []).filter(x => +x.attempts >= 3 && +x.success_pct < 70).sort((a, b) => a.success_pct - b.success_pct).slice(0, 2).map(x => secName(x.section));
+      const strong = (sec || []).filter(x => +x.attempts >= 3 && +x.success_pct >= 80).slice(0, 2).map(x => secName(x.section));
+      const lines = [`שלום, עדכון קצר על ${name} ב"${c.title || 'אתר התרגול'}":`,
+        `• כניסה אחרונה: ${d == null ? 'עוד לא נכנס/ה' : d === 0 ? 'היום' : `לפני ${d} ימים`}`,
+        `• זמן תרגול: ${minutes(r.minutes_total)}, ${r.answers} תשובות`,
+        r.success_pct == null ? null : `• הצלחה כללית: ${r.success_pct}%`,
+        strong.length ? `• חזק/ה ב: ${strong.join(', ')}` : null,
+        weak.length ? `• כדאי לחזק: ${weak.join(', ')}` : null,
+        c.url ? `קישור לאתר: ${c.url}` : null];
+      return lines.filter(Boolean).join('\n');
+    }
+    function groupText() {
+      const c = curCourse();
+      return `תזכורת 👋 כדאי לתרגל היום 10 דקות ב"${c.title || 'אתר התרגול'}"${c.url ? ':\n' + c.url : '.'}`;
+    }
 
     async function renderOverview(main) {
       const [rows, daily, sections] = await Promise.all([
@@ -365,7 +394,8 @@
           </div>
         </div>
         <div class="card">
-          <h2>מי צריך תשומת לב</h2><p class="sub">לא נכנסו 5 ימים או יותר, או הצלחה מתחת ל־60%</p>
+          <div style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap"><div style="flex:1"><h2>מי צריך תשומת לב</h2><p class="sub">לא נכנסו 5 ימים או יותר, או הצלחה מתחת ל־60%. לחיצה על שורה פותחת תזכורת ועדכון להורים.</p></div>
+          <a class="btn btn-sm" target="_blank" rel="noopener" href="${esc(waLink(groupText()))}">💬 תזכורת לקבוצה בוואטסאפ</a></div>
           ${learnerTable(rows.filter(r => !r.last_seen || Date.now() - new Date(r.last_seen).getTime() > 5 * 86400000 || (r.success_pct != null && +r.success_pct < 60)), true)}
         </div>`;
       bindRows(main);
@@ -467,6 +497,13 @@
           </div>
           <div class="actions" style="margin-top:10px"><button class="btn btn-dark btn-sm" id="save-prog">שמירת שינויים</button></div>
         </div>
+        <div class="card"><h2>הודעות</h2><p class="sub">נפתח בוואטסאפ עם הודעה מוכנה. בוחרים למי לשלוח, ואפשר לערוך לפני השליחה.</p>
+          <div class="actions">
+            <a class="btn btn-sm btn-dark" target="_blank" rel="noopener" href="${esc(waLink(remindText(r)))}">💬 תזכורת לתלמיד/ה</a>
+            <a class="btn btn-sm" target="_blank" rel="noopener" href="${esc(waLink(parentText(r, sec)))}">👪 עדכון להורים</a>
+            <button class="btn btn-sm" id="a-copy">📋 העתקת העדכון</button>
+          </div>
+        </div>
         <div class="card"><h2>פעולות</h2>
           <div class="actions">
             <button class="btn btn-sm" id="a-pass">🔑 סיסמה חדשה</button>
@@ -480,6 +517,10 @@
         </div>`;
 
       const name = r.display_name || r.username;
+      dr.querySelector('#a-copy').onclick = async () => {
+        try { await navigator.clipboard.writeText(parentText(r, sec)); toast('העדכון הועתק'); }
+        catch (e) { toast('לא הצלחתי להעתיק', true); }
+      };
       dr.querySelector('#save-prog').onclick = async () => {
         const st = JSON.parse(JSON.stringify(state));
         st.game = st.game || {};
