@@ -184,7 +184,7 @@
         <div class="bp-pane" data-p="guest">
           <p class="bp-sub">אפשר לתרגל גם בלי חשבון.</p>
           <div class="bp-field"><label for="bp-gname">איך קוראים לך? (לא חובה)</label>
-            <input id="bp-gname" class="bp-rtl" name="guestname" autocomplete="given-name" maxlength="40" placeholder="למשל: ג׳ואנה" value="${esc(readGuestName())}"></div>
+            <input id="bp-gname" class="bp-rtl" name="guestname" autocomplete="given-name" maxlength="40" placeholder="למשל: נועה" value="${esc(readGuestName())}"></div>
           <button class="bp-btn bp-btn-ghost" type="button" id="bp-guest">${fromBar ? 'חזרה כאורח' : 'המשך כאורח'}</button>
           <div class="bp-note">במצב אורח ההתקדמות נשמרת רק במכשיר הזה, ונמחקת אם מנקים את הדפדפן. אם כתבת שם, הוא נשמר יחד עם נתוני השימוש כדי שנדע מי מתרגל. אפשר גם בלי שם.</div>
         </div>
