@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Permit.io Academy · Authorization Basics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;max-width:100%}
+html,body{overflow-x:hidden;width:100%;max-width:100vw}
+body{font-family:Manrope,"Segoe UI",Arial,sans-serif;background:#050816;color:#eaedf5;line-height:1.65}
+.wrap{width:100%;max-width:780px;margin:0 auto;padding:16px 14px 60px}
+.hero{background:radial-gradient(600px 300px at 20% 0%,rgba(135,92,255,.45),transparent),#0d1029;border:1px solid rgba(135,92,255,.45);border-radius:24px;padding:30px 22px;box-shadow:0 0 60px rgba(135,92,255,.25)}
+.logo{font-size:30px;font-weight:800;color:#fff}.logo span{color:#f76808}
+.hero h1{font-size:30px;line-height:1.2;margin:14px 0 8px;color:#fff}
+.hero p{color:#cbd5e1}
+.chip{display:inline-block;background:rgba(135,92,255,.18);color:#c9b8ff;border:1px solid rgba(135,92,255,.5);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+nav a{background:#0d1029;color:#eaedf5;border:1px solid rgba(135,92,255,.4);border-radius:999px;padding:8px 16px;text-decoration:none;font-size:14px;font-weight:600}
+section{background:#0d1029;border:1px solid rgba(135,92,255,.35);border-radius:20px;padding:22px 18px;margin:18px 0;box-shadow:0 0 34px rgba(135,92,255,.16)}
+h2{font-size:21px;color:#fff;display:flex;gap:10px;align-items:center}
+.num{background:#875cff;color:#fff;border-radius:50%;width:32px;height:32px;min-width:32px;display:inline-flex;align-items:center;justify-content:center;font-size:16px}
+.explain{margin:12px 0;font-size:16.5px}
+.example{background:rgba(104,222,255,.08);border:1px solid rgba(104,222,255,.35);border-radius:14px;padding:12px 14px;margin:12px 0;color:#dff6ff}
+.listen{display:inline-flex;align-items:center;gap:8px;background:#875cff;color:#fff;border:none;font-family:inherit;font-size:16px;font-weight:700;border-radius:999px;padding:10px 22px;margin:8px 0;cursor:pointer}
+.q{border-top:1px solid rgba(203,213,225,.16);padding:16px 0}
+.qtext{font-weight:700;color:#fff;margin-bottom:10px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{background:#0f172a;color:#eaedf5;border:1.5px solid rgba(203,213,225,.3);border-radius:14px;padding:12px;font-family:inherit;font-size:15.5px;cursor:pointer;text-align:left}
+.opt.correct{background:rgba(34,197,94,.18);border-color:#22c55e;color:#bbf7d0}
+.opt.wrong{background:rgba(247,104,8,.16);border-color:#f76808;color:#fed7aa}
+.feedback{display:none;margin-top:12px;background:rgba(135,92,255,.12);border:1px solid rgba(135,92,255,.45);border-radius:14px;padding:12px 14px}
+.reveal{background:transparent;color:#c9b8ff;border:1px solid rgba(135,92,255,.6);border-radius:999px;padding:6px 16px;font-family:inherit;font-weight:700;cursor:pointer;margin-top:8px}
+.solution{display:none;margin-top:10px;color:#eaedf5}
+.scorebar{color:#94a3b8;font-size:14px;margin-top:8px}
+.final{border-color:rgba(247,104,8,.55);box-shadow:0 0 34px rgba(247,104,8,.18)}
+#finalResult{display:none;text-align:center;font-size:20px;font-weight:800;color:#fff;background:rgba(135,92,255,.16);border:1px solid #875cff;border-radius:16px;padding:18px;margin-top:16px}
+footer{text-align:center;color:#94a3b8;font-size:13px;margin-top:26px}
+code{background:#0f172a;color:#68deff;border-radius:6px;padding:1px 6px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<div class="logo">Permit<span>.io</span></div>
+<span class="chip">Authorization Basics · 10 minutes</span>
+<h1>Fine-grained authorization, without rebuilding permissions in your code</h1>
+<p>Six short lessons: the problem, one check, three models, the policy editor, embedded Elements, and the audit log. Answer as you go, then take the final scenario test.</p>
+</header>
+<nav id="nav"></nav>
+<main id="topics"></main>
+<section class="final" id="final">
+<h2><span class="num">★</span>Final Test: The Document App</h2>
+<p class="explain">One scenario, ten decisions. Choose the model, define the roles, and check allow and deny like a PDP would.</p>
+<div id="finalQs"></div>
+<div class="scorebar" id="finalBar"></div>
+<div id="finalResult"></div>
+</section>
+<footer>Permit.io authorization basics demo · Built with BriefPrep · All rights reserved to BriefPrep</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="bp-config.js"></script>
+<script src="bp-platform.js"></script>
+<script>
+const permitAudio={};
+let currentAudio=null,currentBtn=null;
+function stopAudio(){if(currentAudio)currentAudio.pause();if(currentBtn)currentBtn.textContent='▶ Listen to the explanation';document.getElementById('stopAudioBtn').style.display='none'}
+function toggleAudio(btn,i){if(currentAudio&&currentBtn===btn&&!currentAudio.paused){currentAudio.pause();btn.textContent='▶ Listen to the explanation';document.getElementById('stopAudioBtn').style.display='none';return}if(currentAudio){currentAudio.pause();if(currentBtn)currentBtn.textContent='▶ Listen to the explanation'}currentAudio=new Audio(permitAudio[i]);currentBtn=btn;btn.textContent='⏸ Stop the explanation';document.getElementById('stopAudioBtn').style.display='block';currentAudio.onended=()=>{btn.textContent='▶ Listen to the explanation';document.getElementById('stopAudioBtn').style.display='none'};currentAudio.play()}
+const topics=[{"title": "The Problem: Permissions Scattered in Code", "explain": "Most apps start with a simple check: if the user is an admin, show the button. Then come editors, viewers, tenants, regions and exceptions. Soon permission logic is copied across services, every change needs a deploy, and when a user is denied nobody can explain why. Authorization becomes the code everyone is afraid to touch.", "example": "A support ticket says: Dana cannot export a report. Is it her role, her tenant, or a condition added six months ago? Without one place that decides, you grep the codebase and guess.", "qs": [{"q": "What is the main cost of scattering permission checks across services?", "o": ["Faster deploys", "Every change needs code changes and a deploy, and decisions are hard to explain", "Better security by default", "Fewer roles"], "a": 1, "e": "Scattered checks mean each policy change touches code in many places, ships through a deploy, and leaves no single record of why a decision was made."}, {"q": "A user is denied and nobody knows why. What is missing?", "o": ["More admins", "A single decision point with a recorded reason", "A bigger database", "More if statements"], "a": 1, "e": "One decision point that returns allow or deny with a reason, and logs it, turns guessing into looking it up."}, {"q": "Which symptom shows authorization has outgrown hard-coded checks?", "o": ["One admin role", "Roles, tenants and exceptions copied into every service", "A login page", "Password reset emails"], "a": 1, "e": "When each service re-implements roles, tenants and exceptions, the copies drift and nobody trusts any of them."}, {"q": "What does decoupling policy from code buy you?", "o": ["Policy changes without redeploying the app", "No need for authentication", "Free hosting", "Automatic UI design"], "a": 0, "e": "Policy lives outside the code, so access changes take effect without shipping a new version of the application."}]}, {"title": "One Question: permit.check() and the PDP", "explain": "With Permit.io your code asks one question: can this user perform this action on this resource? The call is permit.check(), and a Policy Decision Point, the PDP, evaluates the policy and returns allow or deny, with the reason attached. Authentication tells you who the user is. Authorization, this check, decides what they may do.", "example": "permit.check(user, 'publish', 'Document') returns allow for an Editor and deny for a Viewer, and the decision log shows which role decided it.", "qs": [{"q": "What does permit.check() ask?", "o": ["Is the user logged in?", "Can this identity perform this action on this resource?", "What is the user's password?", "Which database is fastest?"], "a": 1, "e": "The check is always identity, action and resource. The PDP evaluates policy and answers allow or deny."}, {"q": "What is the PDP?", "o": ["A design tool", "The Policy Decision Point that evaluates policy and returns the decision", "A database backup", "A login provider"], "a": 1, "e": "PDP stands for Policy Decision Point. Your services call it, it evaluates RBAC, ReBAC and ABAC policy, and returns the decision."}, {"q": "Authentication vs authorization: which is which?", "o": ["Same thing", "Authentication is who you are, authorization is what you may do", "Authorization is who you are", "Authentication decides permissions"], "a": 1, "e": "Your identity provider authenticates the user. Permit authorizes each action after that."}, {"q": "Why return a reason with deny?", "o": ["To slow the app down", "So support and audit can explain the decision instead of guessing", "Reasons are required by browsers", "To fill the log"], "a": 1, "e": "A deny with a reason answers the support ticket immediately and gives auditors the trail they need."}]}, {"title": "Three Models: RBAC, ReBAC, ABAC", "explain": "Permit supports three authorization models in one policy. RBAC grants access through roles, like Editor can publish. ReBAC grants through relationships, like the owner of this document can share it. ABAC grants through attributes, like tenant, region or time of day. Start with roles, add relationships when ownership matters, add attributes when context matters.", "example": "Sorting exercise: Admin can delete users is RBAC. The folder owner can invite is ReBAC. Access only from the EU region during work hours is ABAC.", "qs": [{"q": "'Editors can publish documents' is which model?", "o": ["RBAC", "ReBAC", "ABAC", "None"], "a": 0, "e": "Access through a role assigned to the user is role-based access control, RBAC."}, {"q": "'The owner of this document can share it' is which model?", "o": ["RBAC", "ReBAC", "ABAC", "None"], "a": 1, "e": "Access through the relationship between the user and that specific resource is ReBAC."}, {"q": "'Only users in the same tenant, from the EU, before 18:00' is which model?", "o": ["RBAC", "ReBAC", "ABAC", "None"], "a": 2, "e": "Tenant, region and time are attributes of the user, resource and environment. That is ABAC."}, {"q": "A team lead can approve requests from her own team only. Best fit?", "o": ["Pure RBAC", "ReBAC, the relationship to the team decides", "ABAC on time of day", "No policy needed"], "a": 1, "e": "The role alone is not enough, the relationship between the lead, the team and the request decides. That is ReBAC, often combined with a role."}]}, {"title": "Policy Editor and Policy as Code", "explain": "The people who manage access should not need a deploy. In the Permit dashboard Policy Editor, a product manager can grant the Editor role publish on Document, and the change reaches every PDP without shipping code. Engineers who prefer review keep policy as code with GitOps, so changes go through pull requests. Same policy, two ways to edit it.", "example": "Support needs a contractor to view reports for one week. An admin grants the Viewer role in the editor, it applies immediately, and the activity log records who granted it.", "qs": [{"q": "What does the Policy Editor remove from access changes?", "o": ["The need for users", "Code changes and deploys", "The audit log", "Roles"], "a": 1, "e": "Policy changes in the editor propagate to the PDPs directly, no application deploy required."}, {"q": "Why keep Policy as Code with GitOps as well?", "o": ["It looks technical", "Changes get review, version history and rollback through pull requests", "It replaces the PDP", "It deletes old roles"], "a": 1, "e": "GitOps gives policy the same review and history as code, while the editor serves non-engineers."}, {"q": "Who can safely change policy in the dashboard?", "o": ["Anyone with the link", "Team members with workspace roles like Owner or Editor", "Only the CEO", "Anonymous users"], "a": 1, "e": "Workspace roles control who may change policy, for the whole workspace or a single project or environment."}, {"q": "A contractor needs temporary access. Best path?", "o": ["Hard-code his email", "Grant a role in the editor, remove it later, both logged", "Share an admin password", "Disable checks"], "a": 1, "e": "Grant and revoke through policy, with the activity log recording who did it and when."}]}, {"title": "Permit Elements: Permissions Your Users Manage", "explain": "Your customers also need to manage access inside your product: inviting teammates, requesting access, approving requests, seeing audit logs. Building that UI yourself takes months. Permit Elements are embeddable components for user management, access requests, approvals and audit logs, styled to your brand, so your users manage permissions without your team building the screens.", "example": "A workspace admin opens Settings in your app and sees the embedded user management element: invite, change role, approve a pending access request, all without a support ticket.", "qs": [{"q": "What are Permit Elements?", "o": ["A CSS framework", "Embeddable UI components for user management, access requests, approvals and audit", "A database", "Email templates"], "a": 1, "e": "Elements are ready-made, brandable components you embed so customers manage access inside your product."}, {"q": "Which flow do Elements save you from building?", "o": ["Checkout", "Access requests and approvals", "Image upload", "Search"], "a": 1, "e": "Request, approve, grant, log. That whole flow ships as a component instead of a quarter of frontend work."}, {"q": "Why let customers manage their own users?", "o": ["It removes your support tickets for invites and role changes", "It hides your product", "It is legally required everywhere", "It replaces authentication"], "a": 0, "e": "Self-service user management means fewer tickets and faster onboarding for every customer workspace."}, {"q": "Elements styling: what can you match?", "o": ["Nothing", "Colors and light or dark mode to your brand", "Only the font size", "The database schema"], "a": 1, "e": "Elements are customizable, background and primary colors and light or dark mode, so they look native to your app."}]}, {"title": "Audit Log: Every Decision, Explained", "explain": "Every allow and every deny is logged: who acted, what action, on which resource, the outcome and the reason. The Audit Log shows why a user was allowed or denied, activity logs show who changed policy, and the trail supports compliance reviews like SOC 2 and ISO 27001. When an auditor asks who could access this data last March, you answer from the log, not from memory.", "example": "An auditor asks why a former contractor could view billing in March. The decision log shows the role he held, who granted it, and when it was removed.", "qs": [{"q": "What does a decision log entry contain?", "o": ["Only the username", "Identity, action, resource, outcome and reason", "The user's password", "Screen recordings"], "a": 1, "e": "Who, what, on which resource, allow or deny, and why. That is the reconstructable trail."}, {"q": "Activity logs vs decision logs?", "o": ["Same thing", "Activity logs record policy changes, decision logs record each allow or deny", "Decision logs record deploys", "Activity logs record page views"], "a": 1, "e": "One answers who changed the rules, the other answers what the rules decided, request by request."}, {"q": "Which compliance reviews use this trail?", "o": ["None", "SOC 2 and ISO 27001 access reviews", "Only tax audits", "App store review"], "a": 1, "e": "Named identities, least privilege and a replayable trail are exactly what SOC 2 CC6 and ISO 27001 A.5.15 expect."}, {"q": "A user asks why they were denied. First place to look?", "o": ["The codebase", "The Audit Log decision entry with its reason", "Social media", "The login page"], "a": 1, "e": "The decision entry names the policy that denied them, so support answers in minutes."}]}];
+const finalQs=[{"q": "Scenario: a document app. Viewers read, Editors publish, Admins manage users. Which model is the baseline?", "o": ["RBAC", "ABAC only", "No model", "ReBAC only"], "a": 0, "e": "Job function to permission is RBAC, the baseline every app starts with."}, {"q": "In the same app, only a document's owner may share it. Add which model?", "o": ["ABAC", "ReBAC", "More roles per document", "Nothing"], "a": 1, "e": "Ownership is a relationship between user and resource instance, that is ReBAC."}, {"q": "Billing documents open only for the finance tenant during work hours. Add which model?", "o": ["RBAC", "ReBAC", "ABAC", "Elements"], "a": 2, "e": "Tenant and time are attributes, so ABAC closes the gap roles cannot."}, {"q": "Define roles: who should get publish on Document?", "o": ["Viewer", "Editor", "Anonymous", "Everyone"], "a": 1, "e": "Editors publish, Viewers read, Admins manage users. Least privilege per role."}, {"q": "permit.check(viewer, 'publish', 'Document') should return?", "o": ["Allow", "Deny, with the reason that Viewer lacks publish", "Error", "Allow after deploy"], "a": 1, "e": "Deny with a reason, logged, so the user and support both see why."}, {"q": "permit.check(editor, 'publish', 'Document') should return?", "o": ["Deny", "Allow", "Ask the admin", "Depends on the browser"], "a": 1, "e": "The Editor role carries publish on Document, so the PDP allows."}, {"q": "A customer admin wants to invite teammates inside your app. Use what?", "o": ["Build it over a quarter", "Permit Elements user management", "Email support each time", "Share passwords"], "a": 1, "e": "Elements embed user management, requests and approvals in your product, branded as yours."}, {"q": "Product wants Contractors to view reports starting today, no deploy. How?", "o": ["Edit code in five services", "Grant the role in the Policy Editor", "Wait for the next release", "Disable authorization"], "a": 1, "e": "Policy Editor changes reach the PDPs without shipping code."}, {"q": "Engineering wants policy changes reviewed like code. Use what?", "o": ["Screenshots", "Policy as Code with GitOps and pull requests", "Chat messages", "Spreadsheets"], "a": 1, "e": "GitOps gives review, history and rollback for policy, same source of truth as the editor."}, {"q": "An auditor asks who could access billing last quarter. Answer from where?", "o": ["Memory", "The Audit Log: decisions, grants and removals with reasons", "The login page", "A survey"], "a": 1, "e": "Decision and activity logs reconstruct who had access, who granted it and what was decided."}];
+const nav=document.getElementById('nav'),main=document.getElementById('topics');
+topics.forEach((t,i)=>{
+  const a=document.createElement('a');a.href='#topic'+i;a.textContent=(i+1)+'. '+t.title.split(':')[0];nav.appendChild(a);
+  const s=document.createElement('section');s.id='topic'+i;
+  s.innerHTML=`<h2><span class="num">${i+1}</span>${t.title}</h2><p class="explain">${t.explain}</p>${permitAudio[i]?'<button class="listen" onclick="toggleAudio(this,'+i+')">▶ Listen to the explanation</button>':''}<div class="example"><b>Example:</b> ${t.example}</div><div class="qs"></div><div class="scorebar">Answered 0 of ${t.qs.length} questions</div>`;
+  main.appendChild(s);
+  renderQs(s.querySelector('.qs'),t.qs,s.querySelector('.scorebar'),null,'topic'+(i+1));
+});
+function renderQs(container,qs,bar,onDone,section){
+  let answered=0,correct=0;const done=new Set();
+  qs.forEach((item,qi)=>{
+    const d=document.createElement('div');d.className='q';
+    d.innerHTML=`<div class="qtext">Question ${qi+1}. ${item.q}</div><div class="opts"></div><div class="feedback"></div>`;
+    const opts=d.querySelector('.opts'),fb=d.querySelector('.feedback');
+    item.o.forEach((text,oi)=>{
+      const b=document.createElement('button');b.className='opt';b.textContent=text;
+      b.onclick=()=>{
+        if(done.has(qi))return;done.add(qi);answered++;
+        const ok=oi===item.a;if(ok)correct++;
+        [...opts.children].forEach((c,ci)=>{c.disabled=true;if(ci===item.a)c.classList.add('correct');else if(ci===oi)c.classList.add('wrong')});
+        fb.style.display='block';
+        fb.innerHTML=`<b>${ok?'Correct.':'Not quite. The correct answer is highlighted.'}</b><br><button class="reveal" type="button">Reveal the worked solution</button><div class="solution">${item.e}</div>`;
+        fb.querySelector('.reveal').onclick=e=>{const sol=fb.querySelector('.solution');sol.style.display='block';e.target.style.display='none'};
+        try{if(window.BP&&BP.trackAnswer)BP.trackAnswer(section||'final','q'+(qi+1),oi,ok,{topic:section||'final'})}catch(e){}
+        if(bar)bar.textContent=`Answered ${answered} of ${qs.length} questions · ${correct} correct`;
+        if(answered===qs.length&&onDone)onDone(correct,qs.length);
+      };
+      opts.appendChild(b);
+    });
+    container.appendChild(d);
+  });
+  if(bar)bar.textContent=`Answered 0 of ${qs.length} questions`;
+}
+renderQs(document.getElementById('finalQs'),finalQs,document.getElementById('finalBar'),(correct,total)=>{
+  const pct=Math.round(correct/total*100);
+  const r=document.getElementById('finalResult');r.style.display='block';
+  r.textContent=`Final score: ${correct} of ${total} (${pct}%)`+(pct>=80?' · Authorization basics: mastered.':pct>=50?' · Good start. Revisit the models lesson and try again.':' · Worth another pass through the six lessons.');
+  try{if(window.BP&&BP.track)BP.track('test_done','final','final',null,pct,{correct:correct,total:total})}catch(e){}
+},'final');
+try{if(window.BP&&BP.init)BP.init({courseId:'permitio-demo',title:'Permit.io Authorization Basics',storageKey:'permitio-demo-v1',readGuestState:()=>null,hasProgress:s=>false,onReady:()=>{},onLogout:()=>{}})}catch(e){}
+</script>
+<button id="stopAudioBtn" onclick="stopAudio()" style="display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:99;background:#c0392b;color:#fff;border:none;font-family:inherit;font-size:17px;font-weight:700;border-radius:999px;padding:12px 26px;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer">⏹ Stop audio</button>
+</body>
+</html>
