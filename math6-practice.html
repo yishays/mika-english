@@ -246,8 +246,8 @@ function renderQs(container,qs,bar,onDone,section){
       b.onclick=()=>{
         [...opts.children].forEach(x=>x.disabled=true);
         answered++;
-        if(oi===item.a){correct++;b.classList.add('correct');fb.className='feedback good';fb.innerHTML='✓ נכון! '+item.e;}
-        else{b.classList.add('wrong');opts.children[item.a].classList.add('correct');fb.className='feedback bad';fb.innerHTML='לא בדיוק. '+item.e;}
+        if(oi===item.a){correct++;b.classList.add('correct');fb.className='feedback good';fb.innerHTML='✓ נכון! <button class="solution-btn" onclick="this.nextElementSibling.style.display=\'block\';this.style.display=\'none\'">חשפו את דרך הפתרון</button><div class="solution">'+item.e+'</div>';}
+        else{b.classList.add('wrong');opts.children[item.a].classList.add('correct');fb.className='feedback bad';fb.innerHTML='לא בדיוק. התשובה הנכונה מסומנת בירוק. <button class="solution-btn" onclick="this.nextElementSibling.style.display=\'block\';this.style.display=\'none\'">חשפו את דרך הפתרון</button><div class="solution">'+item.e+'</div>';}
         try{if(window.BP&&BP.trackAnswer)BP.trackAnswer(section||'final','q'+(qi+1),oi,oi===item.a,{topic:section||'final'})}catch(e){}
         bar.textContent=`עניתם על ${answered} מתוך ${qs.length} שאלות · נכונות: ${correct}`;
         if(onDone)onDone(answered,correct,qs.length);
