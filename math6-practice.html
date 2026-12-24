@@ -76,6 +76,9 @@ footer{text-align:center;color:#4a6353;font-size:14px;margin-top:26px}
 <footer>אתר תרגול בחשבון לכיתה ו׳ · אפשר לתרגל מהנייד או מהמחשב, בכל מקום</footer>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="bp-config.js"></script>
+<script src="bp-platform.js"></script>
 <script>
 const F=(a,b)=>`<span class="frac"><span class="top">${a}</span><span class="bot">${b}</span></span>`;
 const M=s=>`<span class="math">${s}</span>`;
@@ -230,9 +233,9 @@ topics.forEach((t,i)=>{
   const s=document.createElement('section');s.id='topic'+i;
   s.innerHTML=`<h2><span class="num">${i+1}</span>${t.title}</h2><p class="explain">${t.explain}</p>${math6Audio[i]?'<button class="listen" onclick="toggleAudio(this,'+i+')">▶ הקשיבו להסבר</button>':''}${t.visual||''}<div class="example">${t.example}</div><div class="qs"></div><div class="scorebar">עניתם על 0 מתוך ${t.qs.length} שאלות</div>`;
   main.appendChild(s);
-  renderQs(s.querySelector('.qs'),t.qs,s.querySelector('.scorebar'));
+  renderQs(s.querySelector('.qs'),t.qs,s.querySelector('.scorebar'),null,'topic'+(i+1));
 });
-function renderQs(container,qs,bar,onDone){
+function renderQs(container,qs,bar,onDone,section){
   let answered=0,correct=0;
   qs.forEach((item,qi)=>{
     const d=document.createElement('div');d.className='q';
@@ -245,6 +248,7 @@ function renderQs(container,qs,bar,onDone){
         answered++;
         if(oi===item.a){correct++;b.classList.add('correct');fb.className='feedback good';fb.innerHTML='✓ נכון! '+item.e;}
         else{b.classList.add('wrong');opts.children[item.a].classList.add('correct');fb.className='feedback bad';fb.innerHTML='לא בדיוק. '+item.e;}
+        try{if(window.BP&&BP.trackAnswer)BP.trackAnswer(section||'final','q'+(qi+1),oi,oi===item.a,{topic:section||'final'})}catch(e){}
         bar.textContent=`עניתם על ${answered} מתוך ${qs.length} שאלות · נכונות: ${correct}`;
         if(onDone)onDone(answered,correct,qs.length);
       };
@@ -257,9 +261,11 @@ renderQs(document.getElementById('final-qs'),finalQs,document.getElementById('fi
   if(answered===total){
     const pct=Math.round(correct/total*100);
     document.getElementById('bigscore').textContent='הציון שלכם: '+pct;
+    try{if(window.BP&&BP.track)BP.track('test_done','final','final',null,pct,{correct:correct,total:total})}catch(e){}
     document.getElementById('final-score').textContent=`סיימתם! ${correct} תשובות נכונות מתוך ${total}`;
   }
 });
+try{if(window.BP&&BP.init)BP.init({courseId:'math6-practice',title:'חשבון לכיתה ו׳',storageKey:'math6-practice-v1',readGuestState:()=>null,hasProgress:s=>false,onReady:()=>{},onLogout:()=>{}})}catch(e){}
 </script>
 <button id="stopAudioBtn" onclick="stopAudio()" style="display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:99;background:#c0392b;color:#fff;border:none;font-family:inherit;font-size:17px;font-weight:700;border-radius:999px;padding:12px 26px;box-shadow:0 6px 20px rgba(0,0,0,.3);cursor:pointer">⏸ עצרו את ההסבר</button></body>
 </html>
