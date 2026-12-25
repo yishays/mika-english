@@ -68,6 +68,23 @@ footer{text-align:center;color:var(--faint);font-size:13px;margin-top:26px}
 /* Guest pill override: platform injects .bp-bar fixed top-left, light Hebrew pill */
 .bp-bar{top:calc(10px + env(safe-area-inset-top)) !important;left:10px !important;background:var(--bar-bg) !important;border:1px solid var(--border-strong) !important;border-radius:999px !important;padding:4px 6px !important;box-shadow:0 0 18px rgba(135,92,255,.3) !important;color:var(--text) !important}
 .bp-bar button,.bp-bar a{background:rgba(135,92,255,.22) !important;color:var(--text) !important}
+
+/* English + Permit.io branding for platform login UI (.bp-bar pill and .bp-gate modal) */
+.bp-bar{direction:ltr !important;font-family:Manrope,system-ui,sans-serif !important}
+.bp-gate{direction:ltr !important;text-align:left !important;font-family:Manrope,system-ui,sans-serif !important;background:var(--bg) !important;background-image:var(--hero-grad) !important;color:var(--text) !important}
+.bp-gate .bp-card{background:var(--surface) !important;border:1px solid var(--border-strong) !important;box-shadow:var(--shadow-strong),0 0 34px rgba(135,92,255,.25) !important;color:var(--text) !important}
+.bp-gate .bp-title{color:var(--heading) !important}
+.bp-gate .bp-sub,.bp-gate .bp-field label,.bp-gate .bp-note{color:var(--muted) !important}
+.bp-gate .bp-note a{color:var(--violet-soft) !important}
+.bp-gate .bp-tabs{background:var(--surface2) !important}
+.bp-gate .bp-tabs button{color:var(--muted) !important}
+.bp-gate .bp-tabs button[aria-selected="true"]{background:var(--violet) !important;color:#fff !important;box-shadow:0 2px 10px rgba(135,92,255,.45) !important}
+.bp-gate .bp-field input,.bp-gate .bp-field textarea{background:var(--surface2) !important;border-color:var(--border) !important;color:var(--text) !important;direction:ltr !important;text-align:left !important}
+.bp-gate .bp-field input:focus,.bp-gate .bp-field textarea:focus{border-color:var(--violet) !important;background:var(--surface) !important}
+.bp-gate .bp-btn-primary{background:var(--violet) !important;color:#fff !important;box-shadow:0 6px 18px rgba(135,92,255,.4) !important}
+.bp-gate .bp-btn-ghost{background:var(--surface2) !important;color:var(--text) !important;border:1px solid var(--border) !important}
+.bp-gate .bp-err{background:rgba(194,65,12,.14) !important;color:var(--deny) !important}
+.bp-gate .bp-ok{background:rgba(21,128,61,.14) !important;color:var(--correct-text) !important}
 .wrap{padding-top:56px}
 
 /* Visual-first carousels */
@@ -294,5 +311,111 @@ renderQs(document.getElementById('finalQs'),finalQs,document.getElementById('fin
 try{if(window.BP&&BP.init)BP.init({courseId:'permitio-demo',title:'Permit.io Authorization Basics',storageKey:'permitio-demo-v1',readGuestState:()=>null,hasProgress:s=>false,onReady:()=>{},onLogout:()=>{}})}catch(e){}
 </script>
 <button id="stopAudioBtn" onclick="stopAudio()" style="display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:99;background:#c0392b;color:#fff;border:none;font-family:inherit;font-size:17px;font-weight:700;border-radius:999px;padding:12px 26px;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer">⏹ Stop audio</button>
+
+<script>
+/* Translate platform-injected Hebrew (.bp-bar pill + .bp-gate login modal) to English.
+   Text/attribute replacement only: click handlers, ids and tracking are untouched. */
+(function(){
+var MAP=[
+["נכנסים עם אימייל או שם משתמש וסיסמה, וההתקדמות נשמרת בכל מכשיר.","Sign in with your email or username and password. Your progress is saved on every device."],
+["פותחים חשבון עם אימייל, וההתקדמות נשמרת ועוברת בין מכשירים.","Create an account with your email. Your progress is saved and follows you across devices."],
+["במצב אורח ההתקדמות נשמרת רק במכשיר הזה, ונמחקת אם מנקים את הדפדפן. אם כתבת שם, הוא נשמר יחד עם נתוני השימוש כדי שנדע מי מתרגל. אפשר גם בלי שם.","As a guest, your progress is saved only on this device and is cleared if you clear the browser. If you add a name, it is saved with your usage data so we know who is practicing. A name is optional."],
+["לוח הבקרה של הקורס: מי תרגל, התקדמות כל תלמיד, ושאלות שהיו קשות לקבוצה.","The course dashboard: who practiced, each learner's progress, and the questions the group found hard."],
+["שאלה, בעיה בכניסה או בקשה? כתבו לנו ונחזור אליכם.","A question, a sign-in problem, or a request? Write to us and we will get back to you."],
+["חשבון מורה נפתח על ידי מנהל האתר. אין לך חשבון כזה?","Teacher accounts are opened by the site admin. Don't have one?"],
+["שכחת סיסמה? מנהל האתר יכול לקבוע לך סיסמה חדשה.","Forgot your password? The site admin can set a new one for you."],
+["כבר יש חשבון עם האימייל הזה. אפשר להיכנס בלשונית","An account with this email already exists. Sign in from the"],
+["ההתקדמות שעשית כאורח נשמרה בחשבון שלך","Your guest progress has been saved to your account"],
+["החשבון הזה הוא חשבון תלמיד. לכניסת תלמיד בחרו","This is a learner account. For learner sign-in, choose"],
+["החשבון נעול על ידי המנהל: אפשר לתרגל, אבל ההתקדמות לא נשמרת.","This account is locked by the admin: you can practice, but progress will not be saved."],
+["אי אפשר לשלוח מייל אישור לכתובת הזו כרגע. כדאי לפנות למנהל האתר.","We cannot send a confirmation email to this address right now. Please contact the site admin."],
+["אין חיבור לאינטרנט. אפשר להמשיך כאורח ולנסות שוב אחר כך.","No internet connection. Continue as a guest and try again later."],
+["צריך קודם לאשר את האימייל: לחצו על הקישור שקיבלתם במייל.","Please confirm your email first: click the link we sent you."],
+["האימייל, שם המשתמש או הסיסמה לא נכונים","The email, username, or password is incorrect"],
+["צריך למלא שם, דרך לחזור אליכם והודעה","Please fill in your name, a way to reach you, and a message"],
+["צריך למלא אימייל או שם משתמש, וסיסמה","Please enter an email or username, and a password"],
+["החשבון נעול. כדאי לפנות למורה או למנהל.","This account is locked. Please contact your teacher or the admin."],
+["לא הצלחנו לשלוח כרגע. אפשר לשלוח מייל ישירות:","We could not send that right now. You can email us directly:"],
+["ההודעה נשלחה ✓ נחזור אליכם בהקדם.","Message sent ✓ We will get back to you soon."],
+["אין חיבור לאינטרנט. נסו שוב בעוד רגע.","No internet connection. Try again in a moment."],
+["אין חיבור לאינטרנט. נסו שוב אחר כך.","No internet connection. Try again later."],
+["הסיסמה חלשה מדי. נסו סיסמה ארוכה יותר.","That password is too weak. Try a longer one."],
+["יותר מדי ניסיונות. נסו שוב בעוד כמה דקות.","Too many attempts. Try again in a few minutes."],
+["ההרשמה סגורה כרגע. אפשר להמשיך כאורח.","Sign-up is currently closed. You can continue as a guest."],
+["כתובת האימייל לא תקינה","That email address is not valid"],
+["שתי הסיסמאות לא זהות","The two passwords do not match"],
+["אפשר לתרגל גם בלי חשבון.","You can practice without an account."],
+["אימייל או טלפון לחזרה","Email or phone so we can reply"],
+["אימייל או שם משתמש","Email or username"],
+["איך קוראים לך? (לא חובה)","What's your name? (optional)"],
+["שם (כך נפנה אליך)","Name (how we will address you)"],
+["סיסמה (לפחות 6 תווים)","Password (at least 6 characters)"],
+["כניסת מורה או מנהל","Teacher or admin sign-in"],
+["כניסה ללוח הבקרה","Open the dashboard"],
+["כניסה או הרשמה","Sign in or sign up"],
+["ברוכים הבאים","Welcome"],
+["אין לך חשבון?","Don't have an account?"],
+["כבר יש לך חשבון?","Already have an account?"],
+["המשך כאורח","Continue as guest"],
+["חזרה כאורח","Back as guest"],
+["ליצירת קשר","Contact us"],
+["יצירת קשר","Contact us"],
+["לוח בקרה","Dashboard"],
+["מצב אורח","Guest mode"],
+["הכניסה נכשלה:","Sign-in failed:"],
+["ההרשמה נכשלה:","Sign-up failed:"],
+["הסיסמה צריכה להכיל לפחות","The password must contain at least"],
+["יצאת מהחשבון. עכשיו אתה","You have signed out. You are now"],
+["ה במצב אורח."," in guest mode."],
+["כמעט סיימנו! שלחנו מייל אישור ל־","Almost done! We sent a confirmation email to "],
+["לוחצים על הקישור במייל, ואז נכנסים כאן.","Click the link in the email, then sign in here."],
+["כתבו לנו","Write to us"],
+["לחצו כאן","click here"],
+["להרשמה","Sign up"],
+["לכניסה","Sign in"],
+["נכנסים...","Signing in..."],
+["נרשמים...","Signing up..."],
+["שולחים...","Sending..."],
+["סיסמה שוב","Password again"],
+["למשל: נועה","e.g. Dana"],
+["משתמש/ת","User"],
+["ההודעה","Message"],
+["אימייל","Email"],
+["סיסמה","Password"],
+["הרשמה","Sign up"],
+["מורה","Teacher"],
+["שליחה","Send"],
+["חזרה","Back"],
+["שם","Name"],
+["שלום","Hello"],
+["סנכרון","Sync"],
+["יציאה","Sign out"],
+["כניסה","Sign in"],
+["אורח","Guest"]
+];
+function tr(t){if(!t||!/[\u0590-\u05FF]/.test(t))return t;var out=t;for(var i=0;i<MAP.length;i++){if(out.indexOf(MAP[i][0])!==-1)out=out.split(MAP[i][0]).join(MAP[i][1])}return out}
+function fix(root){
+  if(!root||root.nodeType!==1)return;
+  var scopes=[];
+  if(root.classList&&(root.classList.contains('bp-bar')||root.classList.contains('bp-gate')))scopes.push(root);
+  if(root.querySelectorAll)root.querySelectorAll('.bp-bar,.bp-gate').forEach(function(el){scopes.push(el)});
+  scopes.forEach(function(scope){
+    scope.setAttribute('dir','ltr');
+    var walker=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT);
+    var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+    nodes.forEach(function(n){var v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v});
+    scope.querySelectorAll('[title],[placeholder],[aria-label]').forEach(function(el){
+      ['title','placeholder','aria-label'].forEach(function(a){var v=el.getAttribute(a);if(v){var nv=tr(v);if(nv!==v)el.setAttribute(a,nv)}});
+    });
+  });
+}
+fix(document.body);
+var pending=false;
+new MutationObserver(function(muts){
+  if(pending)return;pending=true;
+  requestAnimationFrame(function(){pending=false;fix(document.body)});
+}).observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+</script>
 </body>
 </html>
