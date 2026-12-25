@@ -33,12 +33,15 @@ header .w{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wra
 .logo .mk svg{width:20px;height:20px;fill:none;stroke:var(--deep);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .logo .ob{margin-inline-start:-4px}
 .logo span{color:var(--sun)}
+.langbtn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid rgba(255,255,255,.55);color:#fff;text-decoration:none;font-weight:800;font-size:15px;letter-spacing:.04em;direction:ltr;flex:none}
+.langbtn:hover{background:rgba(255,255,255,.12)}
 @media(max-width:620px){.hdc{display:none}}
 </style>
 <header><div class="w">
 <a aria-label="BriefPrep" class="logo" href="#top"><span aria-hidden="true" class="mk"><svg viewbox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="m9 14 2 2 4-4"></path></svg></span><b style="font:inherit">BriefPrep</b><span class="ob"> Onboarding</span></a>
 
-<a class="btn b1 hdc" href="#contact" style="margin-inline-start:auto">דברו איתי</a>
+<a class="langbtn" href="briefprep-companies.html" hreflang="en" lang="en" aria-label="Switch to English" title="English" style="margin-inline-start:auto">EN</a>
+<a class="btn b1 hdc" href="#contact">דברו איתי</a>
 </div></header>
 <style>
 .hero{background:var(--deep);color:#fff;padding:44px 0 60px;transition:background .3s}
