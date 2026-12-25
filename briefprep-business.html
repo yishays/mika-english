@@ -293,6 +293,7 @@ input:focus,select:focus,textarea:focus,.btn:focus-visible{outline:3px solid var
 <a class="btn wa" href="https://wa.me/972528721575" id="wa" rel="noopener" target="_blank">כתבו לי בוואטסאפ</a>
 </div>
 <form id="f" novalidate="">
+<label>שם מלא (לא חובה)<input autocomplete="name" id="name" name="name"/></label>
 <label>אימייל *<input autocomplete="email" id="email" name="email" type="email" required=""/></label>
 <label>שם החברה *<input autocomplete="organization" id="company" name="company" required=""/></label>
 <label>טלפון (לא חובה)<input autocomplete="tel" id="phone" name="phone" type="tel"/></label>
@@ -318,14 +319,14 @@ $('faq').innerHTML=Q.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></
 draw();
 $('f').addEventListener('submit',async e=>{
 e.preventDefault();
-const email=$('email').value.trim(),company=$('company').value.trim(),phone=$('phone').value.trim();
+const name=$('name').value.trim(),email=$('email').value.trim(),company=$('company').value.trim(),phone=$('phone').value.trim();
 if($('hp').value)return;
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!company){$('msg').textContent='נא למלא אימייל תקין ושם חברה.';return}
-const text=`שלום, ${company}. ${$('note').value.trim()} ליצירת קשר: ${email} ${phone}`;
+const text=`שלום, ${name?name+' מ':''}${company}. ${$('note').value.trim()} ליצירת קשר: ${email} ${phone}`;
 $('msg').textContent='שולח…';
 try{
 const dest=['seansaban','gmail.com'].join('@');
-const res=await fetch('https://formsubmit.co/ajax/'+dest,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({email,company,phone:phone||'-',message:$('note').value,page:location.href,_subject:'ליד חדש מ-BriefPrep: '+company,_template:'table',_captcha:'false'})});
+const res=await fetch('https://formsubmit.co/ajax/'+dest,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:name||'-',email,company,phone:phone||'-',message:$('note').value,page:location.href,_subject:'ליד חדש מ-BriefPrep: '+company,_template:'table',_captcha:'false'})});
 const data=await res.json().catch(()=>({}));
 if(!res.ok||data.success==='false'||data.success===false)throw 0;
 $('msg').textContent='הפנייה נשלחה. נחזור אליכם בהקדם.';$('f').reset();
