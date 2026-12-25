@@ -289,16 +289,16 @@ input:focus,select:focus,textarea:focus,.btn:focus-visible{outline:3px solid var
 <div>
 
 <h2>רוצים מסלול קליטה כזה לעובדים שלכם?</h2>
-<p><span dir="ltr">052-8721575</span> · <span dir="ltr">seansaban@gmail.com</span></p>
+<p><span dir="ltr">052-8721575</span></p>
 <a class="btn wa" href="https://wa.me/972528721575" id="wa" rel="noopener" target="_blank">כתבו לי בוואטסאפ</a>
 </div>
 <form id="f" novalidate="">
-<label>שם<input autocomplete="name" id="name" name="name" required=""/></label>
-<label>טלפון או מייל<input id="reach" name="reach" required=""/></label>
-<label>על מה מדובר?<select id="kind" name="kind"><option>חברה: קליטת עובדים</option><option>אחר</option></select></label>
-<label>כמה מילים (לא חובה)<textarea id="note" name="note" rows="3"></textarea></label>
+<label>אימייל *<input autocomplete="email" id="email" name="email" type="email" required=""/></label>
+<label>שם החברה *<input autocomplete="organization" id="company" name="company" required=""/></label>
+<label>טלפון (לא חובה)<input autocomplete="tel" id="phone" name="phone" type="tel"/></label>
+<label>מה אתם צריכים?<textarea id="note" name="note" rows="4" placeholder="קהל, חומר שיש לכם, לוח זמנים..."></textarea></label>
 <input aria-hidden="true" autocomplete="off" class="hp" id="hp" name="_honey" tabindex="-1"/>
-<button class="btn b1" type="submit">שלחו פנייה</button>
+<button class="btn b1" type="submit">התחילו פיילוט חינם</button>
 <p id="msg" role="status"></p>
 </form>
 </div></section>
@@ -318,18 +318,20 @@ $('faq').innerHTML=Q.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></
 draw();
 $('f').addEventListener('submit',async e=>{
 e.preventDefault();
-const n=$('name').value.trim(),r=$('reach').value.trim();
-if(!n||!r){$('msg').textContent='נא למלא שם ודרך ליצור קשר.';return}
+const email=$('email').value.trim(),company=$('company').value.trim(),phone=$('phone').value.trim();
 if($('hp').value)return;
-const text=`שלום, אני ${n} (${$('kind').value}). ${$('note').value.trim()} ליצירת קשר: ${r}`;
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!company){$('msg').textContent='נא למלא אימייל תקין ושם חברה.';return}
+const text=`שלום, ${company}. ${$('note').value.trim()} ליצירת קשר: ${email} ${phone}`;
 $('msg').textContent='שולח…';
 try{
-const res=await fetch('https://formsubmit.co/ajax/seansaban@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:n,reach:r,kind:$('kind').value,note:$('note').value,_subject:'פנייה חדשה מ-BriefPrep: חברות'})});
-if(!res.ok)throw 0;
-$('msg').textContent='הפנייה נשלחה. אחזור אליכם בהקדם.';$('f').reset();
+const dest=['seansaban','gmail.com'].join('@');
+const res=await fetch('https://formsubmit.co/ajax/'+dest,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({email,company,phone:phone||'-',message:$('note').value,page:location.href,_subject:'ליד חדש מ-BriefPrep: '+company,_template:'table',_captcha:'false'})});
+const data=await res.json().catch(()=>({}));
+if(!res.ok||data.success==='false'||data.success===false)throw 0;
+$('msg').textContent='הפנייה נשלחה. נחזור אליכם בהקדם.';$('f').reset();
 }catch(x){
 $('wa').href='https://wa.me/972528721575?text='+encodeURIComponent(text);
-$('msg').textContent='הפנייה לא נשלחה מכאן. אפשר לשלוח אותה בוואטסאפ בכפתור משמאל, או לכתוב ל־seansaban@gmail.com.';
+$('msg').textContent='הפנייה לא נשלחה מכאן. אפשר לשלוח אותה בוואטסאפ בכפתור משמאל.';
 }
 });
 }
