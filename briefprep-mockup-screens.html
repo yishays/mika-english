@@ -49,14 +49,14 @@ footer{text-align:center;padding:22px;opacity:.75}
 <p class="sub">מה כל בעלי החיים צריכים כדי לחיות?</p>
 <div class="hero"><div class="fox" aria-hidden="true">🦊</div><p>הסבר קצר, שאלה אחת, ומתקדמים.</p></div>
 <div class="card"><p>הנושא הראשון</p><h2>צורכי קיום</h2><p>הסבר קצר ואז שאלה אחת.</p>
-<a class="btn" href="science4-animals.html">מתחילים ללמוד ←</a>
+<form id="guestForm" novalidate><div class="msg" id="guestMsg" role="alert"></div><label for="guestName">שם התלמיד/ה</label><input id="guestName" placeholder="למשל: נועה כהן" autocomplete="name" required><p class="note">כניסת אורח: רק שם, בלי אימייל ובלי סיסמה. השם נשמר במכשיר כדי שהמורה יראה מי למד.</p><button class="btn" type="submit">מתחילים ללמוד ←</button></form>
 <button class="btn light" type="button" onclick="show('lesson')">לכל הנושאים</button></div>
-<p class="note">אפשר להתחיל בלי חשבון ובלי שם. מורה או הורה? <button class="linkbtn" type="button" onclick="show('login')">כניסה לחשבון</button></p>
+<p class="note">תלמידים נכנסים כאורח עם שם בלבד. מורה או הורה? <button class="linkbtn" type="button" onclick="show('login')">כניסה לחשבון</button></p>
 </section>
 
 <section class="screen" id="login">
 <h1>טוב לראות<br>אותך שוב</h1>
-<p class="sub">למורה או להורה. תלמידים לא צריכים חשבון.</p>
+<p class="sub">למורה או להורה. תלמידים נכנסים כאורח עם שם בלבד, בלי אימייל.</p>
 <form class="card authcard" id="loginForm" novalidate>
 <div class="msg" id="loginMsg" role="alert"></div>
 <label for="loginEmail">אימייל</label>
@@ -170,6 +170,26 @@ document.getElementById('resetBtn').addEventListener('click',async ()=>{
  if(!email)return msg('loginMsg','כתבו קודם את האימייל, ואז לחצו שכחתי סיסמה.');
  try{const {error}=await client().auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname+'#login'});if(error)throw error;msg('loginMsg','שלחנו קישור לאיפוס סיסמה לאימייל.',true)}
  catch(e){msg('loginMsg','לא הצלחנו לשלוח קישור איפוס. בדקו את האימייל ונסו שוב.')}
+});
+
+const GUEST_KEY='bp-student-identity',SCI_ID_KEY='bp-science4-identity';
+function readJson(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+function guestIdentity(){return readJson(GUEST_KEY)||readJson(SCI_ID_KEY)}
+function saveGuestIdentity(name){
+ name=(name||'').trim().replace(/\s+/g,' ');if(!name)return null;
+ const prev=guestIdentity();
+ const same=prev&&prev.id&&(!prev.name||prev.name.trim().toLowerCase()===name.toLowerCase());
+ const id=same?prev.id:'guest-'+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+ const identity={name:name,id:id,type:'guest',email:null,updatedAt:Date.now()};
+ try{localStorage.setItem(GUEST_KEY,JSON.stringify(identity));localStorage.setItem(SCI_ID_KEY,JSON.stringify(identity));localStorage.setItem('bp-science4-device',id)}catch(e){}
+ return identity;
+}
+(function(){const g=guestIdentity();if(g&&g.name)document.getElementById('guestName').value=g.name})();
+document.getElementById('guestForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=document.getElementById('guestName').value.trim();
+ if(!name){msg('guestMsg','כתבו שם תלמיד/ה כדי להתחיל.');document.getElementById('guestName').focus();return}
+ saveGuestIdentity(name);location.href='science4-animals.html';
 });
 initAuth();
 </script></body></html>
