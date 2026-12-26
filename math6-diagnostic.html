@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BriefPrep: משחק אבחון מתמטיקה כיתה ו׳</title>
+<meta name="description" content="משחק אבחון אדפטיבי במתמטיקה לכיתה ו׳ עם דוח חוזקות וחולשות ותוכנית תרגול אישית">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="bp-config.js"></script><script src="bp-platform.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Heebo,Arial,sans-serif;background:#0f2a22;color:#fff}
+.wrap{max-width:900px;margin:auto;padding:20px}
+h1{font-size:2rem}.card{background:#17352c;border:1px solid #2fbf9b55;border-radius:20px;padding:24px;margin:16px 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:14px 20px;background:#2fbf9b;color:#06231b;font-weight:800}
+button.ghost{background:transparent;color:#fff;border:1px solid #ffffff66}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.opts button{background:#fff;color:#13241f;font-size:1.2rem;direction:ltr}
+.opts button.right{background:#2fbf9b}.opts button.wrong{background:#f08a76}
+.math{direction:ltr;unicode-bidi:isolate;font-size:1.6rem;font-weight:800;text-align:center}
+.hud{display:flex;gap:12px;flex-wrap:wrap}.hud span{background:#ffffff1a;padding:8px 14px;border-radius:99px}
+.bar{height:14px;background:#ffffff22;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#2fbf9b}
+.row{margin:14px 0}.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:640px){.opts,.modes{grid-template-columns:1fr}}
+footer{text-align:center;opacity:.7;padding:24px}
+</style></head><body><div class="wrap">
+<h1>🎮 משחק האבחון של BriefPrep</h1>
+<p>מתמטיקה כיתה ו׳. השאלות מתאימות את עצמן אליך: צדקת, עולים רמה. טעית, יורדים ומתחזקים.</p>
+<div class="card" id="start">
+<h2>בחרו מצב משחק</h2>
+<div class="modes">
+<button onclick="startGame()">👤 יחיד, מתחילים</button>
+<button class="ghost" onclick="soon('דו־קרב')">⚔️ דו־קרב חברים, בקרוב</button>
+<button class="ghost" onclick="soon('חדר כיתה')">🏫 חדר כיתה בקוד, בקרוב</button>
+</div>
+<p id="soon"></p>
+<p>18 שאלות, טיימר, נקודות ורצפים. בסוף: דוח חוזקות וחולשות ותוכנית תרגול אישית.</p>
+</div>
+<div class="card" id="game" hidden>
+<div class="hud"><span>שאלה <b id="qn"></b>/18</span><span>⭐ <b id="pts">0</b></span><span>🔥 רצף <b id="streak">0</b></span><span>⏱ <b id="timer">0</b></span><span id="topic"></span><span>רמה <b id="lvl"></b></span></div>
+<p class="math" id="q"></p>
+<div class="opts" id="opts"></div>
+<div id="fb" hidden><p id="fbtext"></p><button class="ghost" onclick="document.getElementById('sol').hidden=false">חשפו את דרך הפתרון</button>
+<p id="sol" hidden></p><button onclick="next()">השאלה הבאה ←</button></div>
+</div>
+<div class="card" id="report" hidden></div>
+<footer>כל הזכויות שמורות ל־BriefPrep</footer>
+</div>
+<script>
+const BANK=[{"topic": "fractions", "level": 1, "q": "1/2 + 1/4 = ?", "opts": ["3/6", "2/6", "3/4", "4/4"], "a": 2, "sol": "מוצאים מכנה משותף ומחברים מונים: התוצאה 3/4"}, {"topic": "fractions", "level": 1, "q": "1/2 × 4 = ?", "opts": ["4/6", "1/8", "3/1", "2/1"], "a": 3, "sol": "כופלים מונה במספר ומצמצמים: 2/1"}, {"topic": "fractions", "level": 2, "q": "3/4 + 1/2 = ?", "opts": ["4/6", "5/4", "5/6", "6/4"], "a": 1, "sol": "מוצאים מכנה משותף ומחברים מונים: התוצאה 5/4"}, {"topic": "fractions", "level": 2, "q": "3/4 × 2 = ?", "opts": ["4/2", "3/8", "3/2", "6/6"], "a": 2, "sol": "כופלים מונה במספר ומצמצמים: 3/2"}, {"topic": "fractions", "level": 3, "q": "5/6 + 1/3 = ?", "opts": ["8/6", "7/6", "6/9", "7/8"], "a": 1, "sol": "מוצאים מכנה משותף ומחברים מונים: התוצאה 7/6"}, {"topic": "fractions", "level": 3, "q": "5/6 × 3 = ?", "opts": ["5/18", "6/2", "5/2", "15/9"], "a": 2, "sol": "כופלים מונה במספר ומצמצמים: 5/2"}, {"topic": "decimals", "level": 1, "q": "2.5 + 1.4 = ?", "opts": ["4.9", "3.5", "3.0", "3.9"], "a": 3, "sol": "מיישרים נקודות עשרוניות ומחברים: 3.9"}, {"topic": "decimals", "level": 1, "q": "2.5 × 2 = ?", "opts": ["4.0", "5.0", "4.5", "5.5"], "a": 1, "sol": "מכפילים פי 2: 5.0"}, {"topic": "decimals", "level": 2, "q": "3.75 + 2.6 = ?", "opts": ["7.35", "5.45", "6.35", "9.75"], "a": 2, "sol": "מיישרים נקודות עשרוניות ומחברים: 6.35"}, {"topic": "decimals", "level": 2, "q": "3.75 × 2 = ?", "opts": ["8.0", "6.5", "5.75", "7.5"], "a": 3, "sol": "מכפילים פי 2: 7.5"}, {"topic": "decimals", "level": 3, "q": "12.4 + 3.85 = ?", "opts": ["47.74", "16.25", "17.25", "15.35"], "a": 1, "sol": "מיישרים נקודות עשרוניות ומחברים: 16.25"}, {"topic": "decimals", "level": 3, "q": "12.4 × 2 = ?", "opts": ["23.8", "25.3", "14.4", "24.8"], "a": 3, "sol": "מכפילים פי 2: 24.8"}, {"topic": "percent", "level": 1, "q": "כמה הם 50% מתוך 80?", "opts": ["20", "40", "40", "50"], "a": 1, "sol": "50% זה 50/100, כופלים ב-80: 40"}, {"topic": "percent", "level": 1, "q": "מחיר 80 ₪, הנחה 50%. כמה משלמים?", "opts": ["40", "60", "40", "120"], "a": 0, "sol": "ההנחה 40 ₪, משלמים 80-40=40 ₪"}, {"topic": "percent", "level": 2, "q": "כמה הם 25% מתוך 120?", "opts": ["40", "15", "90", "30"], "a": 3, "sol": "25% זה 25/100, כופלים ב-120: 30"}, {"topic": "percent", "level": 2, "q": "מחיר 120 ₪, הנחה 25%. כמה משלמים?", "opts": ["90", "30", "210", "110"], "a": 0, "sol": "ההנחה 30 ₪, משלמים 120-30=90 ₪"}, {"topic": "percent", "level": 3, "q": "כמה הם 15% מתוך 200?", "opts": ["30", "15", "40", "170"], "a": 0, "sol": "15% זה 15/100, כופלים ב-200: 30"}, {"topic": "percent", "level": 3, "q": "מחיר 200 ₪, הנחה 15%. כמה משלמים?", "opts": ["190", "170", "30", "370"], "a": 1, "sol": "ההנחה 30 ₪, משלמים 200-30=170 ₪"}, {"topic": "geometry", "level": 1, "q": "שטח מלבן 5×4 ס\"מ?", "opts": ["30", "20", "18", "9"], "a": 1, "sol": "שטח = אורך × רוחב = 5×4=20"}, {"topic": "geometry", "level": 1, "q": "היקף מלבן 5×4 ס\"מ?", "opts": ["14", "20", "9", "18"], "a": 3, "sol": "היקף = 2×(5+4)=18"}, {"topic": "geometry", "level": 2, "q": "שטח מלבן 7×6 ס\"מ?", "opts": ["42", "26", "13", "52"], "a": 0, "sol": "שטח = אורך × רוחב = 7×6=42"}, {"topic": "geometry", "level": 2, "q": "היקף מלבן 7×6 ס\"מ?", "opts": ["42", "26", "20", "13"], "a": 1, "sol": "היקף = 2×(7+6)=26"}, {"topic": "geometry", "level": 3, "q": "שטח מלבן 12×9 ס\"מ?", "opts": ["118", "21", "42", "108"], "a": 3, "sol": "שטח = אורך × רוחב = 12×9=108"}, {"topic": "geometry", "level": 3, "q": "היקף מלבן 12×9 ס\"מ?", "opts": ["21", "42", "33", "108"], "a": 1, "sol": "היקף = 2×(12+9)=42"}, {"topic": "word", "level": 1, "q": "בכל קופסה 7 עפרונות, יש 6 קופסאות. כמה עפרונות?", "opts": ["49", "42", "13", "35"], "a": 1, "sol": "6×7=42"}, {"topic": "word", "level": 1, "q": "חולקים 42 סוכריות שווה בין 6 ילדים. כמה לכל ילד?", "opts": ["5", "6", "9", "7"], "a": 3, "sol": "42÷6=7"}, {"topic": "word", "level": 2, "q": "בכל קופסה 8 עפרונות, יש 9 קופסאות. כמה עפרונות?", "opts": ["72", "17", "64", "79"], "a": 0, "sol": "9×8=72"}, {"topic": "word", "level": 2, "q": "חולקים 72 סוכריות שווה בין 9 ילדים. כמה לכל ילד?", "opts": ["8", "9", "10", "8"], "a": 0, "sol": "72÷9=8"}, {"topic": "word", "level": 3, "q": "בכל קופסה 6 עפרונות, יש 14 קופסאות. כמה עפרונות?", "opts": ["91", "20", "78", "84"], "a": 3, "sol": "14×6=84"}, {"topic": "word", "level": 3, "q": "חולקים 84 סוכריות שווה בין 14 ילדים. כמה לכל ילד?", "opts": ["14", "6", "8", "13"], "a": 1, "sol": "84÷14=6"}, {"topic": "order", "level": 1, "q": "2 + 3 × 4 = ?", "opts": ["16", "20", "10", "14"], "a": 3, "sol": "כפל לפני חיבור: 3×4=12, ועוד 2 = 14"}, {"topic": "order", "level": 1, "q": "(2 + 3) × 4 = ?", "opts": ["20", "24", "14", "17"], "a": 0, "sol": "סוגריים קודם: 2+3=5, כפול 4 = 20"}, {"topic": "order", "level": 2, "q": "5 + 2 × 6 = ?", "opts": ["19", "42", "17", "16"], "a": 2, "sol": "כפל לפני חיבור: 2×6=12, ועוד 5 = 17"}, {"topic": "order", "level": 2, "q": "(5 + 2) × 6 = ?", "opts": ["17", "40", "42", "48"], "a": 2, "sol": "סוגריים קודם: 5+2=7, כפול 6 = 42"}, {"topic": "order", "level": 3, "q": "3 + 4 × 5 = ?", "opts": ["35", "17", "23", "25"], "a": 2, "sol": "כפל לפני חיבור: 4×5=20, ועוד 3 = 23"}, {"topic": "order", "level": 3, "q": "(3 + 4) × 5 = ?", "opts": ["23", "31", "35", "40"], "a": 2, "sol": "סוגריים קודם: 3+4=7, כפול 5 = 35"}];
+const TOPICS={fractions:'שברים',decimals:'מספרים עשרוניים',percent:'אחוזים',geometry:'גיאומטריה',word:'בעיות מילוליות',order:'סדר פעולות'};
+let order=Object.keys(TOPICS),levels={},stats={},used=new Set(),i=0,pts=0,streak=0,cur=null,t0=0,timerInt=null,sec=0;
+order.forEach(t=>{levels[t]=1;stats[t]={ok:0,total:0}});
+try{BP.init({courseId:'math6-diagnostic',title:'משחק אבחון מתמטיקה כיתה ו׳',storageKey:'math6-diagnostic-v1',readGuestState:()=>null,hasProgress:s=>false,onReady:()=>{},onLogout:()=>{}})}catch(e){}
+function soon(m){document.getElementById('soon').textContent=m+': בפיתוח. בינתיים שחקו יחיד, והדוח האישי כבר עובד.'}
+function startGame(){document.getElementById('start').hidden=true;document.getElementById('game').hidden=false;sec=0;timerInt=setInterval(()=>{sec++;document.getElementById('timer').textContent=sec},1000);next()}
+function pick(){let t=order[i%order.length];let pool=BANK.filter(x=>x.topic===t&&x.level===levels[t]&&!used.has(x.q));if(!pool.length)pool=BANK.filter(x=>x.topic===t&&!used.has(x.q));let q=pool[Math.floor(Math.random()*pool.length)];used.add(q.q);return q}
+function next(){if(i>=18)return finish();cur=pick();i++;t0=Date.now();
+document.getElementById('qn').textContent=i;document.getElementById('topic').textContent=TOPICS[cur.topic];document.getElementById('lvl').textContent=cur.level;
+document.getElementById('q').textContent=cur.q;document.getElementById('fb').hidden=true;document.getElementById('sol').hidden=true;
+let o=document.getElementById('opts');o.innerHTML='';cur.opts.forEach((x,idx)=>{let b=document.createElement('button');b.textContent=x;b.onclick=()=>answer(idx,b);o.appendChild(b)})}
+function answer(idx,b){let ok=idx===cur.a;let dt=(Date.now()-t0)/1000;stats[cur.topic].total++;if(ok){stats[cur.topic].ok++;streak++;pts+=100+Math.max(0,50-Math.round(dt*5))+streak*10;levels[cur.topic]=Math.min(3,levels[cur.topic]+1)}else{streak=0;levels[cur.topic]=Math.max(1,levels[cur.topic]-1)}
+document.getElementById('pts').textContent=pts;document.getElementById('streak').textContent=streak;
+[...document.getElementById('opts').children].forEach((x,j)=>{x.disabled=true;if(j===cur.a)x.classList.add('right');else if(j===idx)x.classList.add('wrong')});
+document.getElementById('fbtext').textContent=ok?'🎉 נכון! עולים רמה ב'+TOPICS[cur.topic]:'לא הפעם, וזה בדיוק מה שהאבחון מחפש. הנה הדרך:';
+document.getElementById('sol').textContent=cur.sol;document.getElementById('fb').hidden=false;
+try{BP.trackAnswer(cur.topic,'q'+i,idx,ok,{topic:cur.topic,level:cur.level})}catch(e){}}
+function finish(){clearInterval(timerInt);document.getElementById('game').hidden=true;let r=document.getElementById('report');r.hidden=false;
+let rows=order.map(t=>{let s=stats[t],p=s.total?Math.round(100*s.ok/s.total):0;return{t,p,s}}).sort((a,b)=>b.p-a.p);
+let weak=rows.filter(x=>x.p<70),strong=rows.filter(x=>x.p>=70);
+r.innerHTML='<h2>🏆 הדוח האישי שלך</h2><p>נקודות: '+pts+' · זמן: '+sec+' שניות</p>'+
+rows.map(x=>'<div class="row"><b>'+TOPICS[x.t]+'</b> '+x.s.ok+'/'+x.s.total+' ('+x.p+'%)<div class="bar"><i style="width:'+x.p+'%"></i></div></div>').join('')+
+'<h3>💪 חוזקות</h3><p>'+(strong.map(x=>TOPICS[x.t]).join(', ')||'עוד בונים אותן')+'</p>'+
+'<h3>🎯 תוכנית התרגול האישית</h3><p>'+(weak.length?'מתמקדים קודם ב: '+weak.map(x=>TOPICS[x.t]).join(', ')+'. שלוש שאלות ביום מכל נושא חלש, ואז משחק אבחון נוסף בעוד שבוע.':'כל הנושאים חזקים. עולים לאתגר הבא.')+'</p>'+
+'<p><a style="color:#2fbf9b;font-weight:800" href="math6-practice.html">לתרגול מלא במתמטיקה כיתה ו׳ ←</a></p>'+
+'<button onclick="location.reload()">שחקו שוב</button>';
+try{BP.track('test_done','final','final',null,pts,{weak:weak.map(x=>x.t),strong:strong.map(x=>x.t)})}catch(e){}}
+</script></body></html>
