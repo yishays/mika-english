@@ -37,6 +37,31 @@ h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.2}
 #stopAudio{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:50;box-shadow:0 8px 24px #0008}
 @media(max-width:760px){.wrap{padding:14px}.card{padding:18px}.how{grid-template-columns:1fr}.hud span{padding:7px 10px}button{width:auto}}
 @media(max-width:420px){.modes button,.opts button{width:100%}}
+
+/* v4: avatars, scratchpad, reactions */
+.avatarPick{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.avatarPick .lbl{font-weight:800}
+.avatarBtn{background:#ffffff1a;border:2px solid transparent;border-radius:50%;width:48px;height:48px;padding:0;font-size:1.5rem;line-height:1}
+.avatarBtn.sel{border-color:#2fbf9b;background:#2fbf9b33;transform:scale(1.08)}
+.avatarBig{font-size:1.6rem;line-height:1.2}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.toolbar .spacer{flex:1}
+.reactions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.reactions .lbl{opacity:.85;font-size:.95rem}
+.reactBtn{background:#ffffff1a;border:1px solid #ffffff44;border-radius:99px;padding:8px 14px;font-size:1.25rem;line-height:1}
+.reactBtn:active{transform:scale(1.15)}
+#scratchPanel{position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:60;width:min(920px,100%);background:#fdf6e3;color:#17352c;border-radius:20px 20px 0 0;box-shadow:0 -10px 36px #000a;padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+#scratchPanel .head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+#scratchPanel .head b{font-size:1.05rem}
+#scratchPanel .note{opacity:.75;font-size:.9rem}
+#scratchPanel button{padding:9px 16px}
+#scratchCanvas{display:block;width:100%;height:220px;background:#fffdf4;border:2px dashed #2fbf9b88;border-radius:14px;touch-action:none;cursor:crosshair}
+#reactionLayer{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.floatingReaction{position:absolute;bottom:96px;display:flex;flex-direction:column;align-items:center;gap:2px;animation:floatUp 2.3s ease-out forwards;filter:drop-shadow(0 4px 10px #0009)}
+.floatingReaction .emo{font-size:2.6rem;line-height:1}
+.floatingReaction .who{background:#000000aa;color:#fff;border-radius:99px;padding:2px 10px;font-size:.85rem;max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@keyframes floatUp{0%{transform:translateY(0) scale(.7);opacity:0}12%{opacity:1;transform:translateY(-24px) scale(1.1)}100%{transform:translateY(-240px) scale(1);opacity:0}}
+@media(max-width:640px){#scratchCanvas{height:200px}.avatarBtn{width:44px;height:44px;font-size:1.35rem}.reactBtn{padding:8px 12px}}
 </style></head><body><div class="wrap">
 <h1>🎮 משחק האבחון של BriefPrep</h1>
 <p>מתמטיקה כיתה ו׳. השאלות מתאימות את עצמן אליך: צדקת, עולים רמה. טעית, יורדים ומתחזקים.</p>
@@ -48,10 +73,12 @@ h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.2}
 <div><b>2. הרמה מתאימה את עצמה אליכם</b>צדקתם, השאלה הבאה באותו נושא תהיה קשה יותר. טעיתם, הרמה יורדת כדי לחזק את הבסיס. אין צורך להילחץ מטעות, היא עוזרת לאבחון.</div>
 <div><b>3. אוספים נקודות ורצף</b>תשובה נכונה ומהירה מזכה ביותר נקודות. רצף של תשובות נכונות מוסיף בונוס. הטיימר מודד את זמן המשחק.</div>
 </div>
+<p>✏️ בכל שאלה אפשר לפתוח <b>טיוטה</b> ולכתוב חישובים על המסך. בדו־קרב תראו את האווטאר של החבר ותוכלו לשלוח תגובות מהירות 👍🔥</p>
 <p><b>בסוף המשחק</b> תקבלו דוח אישי: באילו נושאים אתם חזקים, היכן כדאי להתחזק, ותוכנית תרגול קצרה שמתמקדת בדיוק בנושאים החלשים.</p>
 </div>
 <div class="card" id="start">
 <h2>בחרו מצב משחק</h2>
+<div class="avatarPick" data-avatar-picker><span class="lbl">האווטאר שלכם:</span></div>
 <div class="modes">
 <button onclick="startGame()">👤 יחיד, מתחילים</button>
 <button onclick="openDuel()">⚔️ דו־קרב חברים</button>
@@ -61,8 +88,9 @@ h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.2}
 <p>יחיד: 18 שאלות אדפטיביות. דו־קרב: 12 שאלות זהות לשני השחקנים, מי שצודק ומהיר מנצח. בסוף: דוח חוזקות וחולשות אישי.</p>
 </div>
 <div class="card" id="game" hidden>
-<div class="hud"><span>שאלה <b id="qn"></b>/18</span><span>⭐ <b id="pts">0</b></span><span>🔥 רצף <b id="streak">0</b></span><span>⏱ <b id="timer">0</b></span><span id="topic"></span><span>רמה <b id="lvl"></b></span></div>
+<div class="hud"><span id="myAvatarHud" title="האווטאר שלי">🦊</span><span>שאלה <b id="qn"></b>/18</span><span>⭐ <b id="pts">0</b></span><span>🔥 רצף <b id="streak">0</b></span><span>⏱ <b id="timer">0</b></span><span id="topic"></span><span>רמה <b id="lvl"></b></span></div>
 <p class="math" id="q"></p>
+<div class="toolbar"><button class="ghost" onclick="toggleScratch()">✏️ טיוטה לחישובים</button></div>
 <div class="opts" id="opts"></div>
 <div id="fb" hidden><p id="fbtext"></p><button class="ghost" onclick="document.getElementById('sol').hidden=false">חשפו את דרך הפתרון</button>
 <p id="sol" hidden></p><button onclick="next()">השאלה הבאה ←</button></div>
@@ -73,6 +101,7 @@ h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.2}
 <div id="duelSetup"><p id="inviteMsg" style="font-weight:800"></p>
 <p>12 שאלות זהות לשניכם, באותו סדר. עונים כל אחד בקצב שלו, הניקוד של החבר מתעדכן חי. תשובה נכונה ומהירה שווה יותר.</p>
 <p><input type="text" id="duelName" maxlength="20" placeholder="השם שלך במשחק (למשל: ישי)"></p>
+<div class="avatarPick" data-avatar-picker><span class="lbl">בחרו אווטאר:</span></div>
 <div class="shareRow"><button onclick="createRoom()">יצירת חדר והזמנת חבר</button></div>
 <p style="text-align:center;opacity:.8">או הצטרפות עם קוד שקיבלתם:</p>
 <div class="shareRow"><input type="text" id="joinCode" maxlength="6" placeholder="קוד חדר" style="text-transform:uppercase;text-align:center;direction:ltr"><button class="ghost" onclick="joinRoom(document.getElementById('joinCode').value)">הצטרפות</button></div>
@@ -83,6 +112,7 @@ h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.2}
 <p id="duelStatus">מתחברים לחדר…</p>
 <div class="duelHud"><div class="side me"><div id="meName">אתה</div><div class="big" id="meReady">ממתין</div></div><div class="vs">נגד</div><div class="side"><div id="oppName">ממתין לחבר…</div><div class="big" id="oppReady">—</div></div></div>
 <div class="shareRow"><button id="readyBtn" onclick="setReady()">✅ אני מוכן</button><button id="startDuelBtn" onclick="hostStart()" hidden disabled>🚀 התחלת הדו־קרב</button></div>
+<div class="toolbar"><div class="reactions" data-reactions><span class="lbl">תגובה מהירה:</span></div></div>
 <p id="copyMsg"></p>
 </div>
 <button class="ghost" onclick="leaveDuel()">יציאה מהדו־קרב</button>
@@ -93,6 +123,7 @@ h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.2}
 <div class="vs">⏱<br><b id="dTimer">0</b></div>
 <div class="side"><div id="dOppName">החבר</div><div class="big">⭐ <span id="dOppPts">0</span></div><div>שאלה <span id="dOppQ">—</span>/12</div><div class="prog"><i id="dOppProg" style="width:0%"></i></div></div>
 </div>
+<div class="toolbar"><button class="ghost" onclick="toggleScratch()">✏️ טיוטה לחישובים</button><span class="spacer"></span><div class="reactions" data-reactions><span class="lbl">תגובה:</span></div></div>
 <p id="dTopic" style="text-align:center;opacity:.85"></p>
 <p class="math" id="dQ"></p>
 <div class="opts" id="dOpts"></div>
@@ -101,6 +132,11 @@ h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.2}
 </div>
 <div class="card" id="duelReport" hidden></div>
 
+<div id="scratchPanel" hidden role="dialog" aria-label="טיוטה לחישובים">
+<div class="head"><b>✏️ טיוטה לחישובים</b><span class="note">כתבו עם האצבע או העכבר. הטיוטה מתנקה ונסגרת אוטומטית בשאלה הבאה.</span><span class="spacer" style="flex:1"></span><button class="ghost" style="color:#17352c;border-color:#17352c66" onclick="clearScratch()">🧹 ניקוי</button><button onclick="closeScratch()">סגירה ✕</button></div>
+<canvas id="scratchCanvas"></canvas>
+</div>
+<div id="reactionLayer" aria-hidden="true"></div>
 <footer>כל הזכויות שמורות ל־BriefPrep</footer>
 <audio id="narr" preload="none"></audio>
 <button id="stopAudio" hidden onclick="stopAudio()">⏹ עצירת הקריינות</button>
@@ -114,7 +150,7 @@ try{BP.init({courseId:'math6-diagnostic',title:'משחק אבחון מתמטיק
 function soon(m){document.getElementById('soon').textContent=m+': בפיתוח. בינתיים שחקו יחיד, והדוח האישי כבר עובד.'}
 function startGame(){document.getElementById('start').hidden=true;document.getElementById('game').hidden=false;sec=0;timerInt=setInterval(()=>{sec++;document.getElementById('timer').textContent=sec},1000);next()}
 function pick(){let t=order[i%order.length];let pool=BANK.filter(x=>x.topic===t&&x.level===levels[t]&&!used.has(x.q));if(!pool.length)pool=BANK.filter(x=>x.topic===t&&!used.has(x.q));let q=pool[Math.floor(Math.random()*pool.length)];used.add(q.q);return q}
-function next(){if(i>=18)return finish();cur=pick();i++;t0=Date.now();
+function next(){if(i>=18)return finish();resetScratchForNextQuestion();cur=pick();i++;t0=Date.now();
 document.getElementById('qn').textContent=i;document.getElementById('topic').textContent=TOPICS[cur.topic];document.getElementById('lvl').textContent=cur.level;
 document.getElementById('q').textContent=cur.q;document.getElementById('fb').hidden=true;document.getElementById('sol').hidden=true;
 let o=document.getElementById('opts');o.innerHTML='';cur.opts.forEach((x,idx)=>{let b=document.createElement('button');b.textContent=x;b.onclick=()=>answer(idx,b);o.appendChild(b)})}
@@ -138,6 +174,80 @@ let curAudioBtn=null;
 function stopAudio(){let a=document.getElementById('narr');a.pause();a.currentTime=0;document.getElementById('stopAudio').hidden=true;if(curAudioBtn){curAudioBtn.textContent=curAudioBtn.dataset.label||curAudioBtn.textContent;curAudioBtn=null}}
 function toggleAudio(src,btn){let a=document.getElementById('narr');if(!a.paused&&a.dataset.src===src){stopAudio();return}stopAudio();a.src=src;a.dataset.src=src;curAudioBtn=btn;btn.dataset.label=btn.textContent;btn.textContent='⏹ עצירה';document.getElementById('stopAudio').hidden=false;a.play().catch(()=>{btn.textContent='🔊 הקריינות תתווסף בקרוב';document.getElementById('stopAudio').hidden=true});a.onended=stopAudio}
 
+
+/* ===== v4: avatars, scratchpad, quick reactions ===== */
+const AVATARS=['🦊','🐼','🦁','🐸','🦉','🐙','🚀','⭐'];
+const REACTIONS=['👍','🔥','😄','👏'];
+let myAvatar='🦊';
+try{let saved=localStorage.getItem('bp-avatar');if(AVATARS.includes(saved))myAvatar=saved}catch(e){}
+function safeAvatar(a){return AVATARS.includes(a)?a:'👤'}
+function pickAvatar(a){if(!AVATARS.includes(a))return;myAvatar=a;
+  try{localStorage.setItem('bp-avatar',a)}catch(e){}
+  document.querySelectorAll('.avatarBtn').forEach(function(b){b.classList.toggle('sel',b.dataset.avatar===a);b.setAttribute('aria-pressed',b.dataset.avatar===a?'true':'false')});
+  let hud=document.getElementById('myAvatarHud');if(hud)hud.textContent=a;
+  if(typeof D!=='undefined'&&D){D.avatar=a;renderLobby();if(typeof duelCh!=='undefined'&&duelCh){try{duelCh.track({pid:D.pid,name:D.name,avatar:a,isHost:D.isHost})}catch(e){}}let dn=document.getElementById('dMeName');if(dn&&D.started)dn.textContent=a+' '+D.name}
+}
+(function initPickers(){
+  document.querySelectorAll('[data-avatar-picker]').forEach(function(box){
+    AVATARS.forEach(function(a){let b=document.createElement('button');b.type='button';b.className='avatarBtn'+(a===myAvatar?' sel':'');b.dataset.avatar=a;b.textContent=a;b.title='אווטאר '+a;b.setAttribute('aria-pressed',a===myAvatar?'true':'false');b.onclick=function(){pickAvatar(a)};box.appendChild(b)});
+  });
+  document.querySelectorAll('[data-reactions]').forEach(function(box){
+    REACTIONS.forEach(function(e){let b=document.createElement('button');b.type='button';b.className='reactBtn';b.textContent=e;b.title='שליחת תגובה '+e;b.onclick=function(){sendReaction(e)};box.appendChild(b)});
+  });
+  let hud=document.getElementById('myAvatarHud');if(hud)hud.textContent=myAvatar;
+})();
+
+/* Scratchpad: one shared panel, pointer drawing, cleared+closed on next question */
+let scratchOpen=false,scratchDrawing=false,scratchLast=null,scratchW=0;
+function scratchCtx(){return document.getElementById('scratchCanvas').getContext('2d')}
+function sizeScratch(){
+  let c=document.getElementById('scratchCanvas'),panel=document.getElementById('scratchPanel');
+  let w=Math.max(200,panel.clientWidth-28),h=c.clientHeight||220,dpr=window.devicePixelRatio||1;
+  if(Math.abs(w-scratchW)<2&&c.width>0)return;
+  let snapshot=null;
+  if(c.width>0&&scratchW>0){snapshot=document.createElement('canvas');snapshot.width=c.width;snapshot.height=c.height;snapshot.getContext('2d').drawImage(c,0,0)}
+  scratchW=w;c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);
+  let ctx=c.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#17352c';ctx.lineWidth=3;
+  if(snapshot)ctx.drawImage(snapshot,0,0,snapshot.width/dpr,snapshot.height/dpr);
+}
+function toggleScratch(){scratchOpen?closeScratch():openScratch()}
+function openScratch(){let p=document.getElementById('scratchPanel');p.hidden=false;scratchOpen=true;requestAnimationFrame(sizeScratch)}
+function closeScratch(){document.getElementById('scratchPanel').hidden=true;scratchOpen=false;scratchDrawing=false}
+function clearScratch(){let c=document.getElementById('scratchCanvas');if(!c.width)return;let ctx=c.getContext('2d');ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,c.width,c.height);ctx.restore()}
+function resetScratchForNextQuestion(){clearScratch();closeScratch()}
+(function initScratch(){
+  let c=document.getElementById('scratchCanvas');
+  function pos(e){let r=c.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+  c.addEventListener('pointerdown',function(e){e.preventDefault();sizeScratch();scratchDrawing=true;scratchLast=pos(e);
+    try{c.setPointerCapture(e.pointerId)}catch(err){}
+    let ctx=scratchCtx();ctx.beginPath();ctx.arc(scratchLast.x,scratchLast.y,1.6,0,Math.PI*2);ctx.fillStyle='#17352c';ctx.fill()});
+  c.addEventListener('pointermove',function(e){if(!scratchDrawing)return;e.preventDefault();let p=pos(e),ctx=scratchCtx();
+    ctx.beginPath();ctx.moveTo(scratchLast.x,scratchLast.y);ctx.lineTo(p.x,p.y);ctx.stroke();scratchLast=p});
+  ['pointerup','pointercancel','pointerleave'].forEach(function(ev){c.addEventListener(ev,function(){scratchDrawing=false;scratchLast=null})});
+  window.addEventListener('resize',function(){if(scratchOpen)sizeScratch()});
+})();
+
+/* Quick reactions: broadcast only, no free text, light rate limit */
+let lastReactionSent=0;
+function sendReaction(emoji){
+  if(!REACTIONS.includes(emoji))return;
+  let now=Date.now();if(now-lastReactionSent<300)return;lastReactionSent=now;
+  if(typeof D==='undefined'||!D||typeof duelCh==='undefined'||!duelCh)return;
+  let payload={pid:D.pid,name:D.name,avatar:myAvatar,emoji:emoji};
+  try{duelCh.send({type:'broadcast',event:'reaction',payload:payload})}catch(e){}
+  showReaction(payload);
+}
+function showReaction(payload){
+  if(!payload||!REACTIONS.includes(payload.emoji))return;
+  let layer=document.getElementById('reactionLayer');if(!layer)return;
+  let el=document.createElement('div');el.className='floatingReaction';
+  el.style.left=(8+Math.random()*76)+'%';
+  let emo=document.createElement('div');emo.className='emo';emo.textContent=safeAvatar(payload.avatar)+' '+payload.emoji;
+  let who=document.createElement('div');who.className='who';who.textContent=String(payload.name||'שחקן').slice(0,20);
+  el.appendChild(emo);el.appendChild(who);layer.appendChild(el);
+  setTimeout(function(){el.remove()},2400);
+}
+
 /* ===== Duel mode: Supabase Realtime broadcast + presence ===== */
 const DUEL_N=12;
 let sb=null,duelCh=null,D=null;
@@ -152,11 +262,11 @@ function joinRoom(code){code=(code||'').trim().toUpperCase();if(code.length!==6)
 function inviteLink(){return location.origin+location.pathname+'?duel='+D.code}
 function enterRoom(code,isHost){
   let name=myName();
-  D={code:code,isHost:isHost,pid:'p'+Math.random().toString(36).slice(2,10),name:name,ready:false,oppReady:false,opp:null,started:false,finished:false,oppDone:false,oppPts:0,oppQ:0,idx:0,pts:0,streak:0,correct:0,stats:{},questions:duelQuestions(code),t0:0,sec:0,timerInt:null,oppLeft:false};
+  D={code:code,isHost:isHost,pid:'p'+Math.random().toString(36).slice(2,10),name:name,avatar:myAvatar,ready:false,oppReady:false,opp:null,started:false,finished:false,oppDone:false,oppPts:0,oppQ:0,idx:0,pts:0,streak:0,correct:0,stats:{},questions:duelQuestions(code),t0:0,sec:0,timerInt:null,oppLeft:false};
   order.forEach(t=>D.stats[t]={ok:0,total:0});
   document.getElementById('duelSetup').hidden=true;document.getElementById('duelWait').hidden=false;
   document.getElementById('roomCode').textContent=code;
-  document.getElementById('meName').textContent=name+(isHost?' (מארח)':'');
+  document.getElementById('meName').textContent=myAvatar+' '+name+(isHost?' (מארח)':'');
   document.getElementById('waShare').href='https://wa.me/?text='+encodeURIComponent('בוא לדו־קרב מתמטיקה ב-BriefPrep ⚔️ 12 שאלות, מי מנצח? '+inviteLink());
   document.getElementById('duelStatus').textContent=isHost?'שלחו את הקישור לחבר. כשהוא ייכנס, שניכם לוחצים "אני מוכן" ואז המארח מתחיל.':'מתחברים לחדר '+code+'…';
   try{history.replaceState(null,'','?duel='+code)}catch(e){}
@@ -168,8 +278,9 @@ function enterRoom(code,isHost){
   ch.on('broadcast',{event:'ready'},function(m){if(m.payload.pid!==D.pid){D.oppReady=true;renderLobby()}});
   ch.on('broadcast',{event:'start'},function(m){if(m.payload.pid!==D.pid)beginDuel(m.payload.at)});
   ch.on('broadcast',{event:'progress'},function(m){if(m.payload.pid!==D.pid){D.oppPts=m.payload.pts;D.oppQ=m.payload.q;renderDuelHud()}});
+  ch.on('broadcast',{event:'reaction'},function(m){if(m.payload&&m.payload.pid!==D.pid)showReaction(m.payload)});
   ch.on('broadcast',{event:'done'},function(m){if(m.payload.pid!==D.pid){D.oppDone=true;D.oppPts=m.payload.pts;D.oppQ=DUEL_N;renderDuelHud();maybeFinish()}});
-  ch.subscribe(function(status){if(status==='SUBSCRIBED'){ch.track({pid:D.pid,name:D.name,isHost:D.isHost});
+  ch.subscribe(function(status){if(status==='SUBSCRIBED'){ch.track({pid:D.pid,name:D.name,avatar:D.avatar||myAvatar,isHost:D.isHost});
     if(!isHost)setTimeout(function(){if(D&&!D.opp&&!D.started)document.getElementById('duelStatus').textContent='המארח עדיין לא נראה בחדר. ודאו שהקוד נכון ושהחבר מחכה בחדר עם הדף פתוח.'},6000);
   }else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){document.getElementById('duelStatus').textContent='החיבור לחדר נכשל. בדקו אינטרנט ונסו שוב.'}});
 }
@@ -183,8 +294,9 @@ function onPresence(){if(!D)return;let players=presencePlayers();
   renderLobby();
 }
 function renderLobby(){if(!D)return;
+  document.getElementById('meName').textContent=(D.avatar||myAvatar)+' '+D.name+(D.isHost?' (מארח)':'');
   document.getElementById('meReady').textContent=D.ready?'מוכן ✅':'ממתין';
-  document.getElementById('oppName').textContent=D.opp?D.opp.name:'ממתין לחבר…';
+  document.getElementById('oppName').textContent=D.opp?safeAvatar(D.opp.avatar)+' '+D.opp.name:'ממתין לחבר…';
   document.getElementById('oppReady').textContent=D.opp?(D.oppReady?'מוכן ✅':'ממתין'):'—';
   let b=document.getElementById('startDuelBtn');b.hidden=!D.isHost;b.disabled=!(D.isHost&&D.opp&&D.ready&&D.oppReady);
 }
@@ -192,12 +304,12 @@ function setReady(){if(!D||D.ready)return;D.ready=true;renderLobby();if(duelCh)d
 function hostStart(){if(!D||!D.isHost||!D.opp||!D.ready||!D.oppReady)return;let at=Date.now()+3000;duelCh.send({type:'broadcast',event:'start',payload:{pid:D.pid,at:at}});beginDuel(at)}
 function beginDuel(at){if(!D||D.started)return;D.started=true;
   document.getElementById('duelLobby').hidden=true;document.getElementById('duelGame').hidden=false;
-  document.getElementById('dMeName').textContent=D.name;document.getElementById('dOppName').textContent=D.opp?D.opp.name:'החבר';
+  document.getElementById('dMeName').textContent=(D.avatar||myAvatar)+' '+D.name;document.getElementById('dOppName').textContent=D.opp?safeAvatar(D.opp.avatar)+' '+D.opp.name:'החבר';
   let wait=Math.max(0,(at||Date.now())-Date.now());
   document.getElementById('dQ').textContent='מתחילים בעוד '+Math.ceil(wait/1000)+'…';
   setTimeout(function(){D.sec=0;D.timerInt=setInterval(function(){D.sec++;document.getElementById('dTimer').textContent=D.sec},1000);duelNext()},wait);
 }
-function duelNext(){if(!D)return;if(D.idx>=DUEL_N)return duelDone();
+function duelNext(){if(!D)return;resetScratchForNextQuestion();if(D.idx>=DUEL_N)return duelDone();
   let q=D.questions[D.idx];D.cur=q;D.t0=Date.now();
   document.getElementById('dTopic').textContent=TOPICS[q.topic]+' · רמה '+q.level;
   document.getElementById('dQ').textContent=q.q;
@@ -241,7 +353,7 @@ function maybeFinish(){if(!D||D.finished||!D.myDone)return;if(!D.oppDone&&!D.opp
   let rows=order.map(function(t){let st=D.stats[t],p=st.total?Math.round(100*st.ok/st.total):0;return{t:t,p:p,s:st}}).sort((a,b)=>b.p-a.p);
   let weak=rows.filter(x=>x.s.total&&x.p<70),strong=rows.filter(x=>x.s.total&&x.p>=70);
   let r=document.getElementById('duelReport');r.hidden=false;
-  r.innerHTML='<h2>'+verdict+'</h2><p><b>'+D.name+': '+D.pts+' נקודות</b> ('+D.correct+'/'+DUEL_N+' נכונות, '+D.sec+' שניות) · <b>'+(D.opp?D.opp.name:'החבר')+': '+D.oppPts+' נקודות</b></p>'+
+  r.innerHTML='<h2>'+verdict+'</h2><p><b>'+(D.avatar||myAvatar)+' '+D.name+': '+D.pts+' נקודות</b> ('+D.correct+'/'+DUEL_N+' נכונות, '+D.sec+' שניות) · <b>'+(D.opp?safeAvatar(D.opp.avatar)+' '+D.opp.name:'החבר')+': '+D.oppPts+' נקודות</b></p>'+
   '<h3>הדוח האישי שלך</h3>'+
   rows.filter(x=>x.s.total).map(x=>'<div class="row"><b>'+TOPICS[x.t]+'</b> '+x.s.ok+'/'+x.s.total+' ('+x.p+'%)<div class="bar"><i style="width:'+x.p+'%"></i></div></div>').join('')+
   '<h3>💪 חוזקות</h3><p>'+(strong.map(x=>TOPICS[x.t]).join(', ')||'עוד בונים אותן')+'</p>'+
@@ -253,7 +365,7 @@ function maybeFinish(){if(!D||D.finished||!D.myDone)return;if(!D.oppDone&&!D.opp
 function copyInvite(){let link=inviteLink(),msg=document.getElementById('copyMsg');
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(function(){msg.textContent='הקישור הועתק: '+link},function(){msg.textContent=link})}else msg.textContent=link;
 }
-function leaveDuel(keepMsg){if(duelCh){try{duelCh.untrack()}catch(e){}try{sb.removeChannel(duelCh)}catch(e){}duelCh=null}
+function leaveDuel(keepMsg){resetScratchForNextQuestion();if(duelCh){try{duelCh.untrack()}catch(e){}try{sb.removeChannel(duelCh)}catch(e){}duelCh=null}
   if(D&&D.timerInt)clearInterval(D.timerInt);D=null;
   document.getElementById('duelLobby').hidden=true;document.getElementById('duelGame').hidden=true;
   document.getElementById('start').hidden=false;document.getElementById('instructions').hidden=false;
