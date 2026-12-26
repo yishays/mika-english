@@ -534,4 +534,92 @@ if('IntersectionObserver' in window){
 }
 updateAdaptive();
 updateProgress();
+
+/* Registration: required student name for dashboard tagging (platform modal override) */
+function bpSignupCard(card){
+ const tabs=[...card.querySelectorAll('.bp-tabs button')];
+ const active=tabs.find(b=>b.getAttribute('aria-selected')==='true')||tabs.find(b=>b.classList.contains('active'));
+ if(active&&/הרשמה/.test(active.textContent||''))return true;
+ const primary=card.querySelector('.bp-btn-primary');
+ return !!(primary&&/הרשמה|יצירת חשבון/.test(primary.textContent||''));
+}
+function ensureStudentNameField(){
+ document.querySelectorAll('.bp-card').forEach(card=>{
+  let wrap=card.querySelector('.bp-student-name-field');
+  if(!bpSignupCard(card)){if(wrap)wrap.remove();return}
+  if(wrap)return;
+  wrap=document.createElement('div');
+  wrap.className='bp-field bp-student-name-field';
+  wrap.innerHTML='<label for="bpStudentName">שם התלמיד/ה *</label><input id="bpStudentName" name="student_name" placeholder="למשל: נועה כהן" autocomplete="name" required aria-required="true"><p class="bp-note" style="margin:6px 0 0;text-align:right">חובה לתיוג התלמיד/ה בדשבורד המורה.</p><div class="bp-err bp-student-name-err" role="alert" hidden style="margin-top:8px"></div>';
+  const fields=[...card.querySelectorAll('.bp-field')];
+  const emailField=fields.find(f=>f.querySelector('input[type="email"]')||/אימייל|שם משתמש/.test(f.textContent||''));
+  const primary=card.querySelector('.bp-btn-primary');
+  if(emailField)emailField.before(wrap);else if(primary)primary.before(wrap);else card.appendChild(wrap);
+  const input=wrap.querySelector('input');
+  const saved=(identity&&identity.name)||localStorage.getItem('bp-student-name-pending')||'';
+  if(saved)input.value=saved;
+  input.addEventListener('input',()=>{const e=wrap.querySelector('.bp-student-name-err');e.hidden=true;e.textContent='';input.removeAttribute('aria-invalid')});
+ });
+}
+async function saveStudentNameMetadata(name){
+ name=(name||localStorage.getItem('bp-student-name-pending')||'').trim();
+ if(!name||!window.BP_CONFIG||!window.supabase)return false;
+ try{
+  if(!_sb)_sb=window.supabase.createClient(BP_CONFIG.supabaseUrl,BP_CONFIG.supabaseAnonKey);
+  const {data}=await _sb.auth.getSession();
+  const user=data&&data.session?data.session.user:null;
+  if(!user)return false;
+  if(!user.user_metadata||user.user_metadata.student_name!==name){
+   const {error}=await _sb.auth.updateUser({data:{student_name:name}});
+   if(error)return false;
+  }
+  localStorage.removeItem('bp-student-name-pending');
+  return true;
+ }catch(e){return false}
+}
+function validateRegistrationStudentName(card){
+ ensureStudentNameField();
+ const input=card.querySelector('.bp-student-name-field input');
+ const name=input?input.value.trim().replace(/\s+/g,' '):'';
+ if(!name){
+  if(input){
+   const err=card.querySelector('.bp-student-name-err');
+   if(err){err.textContent='צריך שם תלמיד/ה לתיוג בדשבורד.';err.hidden=false}
+   input.setAttribute('aria-invalid','true');input.focus();
+  }
+  return false;
+ }
+ saveGuestIdentity(name);
+ try{
+  localStorage.setItem('bp-student-name-pending',name);
+  localStorage.setItem('bp-student-metadata',JSON.stringify({student_name:name,course:'science4-animals',updatedAt:Date.now()}));
+ }catch(e){}
+ try{if(window.__bpStudentTracked!==name){window.__bpStudentTracked=name;BP.track('identity','student','identity',null,null,{student:name,studentId:identity.id,course:'science4-animals',source:'registration'})}}catch(e){}
+ [1500,4000,9000].forEach(ms=>setTimeout(()=>saveStudentNameMetadata(name),ms));
+ return true;
+}
+document.addEventListener('click',e=>{
+ const btn=e.target.closest?e.target.closest('.bp-card .bp-btn-primary'):null;
+ if(!btn)return;
+ const card=btn.closest('.bp-card');
+ if(card&&bpSignupCard(card)&&!validateRegistrationStudentName(card)){
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ }
+},true);
+document.addEventListener('submit',e=>{
+ const card=e.target.closest?e.target.closest('.bp-card'):null;
+ if(card&&bpSignupCard(card)&&!validateRegistrationStudentName(card)){
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ }
+},true);
+if('MutationObserver' in window){
+ let bpStudentQueued=false;
+ const bpStudentObserver=new MutationObserver(()=>{
+  if(bpStudentQueued)return;bpStudentQueued=true;
+  requestAnimationFrame(()=>{bpStudentQueued=false;ensureStudentNameField()});
+ });
+ bpStudentObserver.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-selected','class']});
+}
+ensureStudentNameField();
+saveStudentNameMetadata();
 </script></body></html>
