@@ -31,15 +31,15 @@ footer{text-align:center;padding:22px;opacity:.75}
 @media(max-width:640px){.wrap{padding:10px}section{padding:14px}h1{font-size:1.6rem}.row>*{flex-basis:100%}}
 </style></head><body><div class="wrap">
 <header><h1>🎯 דשבורד למידה אישית</h1><p>מי ניסה, איפה כל תלמיד עומד, במה חזק ובמה כדאי לחזק.</p></header>
-<section><h2>חיבור</h2>
+<section><h2>🔐 התחברות מנהל</h2><p>הדשבורד פרטי. התחברו עם המשתמש שיצרתם ב־Supabase כדי לראות נתוני תלמידים.</p>
 <div class="row"><input id="course" value="science4-animals" aria-label="מזהה קורס"><button onclick="loadData()">רענון נתונים</button><button class="ghost" onclick="demo()">הצגת דוגמה</button></div>
 <p id="status">טוען…</p>
-<div id="authBox" class="note" hidden>
-<b>כדי לראות נתונים, התחברו כאן.</b> הדשבורד פרטי ומראה נתונים רק למנהל מחובר.
-<div class="row" style="margin-top:8px"><input id="email" type="email" placeholder="אימייל מנהל" autocomplete="username"><input id="pass" type="password" placeholder="סיסמה" autocomplete="current-password"><button onclick="signIn()">התחברות</button><button class="ghost" onclick="signOut()">יציאה</button></div>
+<div id="authBox" class="note">
+<label>אימייל מנהל</label>
+<div class="row" style="margin-top:8px"><input id="email" type="email" placeholder="לדוגמה: admin@example.com" autocomplete="username"><label>סיסמה</label><input id="pass" type="password" placeholder="סיסמת מנהל" autocomplete="current-password"><button onclick="signIn()">התחברות</button><button class="ghost" onclick="signOut()">יציאה</button></div>
 </div></section>
 <section><h2>תמונת מצב</h2><div class="kpis" id="kpis"></div><div id="health" class="note"></div></section>
-<section><h2>תלמידים</h2><div class="grid" id="students"></div></section>
+<section><h2>📊 סיכום גרפי של הכיתה</h2><p>שמאל: הצלחה בניסיונות ראשונים. ימין: מצב נושאים בכיתה.</p><div class="grid"><div class="card" id="chartSuccess"></div><div class="card" id="chartClass"></div></div></section><section><h2>👧👦 תלמידים</h2><p>כל כרטיס: כמה ניסה, דיוק ראשון, חזק או כדאי לחזק לפי נושא.</p><div class="grid" id="students"></div></section>
 <section><h2>נושאים ומיומנויות</h2><div class="grid" id="topics"></div></section>
 <section><h2>פעילות אחרונה</h2><div class="scroll"><table><thead><tr><th>מתי</th><th>תלמיד</th><th>נושא / מיומנות</th><th>שאלה</th><th>תוצאה</th><th>ניסיון ראשון</th></tr></thead><tbody id="recent"></tbody></table></div></section>
 <footer>כל הזכויות שמורות ל־BriefPrep</footer></div>
@@ -57,11 +57,11 @@ async function loadData(){
   const {data,error}=await client().from('bp_adaptive_attempts').select('*').eq('course_id',course).order('created_at',{ascending:false}).limit(2000);
   if(error)throw error;
   rows=data||[];
-  document.getElementById('authBox').hidden=rows.length>0;
+  
   st.textContent=rows.length?('נטענו '+rows.length+' ניסיונות · עודכן '+new Date().toLocaleTimeString('he-IL')):'עדיין אין נתונים לקורס הזה. אם תלמידים כבר ענו, התחברו כאן כדי לראות אותם.';
   render();
  }catch(e){
-  rows=[];document.getElementById('authBox').hidden=false;
+  rows=[];
   st.textContent='כדי לראות נתונים, התחברו כאן למטה.';
   render();
  }
@@ -74,6 +74,7 @@ async function signIn(){
 }
 async function signOut(){try{await client().auth.signOut()}catch(e){}loadData()}
 function groupBy(arr,key){const m={};arr.forEach(r=>{const k=key(r);(m[k]=m[k]||[]).push(r)});return m}
+function donut(title,parts){const total=parts.reduce((a,p)=>a+p[1],0);let acc=0;const stops=parts.map(p=>{const a=total?acc/total*360:0;acc+=p[1];const b=total?acc/total*360:0;return p[2]+' '+a+'deg '+b+'deg'}).join(',');const legend=parts.map(p=>'<div><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:'+p[2]+'"></span> '+esc(p[0])+': <b>'+p[1]+'</b> ('+pct(p[1],total)+'%)</div>').join('');return '<h3>'+esc(title)+'</h3><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div role="img" aria-label="'+esc(title)+'" style="width:150px;height:150px;border-radius:50%;background:conic-gradient('+(total?stops:'#eee 0deg 360deg')+');display:grid;place-items:center"><div style="width:88px;height:88px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:900;font-size:1.3rem">'+total+'</div></div><div>'+legend+'</div></div>'}
 function render(){
  const first=rows.filter(r=>r.is_first);
  const students=groupBy(rows,r=>r.student_id||'unknown');
@@ -85,6 +86,10 @@ function render(){
  document.getElementById('health').innerHTML=rows.length
   ?('✅ המנגנון מקבל נתונים. פעילות אחרונה: <b>'+esc(last.toLocaleString('he-IL'))+'</b> · '+(anon?'יש גם אורחים בלי שם, הם נספרים לפי מזהה מכשיר.':'כל התלמידים מזוהים בשם.'))
   :'⏳ עדיין אין נתונים להציג. כשתלמיד יענה על שאלה באתר, הנתונים יופיעו כאן. אם כבר ענו, התחברו למעלה.';
+ const okFirst=first.filter(r=>r.correct).length;
+ document.getElementById('chartSuccess').innerHTML=donut('ניסיונות ראשונים: נכון מול טעות',[['נכון',okFirst,'#0c7a63'],['טעות',first.length-okFirst,'#e07a5f']]);
+ const topicStatus={strong:0,weak:0,unknown:0,growing:0};Object.values(groupBy(first,r=>r.topic_id)).forEach(a=>topicStatus[statusOf(a.length,a.filter(r=>r.correct).length)[0]]++);
+ document.getElementById('chartClass').innerHTML=donut('מצב נושאים בכיתה',[['חזק',topicStatus.strong,'#0c7a63'],['מתקדם',topicStatus.growing,'#7bc8a4'],['כדאי לחזק',topicStatus.weak,'#e07a5f'],['עוד לא יודעים',topicStatus.unknown,'#c9c9c9']]);
  document.getElementById('students').innerHTML=Object.entries(students).map(([id,arr])=>{
   const f=arr.filter(r=>r.is_first),name=(arr.find(r=>r.student_name)||{}).student_name||'אורח/ת';
   const byTopic=groupBy(f,r=>r.topic_id);
@@ -108,7 +113,7 @@ function demo(){
  mk('s-demo1','דוגמה: נועה','adapt','adapt-structural',false,4);mk('s-demo1','דוגמה: נועה','adapt','adapt-behavioral',false,5);mk('s-demo1','דוגמה: נועה','adapt','adapt-chameleon',true,6);
  mk('guest-demo',null,'life','life-nutrition',true,7);mk('guest-demo',null,'life','life-breathing',true,8);
  document.getElementById('status').textContent='מצב דוגמה בלבד, לא נתונים אמיתיים.';
- document.getElementById('authBox').hidden=true;render();
+ render();
 }
 loadData();
 </script></body></html>
