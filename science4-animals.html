@@ -99,119 +99,34 @@ table.obs tr:nth-child(even) td{background:#f4fbf7}
 #weakStrongSummary{background:#fff;border:1px solid #bfe3d4;border-radius:14px;padding:10px 14px;font-weight:700}
 #bannerStatus{display:block;margin-top:6px;font-size:.95rem}
 @media(max-width:640px){.identity .row button{width:100%}.focus-actions button{flex:1 1 100%}}
-</style>
-<style id="preview-redesign">
-:root{--ink:#12312b;--teal:#0b6e5d;--teal2:#0ea47a;--sun:#ffc531;--coral:#ff6b4a;--sky:#3ec6e0;--grape:#7c5cff;--pink:#ff8fab;--cream:#fff6e3;--paper:#fffdf7}
-body{background:
- radial-gradient(circle at 8% 4%, #ffe08a 0 90px, transparent 91px),
- radial-gradient(circle at 96% 12%, #b8ecff 0 120px, transparent 121px),
- radial-gradient(#0b6e5d22 1.6px, transparent 1.7px) 0 0/26px 26px,
- linear-gradient(180deg,#fff6e3,#e6f7ec 45%,#e1f4ff);
- color:var(--ink)}
-.wrap{max-width:1020px;padding:14px 14px 30px}
-header{position:relative;text-align:start;background:linear-gradient(135deg,#0b6e5d,#0a4f5c 70%);color:#fff;border:3px solid var(--ink);border-radius:34px;padding:26px 24px 22px;margin-top:14px;box-shadow:8px 8px 0 var(--ink);overflow:hidden}
-header:before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:var(--sun);opacity:.9;inset-inline-end:-110px;top:-130px;box-shadow:0 0 0 26px #ffc53133,0 0 0 58px #ffc53122}
-header:after{content:"🐾  🦎  🦉";position:absolute;inset-inline-end:18px;bottom:12px;font-size:1.5rem;letter-spacing:.35em;opacity:.95;transform:rotate(-4deg)}
-header>*{position:relative;z-index:1}
-.eyebrow{display:inline-block;background:var(--sun);color:var(--ink);border:2.5px solid var(--ink);border-radius:99px;padding:3px 14px;font-family:var(--font-display);font-weight:900;transform:rotate(-2deg);box-shadow:3px 3px 0 var(--ink)}
-h1{color:#fff;font-size:clamp(2.3rem,7vw,3.6rem);line-height:1.05;margin:.35em 0 .15em;text-shadow:3px 3px 0 #00000033}
-.hero-sub{font-size:1.12rem;font-weight:700;max-width:34em;margin:.2em 0 14px;color:#eafff5}
-.hero-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.hero-cta{display:inline-block;background:var(--coral);color:#fff;border:3px solid var(--ink);border-radius:99px;padding:12px 22px;text-decoration:none;font-family:var(--font-display);font-weight:900;font-size:1.05rem;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
-.hero-cta:hover{transform:translate(-2px,-2px) rotate(-1deg);box-shadow:6px 6px 0 var(--ink)}
-.hero-cta:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
-details.more{flex:1 1 320px;min-width:min(320px,100%);background:#ffffff14;border:2px dashed #ffffff88;border-radius:20px;padding:10px 16px;max-width:640px}
-details.more summary{cursor:pointer;font-family:var(--font-display);font-weight:900;list-style:none}
-details.more summary::-webkit-details-marker{display:none}
-details.more summary:after{content:" ▾"}
-details.more[open ] summary:after{content:" ▴"}
-.more-body{padding-top:10px;color:#eafff5;font-weight:600}
-.flow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.flow span{background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:99px;padding:5px 14px;font-weight:900;box-shadow:3px 3px 0 var(--ink)}
-.flow span:nth-child(2){background:#ffe08a;transform:rotate(1.5deg)}
-.flow span:nth-child(3){background:#b8ecff;transform:rotate(-1.5deg)}
-.flow span:nth-child(4){background:#ffd3c2}
-#bannerStatus{display:block;margin-top:8px;background:#0000002b;border-radius:12px;padding:8px 12px}
-.hero-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 4px;max-width:720px}
-.hmetric{background:var(--paper);color:var(--ink);border:2.5px solid var(--ink);border-radius:18px;padding:10px 8px;text-align:center;box-shadow:4px 4px 0 var(--ink)}
-.hmetric b{display:block;font-family:var(--font-display);font-size:1.35rem;line-height:1.1}
-.hmetric span{font-size:.85rem;font-weight:800;color:#3d5a48}
-.hmetric:nth-child(1){background:#fff3c4;transform:rotate(-1deg)}
-.hmetric:nth-child(2){background:#d9f6e8;transform:rotate(1deg)}
-.hmetric:nth-child(3){background:#d6f2ff}
-.hmetric:nth-child(4){background:#ffe1d6;transform:rotate(-1deg)}
-.identity{background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:22px;padding:14px 16px;margin:18px 0 12px;box-shadow:5px 5px 0 var(--ink);max-width:640px}
-.identity .row{display:flex;gap:8px;flex-wrap:wrap}
-.identity input{flex:1;min-width:170px;font:inherit;font-weight:700;border:2.5px solid var(--ink);border-radius:99px;padding:10px 16px;background:#fff}
-nav{justify-content:flex-start;margin-top:14px}
-nav a{border:2.5px solid var(--ink);color:var(--ink);box-shadow:3px 3px 0 var(--ink);transition:transform .12s}
-nav a:hover{transform:translateY(-3px) rotate(-1deg)}
-nav a:nth-child(4n+1){background:#ffe08a}nav a:nth-child(4n+2){background:#b8ecff}
-nav a:nth-child(4n+3){background:#c9f2dc}nav a:nth-child(4n){background:#ffd3e2}
-section{background:var(--paper);border:3px solid var(--ink);border-radius:30px;box-shadow:7px 7px 0 #12312b22;padding:24px 22px}
-main section{border-top:14px solid var(--teal2)}
-main section:nth-child(2){border-top-color:var(--coral)}main section:nth-child(3){border-top-color:var(--sky)}
-main section:nth-child(4){border-top-color:var(--grape)}main section:nth-child(5){border-top-color:var(--sun)}
-main section:nth-child(6){border-top-color:var(--pink)}main section:nth-child(7){border-top-color:#2fbfa5}
-h2{color:var(--ink);font-size:clamp(1.5rem,4.5vw,2rem)}
-button{background:var(--teal);border:2.5px solid var(--ink);border-radius:99px;box-shadow:3px 3px 0 var(--ink);transition:transform .1s,box-shadow .1s}
-button:hover{transform:translate(-1px,-2px);box-shadow:4px 5px 0 var(--ink)}
-button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-button.ghost{background:#fff;color:var(--ink)}
-.card{border:2.5px solid var(--ink);box-shadow:4px 4px 0 #12312b33;transition:transform .15s}
-.card:nth-child(odd){transform:rotate(-1.2deg)}.card:nth-child(even){transform:rotate(1.2deg)}
-.card:hover{transform:rotate(0) translateY(-5px)}
-.q{background:#fff;border:2.5px solid #12312b33;border-radius:22px}
-.opts button{border:2.5px solid var(--ink);border-radius:18px;box-shadow:3px 3px 0 #12312b2b;text-align:start}
-.opts button:hover{background:#fff3c4}
-.viz{border:2.5px solid var(--ink);border-radius:24px}
-#progress{background:#12312bee;backdrop-filter:blur(4px)}
-.pfill{background:linear-gradient(90deg,var(--sun),var(--coral))}
-footer{font-family:var(--font-display);font-weight:800}
-@media(max-width:640px){
- header{padding:22px 18px 46px;border-radius:28px;box-shadow:5px 5px 0 var(--ink)}
- .hero-metrics{grid-template-columns:1fr 1fr}
- .opts{grid-template-columns:1fr}
- section{padding:20px 16px;border-radius:24px}
- header:after{font-size:1.2rem}
-}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-#kidPopup{position:fixed;inset-inline:0;bottom:18px;z-index:100;display:flex;justify-content:center;pointer-events:none;padding:0 14px}
-#kidPopup[hidden]{display:none}
-.kid-pop{pointer-events:auto;position:relative;width:min(430px,100%);background:#fffdf7;color:var(--ink);border:3px solid var(--ink);border-radius:28px;box-shadow:7px 7px 0 var(--ink);padding:20px 22px 18px;text-align:center;animation:popIn .35s cubic-bezier(.2,1.6,.4,1)}
-.kid-pop:before{content:"✦ ✦ ✦";position:absolute;top:-17px;inset-inline:0;color:var(--sun);font-size:1.25rem;letter-spacing:.5em;text-shadow:2px 2px 0 var(--ink)}
-.kid-pop .pop-emoji{font-size:3rem;line-height:1}
-.kid-pop h3{margin:.25em 0 .15em;font-size:1.55rem;color:var(--teal)}
-.kid-pop p{margin:.25em 0 12px;font-weight:800;font-size:1.05rem}
-.kid-pop button{background:var(--coral);color:#fff;min-width:130px}
-@keyframes popIn{from{transform:translateY(35px) scale(.9) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}
-@media(max-width:640px){#kidPopup{bottom:12px}.kid-pop{padding:18px 16px 16px}}
 </style></head><body><div id="progress" role="progressbar" aria-label="התקדמות" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="pin"><span class="plabel" id="plabel">התקדמות 0%</span><div class="ptrack"><div class="pfill" id="pfill"></div></div><span class="pcount" id="pcount"></span></div></div><div class="wrap">
-<header>
-<span class="eyebrow">מדעים · כיתה ד׳</span>
-<h1>🐾 עולם בעלי החיים</h1>
-<p class="hero-sub">לומדים, מתרגלים ומגלים איך בעלי חיים חיים, שורדים ומתאימים את עצמם לסביבה.</p>
-<div class="hero-actions">
-<a class="hero-cta" href="#focus">🎯 תרגול בשבילי</a>
-<details class="more"><summary>איך לומדים כאן?</summary>
-<div class="more-body">
-<div class="flow"><span>1. לומדים</span><span>2. מתרגלים</span><span>3. מבחן מסכם</span><span>4. עוד תרגול 🎯</span></div>
-<p style="margin:.4em 0">קודם קוראים או מקשיבים להסבר, אחר כך עונים על שאלות. בסוף מחכה תרגול נוסף עם שאלות חדשות.</p>
-</div></details>
-</div>
-<div class="identity"><label for="studentName">👋 איך קוראים לך? (שם או כינוי)</label><div class="row"><input id="studentName" maxlength="30" autocomplete="off" placeholder="למשל: ג׳ואנה"><button type="button" onclick="saveIdentity()">שמרו אותי</button></div><p id="identityMsg">השם נשמר רק במכשיר הזה. בלי מייל ובלי טלפון.</p></div>
-<nav id="nav"></nav></header>
+<header><h1>🐾 עולם בעלי החיים</h1><p>מדעים כיתה ד׳. קודם לומדים את החומר בהסבר מלא, אחר כך מתרגלים, ובסוף מבחן מסכם.</p><div class="flow"><span>1. לומדים</span><span>2. מתרגלים</span><span>3. מבחן מסכם</span><span>4. תרגול אישי 🎯</span></div><a href="#focus" style="display:block;max-width:640px;margin:14px auto 0;background:#0c7a63;color:#fff;border-radius:18px;padding:14px 18px;text-decoration:none;font-weight:900;font-family:var(--font-display)">🎯 חדש: התרגול האישי שלי<br><span style="font-weight:600;font-size:.95rem">האתר לומד מהתשובות שלך ובונה תרגול לפי מה שכדאי לחזק. אפשר לקפוץ ישר לשם, או ללמוד קודם לפי הסדר.</span><span id="bannerStatus">המצב האישי שלך יופיע כאן אחרי התשובות הראשונות.</span></a><div class="identity"><label for="studentName">👋 איך קוראים לך? (שם או כינוי)</label><div class="row"><input id="studentName" maxlength="30" autocomplete="off" placeholder="למשל: ג׳ואנה"><button type="button" onclick="saveIdentity()">שמרו אותי</button></div><p id="identityMsg">השם נשמר במכשיר הזה, כדי שהאתר יזכור במה את/ה חזק/ה ובמה כדאי לחזק. בלי מייל ובלי טלפון.</p></div><nav id="nav"></nav></header>
 <main id="main"></main>
 <section id="final"><h2>🏆 מבחן מסכם</h2><p>14 שאלות מכל הנושאים. ענו וראו את התוצאה.</p><div id="fq"></div><p id="score" style="font-weight:900;font-size:1.2rem"></p></section>
-<section id="focus"><h2>🎯 תרגול בשבילי</h2>
-<p style="font-size:1.08rem;font-weight:700">סיימתם ללמוד ולתרגל? כאן מחכות שאלות נוספות, ובכל סבב הן מתחלפות.</p>
-<div class="focus-actions">
-<button type="button" onclick="buildFocus()">🎯 התחילו תרגול</button>
-<button type="button" class="ghost" onclick="startNewRound()">🔄 שאלות חדשות</button>
+<section id="focus"><h2>🎯 האזור האישי שלי</h2>
+<div class="personal-panel">
+<h3>איך זה עובד?</h3>
+<ol class="howit">
+<li>עונים על שאלות באתר, ורק הניסיון הראשון בכל שאלה נספר למדידה.</li>
+<li>אחרי לפחות 3 ראיות בנושא האתר מסמן אם הוא חזק, מתקדם או כדאי לחזק אותו.</li>
+<li>לוחצים על בניית תרגול אישי ומקבלים שאלות ממוקדות. סבב חדש מחליף שאלות, אבל לא מוחק את המדידה.</li>
+</ol>
+<div class="personal-stats" aria-live="polite">
+<div class="pstat"><b id="statRound">טרם התחיל</b><span>סבב אישי נוכחי</span></div>
+<div class="pstat"><b id="statSession">אין סבב פעיל</b><span>התקדמות בסבב</span></div>
+<div class="pstat"><b id="statFirst">0</b><span>ניסיונות ראשונים שנמדדו</span></div>
+<div class="pstat"><b id="statCorrect">0</b><span>נכון בניסיון ראשון</span></div>
 </div>
-<div id="skillSummary" hidden></div><div id="focusRecap"></div><div id="focusQs"></div><p id="focusScore" style="font-weight:900"></p></section><footer>כל הזכויות שמורות ל־BriefPrep</footer></div>
+<p id="weakStrongSummary" aria-live="polite">עוד לא יודעים במה חזקים ובמה כדאי לחזק. ענו על כמה שאלות והסיכום יתעדכן כאן מיד.</p>
+<div class="focus-actions">
+<button type="button" onclick="buildFocus()">🎯 בנו לי תרגול אישי</button>
+<button type="button" class="ghost" onclick="startNewRound()">🔄 התחילו סבב חדש</button>
+</div>
+<p style="margin:0;color:#3d5a48">סבב חדש מנקה את שאלות התרגול הנוכחיות ובונה סט אחר. ההיסטוריה והמדידה נשמרות.</p>
+</div>
+<h3>המצב שלי לפי נושא</h3>
+<div id="skillSummary"></div><div id="focusRecap"></div><div id="focusQs"></div><p id="focusScore" style="font-weight:900"></p></section><footer>כל הזכויות שמורות ל־BriefPrep</footer></div>
 <button id="stop" hidden onclick="stopAudio()">⏹ עצירת קריינות</button>
-<div id="kidPopup" hidden><div class="kid-pop" role="dialog" aria-live="polite" aria-label="הודעת הצלחה"><div class="pop-emoji" id="popEmoji">🎉</div><h3 id="popTitle"></h3><p id="popText"></p><button type="button" onclick="closeKidPopup()">ממשיכים!</button></div></div>
 <script>
 const TOPICS=[{"id": "needs", "title": "🌱 צרכי קיום", "sub": "מה כל בעל חיים חייב כדי לחיות?", "cards": [["💧", "מים ומזון", "בלי מים ומזון הגוף לא יכול לפעול ולגדול."], ["🌬️", "חמצן באוויר", "בעלי חיים נושמים חמצן, מהאוויר או מהמים."], ["🌡️", "טמפרטורה מתאימה", "חם מדי או קר מדי מסכן את בעל החיים."], ["🏠", "מרחב מחיה ומחסה", "מקום למצוא מזון ולהתגונן מאויבים וממזג האוויר."], ["👕", "לא צורך קיום", "בגדים ומשחקים נחמדים, אבל בעל חיים יכול לחיות בלעדיהם."]], "qs": [["איזה מהבאים הוא צורך קיום?", ["משחק", "מים", "בגדים", "טלוויזיה"], 1, "מים הכרחיים לחיים."], ["למה בעל חיים צריך מחסה?", ["לשחק", "להתגונן ולנוח בבטחה", "לצפות בטלוויזיה", "ללבוש בגדים"], 1, "מחסה מגן מאויבים וממזג אוויר."], ["מה יקרה אם לא יהיה חמצן?", ["בעל החיים לא יוכל לנשום", "הוא יגדל מהר", "לא יקרה כלום", "הוא יישן טוב יותר"], 0, "נשימה דורשת חמצן."], ["איזה צורך קיום קשור לחום ולקור?", ["מזון", "טמפרטורה מתאימה", "מחסה בלבד", "משחק"], 1, "הגוף צריך טמפרטורה מתאימה."]]}, {"id": "life", "title": "❤️ מאפייני חיים", "sub": "איך יודעים שיצור הוא חי?", "cards": [["🫁", "נשימה", "כולם נושמים: כלב מהאוויר, דג מחמצן מומס במים."], ["🍽️", "הזנה", "צמחוניים אוכלים צמחים, טורפים אוכלים בשר, אוכלי־כל אוכלים הכול."], ["🏃", "תנועה והפרשה", "נעים ביבשה, במים או באוויר, ומפרישים פסולת כמו שתן וזיעה."], ["🐣", "רבייה", "הטלת ביצים, השרצה, המלטה או לידה, כדי שהמין ימשיך."], ["💬", "תקשורת וגדילה", "קולות, ריחות, צבעים ומגע, וגדלים ומתפתחים עם הזמן."]], "qs": [["פרה אוכלת עשב. לאיזו קבוצה היא שייכת?", ["טורפים", "צמחוניים", "אוכלי־כל", "לא ניזונה"], 1, "פרה ניזונה מצמחים."], ["איך דג נושם?", ["מהאוויר בלבד", "מחמצן מומס במים", "הוא לא נושם", "דרך הסנפירים בלבד"], 1, "דג קולט חמצן מהמים."], ["איזה מאפיין חיים מראה גור שגדל לכלב בוגר?", ["תקשורת", "גדילה והתפתחות", "הפרשה", "תנועה"], 1, "הגור גדל ומשתנה."], ["תרנגולת מטילה ביצים. זהו מאפיין של:", ["נשימה", "רבייה", "תנועה", "הזנה"], 1, "הטלת ביצים היא דרך רבייה."]]}, {"id": "adapt", "title": "🦎 סביבות חיים והתאמה", "sub": "איך הגוף וההתנהגות עוזרים לשרוד?", "cards": [["🌍", "סביבת חיים", "המקום שבו בעל החיים חי ומשיג את צרכיו: ים, מדבר, יער, קרקע."], ["🦴", "התאמה מבנית", "קשורה לגוף או לצבע: סנפירי דג, פרווה לבנה, דבשת גמל."], ["🦅", "התאמה התנהגותית", "פעולה שבעל החיים עושה: נדידה, הסתתרות ביום, ציד בלילה."], ["🐹", "חולד וזיקית", "לחולד רגליים חזקות לחפירה. הזיקית משנה צבע ומתחבאת."], ["🐪", "גמל במדבר", "דבשת לאגירת שומן, ריסים ארוכים נגד חול, רגליים רחבות."]], "qs": [["סנפירים של דג הם התאמה:", ["התנהגותית", "מבנית", "מקרית", "טכנולוגית"], 1, "סנפיר הוא חלק ממבנה הגוף."], ["ציפורים נודדות בחורף. זו התאמה:", ["מבנית", "התנהגותית", "צבעונית", "מלאכותית"], 1, "נדידה היא פעולה."], ["איך הזיקית מתגוננת?", ["רצה מהר", "משנה צבע ומסתתרת", "שוחה", "חופרת מחילה"], 1, "צבעה מתאים לסביבה."], ["למה לחולד רגליים קדמיות חזקות?", ["לשחייה", "לחפירת מחילות", "לטיפוס", "לתעופה"], 1, "הוא חופר בקרקע."]]}, {"id": "daynight", "title": "🌞🌙 פעילי יום ופעילי לילה", "sub": "מתי בעלי חיים פעילים?", "cards": [["☀️", "פעילי יום", "כלב, דרור, יונה, לטאה ודבורה פעילים בעיקר ביום."], ["🌙", "פעילי לילה", "ינשוף, עטלף, קיפוד ושועל פעילים בעיקר בלילה."], ["👀", "התאמה ללילה", "עיניים גדולות ושמיעה חדה עוזרות בחושך."], ["🦉", "למה בלילה?", "פחות חום ופחות אויבים, וקל לצוד בחשכה."]], "qs": [["מי פעיל בעיקר בלילה?", ["דבורה", "ינשוף", "יונה", "לטאה"], 1, "ינשוף צד בלילה."], ["מי פעיל בעיקר ביום?", ["עטלף", "קיפוד", "דרור", "שועל"], 2, "דרור פעיל ביום."], ["מה עוזר לינשוף בלילה?", ["עיניים גדולות", "סנפירים", "דבשת", "פרווה לבנה"], 0, "עיניים גדולות קולטות אור מועט."], ["סרטן החולות מסתתר ביום ויוצא בלילה. זו התאמה:", ["מבנית", "התנהגותית", "מלאכותית", "של צבע"], 1, "זו פעולה שהוא עושה."]]}, {"id": "wild", "title": "🦊 חיות בר ובעלי חיים מבויתים", "sub": "מי דואג לעצמו ומי תלוי באדם?", "cards": [["🦌", "חיית בר", "חיה בטבע ודואגת לעצמה למזון ולמחסה, כמו שועל וצבי."], ["🐶", "בעל חיים מבוית", "חי בקרבת האדם ותלוי בו במזון ובטיפול, כמו כלב ופרה."], ["🐄", "ביות", "תהליך ארוך שבו האדם גידל חיות בר ושינה אותן לצרכיו."], ["🥛", "למה מגדלים?", "מזון, חלב, ביצים, הגנה, הובלה, הנאה ועזרה בעבודה."]], "qs": [["איזו חיה היא חיית בר?", ["פרה", "שועל", "תרנגולת בלול", "כלב בית"], 1, "שועל חי בטבע ודואג לעצמו."], ["במה תלוי כלב מבוית באדם?", ["במזון ובטיפול", "בנדידה", "בציד בלבד", "בכלום"], 0, "האדם מאכיל ומטפל בו."], ["מהו ביות?", ["שחרור לטבע", "גידול חיות בר בידי האדם לאורך דורות", "בניית לול בלבד", "ציד"], 1, "זהו תהליך ארוך של גידול ושינוי."], ["למה מגדלים תרנגולות?", ["לביצים ולבשר", "להובלה", "לשמירה", "לדבש"], 0, "תרנגולות נותנות ביצים ובשר."]]}, {"id": "hood", "title": "🏘️ בעלי חיים בשכונה ותצפית", "sub": "מי פעיל בבוקר, ביום ובלילה ליד הבית?", "cards": [["🌅", "בבוקר", "בולבול ודרור שרים, עורב קורא, ולפעמים שומעים תרנגול."], ["☀️", "במשך היום", "יונה, חרדון מתחמם בשמש, דבורים בפרחים, נמלים גוררות מזון, חיפושית ומושית."], ["🌙", "בלילה", "פרפרי לילה ליד מנורה, שממית על התקרה, צרצרים מצרצרים, תיקנים ויתושים."], ["👀", "תצפית מדעית", "מסתכלים, מקשיבים ורושמים: מי, מתי, איפה ומה הוא עושה. לא נוגעים ולא מפחידים."], ["📋", "טבלת השוואה", "רושמים שעות פעילות, תיאור הפעילות וחשיבותה, ומשווים בין בעלי חיים."]], "qs": [["מי שרים בעיקר בבוקר בשכונה?", ["בולבול ודרור", "שממית", "צרצר", "יתוש"], 0, "ציפורי שיר פעילות בבוקר."], ["חרדון עומד בשמש. למה?", ["לחמם את גופו", "לשחות", "לישון בלילה", "להתחבא במים"], 0, "השמש מחממת את גופו."], ["מי פעיל בלילה ליד מנורה?", ["דבורה", "פרפר לילה ושממית", "יונה", "תרנגול"], 1, "הם נמשכים לאור וצדים חרקים."], ["מה רושמים בתצפית מדעית?", ["רק צבע", "מי, מתי, איפה ומה עשה", "דעה בלבד", "שם החבר"], 1, "רישום מסודר עוזר להסיק מסקנות."]]}, {"id": "tech", "title": "🏡 בתי גידול מלאכותיים ופתרונות", "sub": "איך האדם עוזר לבעלי חיים?", "cards": [["🐠", "אקווריום ולול", "האדם בונה בית גידול: אקווריום לדגים, לול לתרנגולות."], ["🐄", "רפת וכוורת", "רפת לפרות וכוורת מלאכותית לדבורים מספקות מחסה ומזון."], ["🌡️", "חימום וקירור", "מערכות ברפת שומרות על טמפרטורה נעימה לפרות."], ["🌉", "מעברי חיות", "גשרים ומנהרות מעל כבישים עוזרים לחיות בר לעבור בבטחה."]], "qs": [["מהו בית גידול מלאכותי לדגים?", ["נהר", "אקווריום", "ים", "אגם טבעי"], 1, "אדם בנה את האקווריום."], ["איפה גרות פרות מבויתות?", ["בלול", "ברפת", "בכוורת", "באקווריום"], 1, "רפת היא בית הגידול של פרות."], ["מהו פתרון טכנולוגי לפרות בקיץ?", ["מערכת קירור ברפת", "נדידה", "שינוי צבע", "חפירת מחילה"], 0, "קירור שומר על טמפרטורה מתאימה."], ["למה בונים מעבר חיות מעל כביש?", ["ליופי", "שחיות יעברו בבטחה", "למכוניות", "לגשם"], 1, "כך חיות לא נדרסות."]]}],FINAL=[["איזה מהבאים הוא צורך קיום?", ["משחק", "מים", "בגדים", "טלוויזיה"], 1, "מים הכרחיים לחיים."], ["למה בעל חיים צריך מחסה?", ["לשחק", "להתגונן ולנוח בבטחה", "לצפות בטלוויזיה", "ללבוש בגדים"], 1, "מחסה מגן מאויבים וממזג אוויר."], ["פרה אוכלת עשב. לאיזו קבוצה היא שייכת?", ["טורפים", "צמחוניים", "אוכלי־כל", "לא ניזונה"], 1, "פרה ניזונה מצמחים."], ["איך דג נושם?", ["מהאוויר בלבד", "מחמצן מומס במים", "הוא לא נושם", "דרך הסנפירים בלבד"], 1, "דג קולט חמצן מהמים."], ["סנפירים של דג הם התאמה:", ["התנהגותית", "מבנית", "מקרית", "טכנולוגית"], 1, "סנפיר הוא חלק ממבנה הגוף."], ["ציפורים נודדות בחורף. זו התאמה:", ["מבנית", "התנהגותית", "צבעונית", "מלאכותית"], 1, "נדידה היא פעולה."], ["מי פעיל בעיקר בלילה?", ["דבורה", "ינשוף", "יונה", "לטאה"], 1, "ינשוף צד בלילה."], ["מי פעיל בעיקר ביום?", ["עטלף", "קיפוד", "דרור", "שועל"], 2, "דרור פעיל ביום."], ["איזו חיה היא חיית בר?", ["פרה", "שועל", "תרנגולת בלול", "כלב בית"], 1, "שועל חי בטבע ודואג לעצמו."], ["במה תלוי כלב מבוית באדם?", ["במזון ובטיפול", "בנדידה", "בציד בלבד", "בכלום"], 0, "האדם מאכיל ומטפל בו."], ["מי שרים בעיקר בבוקר בשכונה?", ["בולבול ודרור", "שממית", "צרצר", "יתוש"], 0, "ציפורי שיר פעילות בבוקר."], ["חרדון עומד בשמש. למה?", ["לחמם את גופו", "לשחות", "לישון בלילה", "להתחבא במים"], 0, "השמש מחממת את גופו."], ["מהו בית גידול מלאכותי לדגים?", ["נהר", "אקווריום", "ים", "אגם טבעי"], 1, "אדם בנה את האקווריום."], ["איפה גרות פרות מבויתות?", ["בלול", "ברפת", "בכוורת", "באקווריום"], 1, "רפת היא בית הגידול של פרות."]];
 try{BP.init({courseId:'science4-animals',title:'מדעים כיתה ד׳ עולם בעלי החיים',storageKey:'science4-animals-v1',readGuestState:()=>null,hasProgress:s=>false,onReady:()=>{},onLogout:()=>{}})}catch(e){}
@@ -315,36 +230,7 @@ tech:[
 ['אורווה היא בית גידול ל:',['סוסים','פרות','תרנגולות','דגים'],0,'סוסים גרים באורווה.',1],
 ['מנהרה מתחת לכביש עוזרת לחיות:',['לעבור בבטחה','לשחות','לישון ביום','לאכול ביצים'],0,'מעבר חיות מונע דריסה.',3],
 ['חימום בלול בחורף שומר על:',['טמפרטורה מתאימה','צבע נוצות','נדידה','רבייה בלבד'],0,'חימום מספק טמפרטורה מתאימה.',2]]};
-const LS_ID='bp-science4-identity',LS_ATT='bp-science4-first-attempts',LS_RUN='bp-science4-focus-runs',LS_ROUND_SCORES='bp-science4-round-scores';
-let correctStreak=0;const popupQueue=[];let popupTimer=null;
-function showKidPopup(emoji,title,text){popupQueue.push({emoji,title,text});if(document.getElementById('kidPopup').hidden)nextKidPopup()}
-function nextKidPopup(){const item=popupQueue.shift();if(!item)return;document.getElementById('popEmoji').textContent=item.emoji;document.getElementById('popTitle').textContent=item.title;document.getElementById('popText').textContent=item.text;document.getElementById('kidPopup').hidden=false;clearTimeout(popupTimer);popupTimer=setTimeout(closeKidPopup,6500)}
-function closeKidPopup(){clearTimeout(popupTimer);document.getElementById('kidPopup').hidden=true;if(popupQueue.length)setTimeout(nextKidPopup,250)}
-function noteAnswerForPopup(ok){
- if(!ok){correctStreak=0;return}
- correctStreak++;
- if(correctStreak===3)showKidPopup('🔥','רצף של 3 נכונות!','איזה יופי, אתם ממש בתוך זה. ממשיכים באותו קצב.');
- else if(correctStreak===5)showKidPopup('⭐','5 נכונות ברצף!','אלופים! ההסברים מתחילים לשבת טוב בראש.');
- else if(correctStreak>5&&correctStreak%5===0)showKidPopup('🏆',correctStreak+' נכונות ברצף!','רצף מדהים. ככה בדיוק מתקדמים.');
-}
-function masterySnapshot(){const m=mastery();const out={};Object.values(m).forEach(x=>out[x.topic.id]=x.status);return out}
-function checkTopicImprovement(before){
- const rank={unknown:0,weak:1,growing:2,strong:3};const after=mastery();
- Object.values(after).forEach(x=>{
-  if(before[x.topic.id]==='weak'&&(x.status==='growing'||x.status==='strong')){
-   const name=x.topic.title.replace(/^\S+\s/,'');
-   showKidPopup('🌱','יש שיפור!','בנושא '+name+' כבר הולך לכם טוב יותר. התרגול עובד!');
-  }});
-}
-function noteRoundFinished(okCount,total){
- if(!total)return;
- let scores=[];try{scores=JSON.parse(localStorage.getItem(LS_ROUND_SCORES)||'[]')}catch(e){}
- const prev=scores.length?scores[scores.length-1]:null;
- const acc=Math.round(100*okCount/total);
- scores.push({ok:okCount,total,acc,at:Date.now()});localStorage.setItem(LS_ROUND_SCORES,JSON.stringify(scores.slice(-20)));
- if(prev&&acc>prev.acc)showKidPopup('📈','התקדמתם מהסבב הקודם!','בסבב הקודם '+prev.acc+'%, ועכשיו '+acc+'%. כל הכבוד!');
- else if(prev&&acc===100&&prev.acc===100)showKidPopup('👑','שוב מושלם!','סבב נוסף בלי טעויות. אתם שולטים בחומר.');
-}
+const LS_ID='bp-science4-identity',LS_ATT='bp-science4-first-attempts',LS_RUN='bp-science4-focus-runs';
 let identity=null;try{identity=JSON.parse(localStorage.getItem(LS_ID)||'null')}catch(e){}
 let firstAttempts={};try{firstAttempts=JSON.parse(localStorage.getItem(LS_ATT)||'{}')}catch(e){}
 function studentKey(){return identity&&identity.id?identity.id:'guest-device'}
@@ -355,7 +241,7 @@ function saveIdentity(){
  identity={name,id:(identity&&identity.id)?identity.id:'s-'+Math.random().toString(36).slice(2,10)};
  if(isNewIdentity){Object.keys(firstAttempts).filter(k=>k.startsWith('guest-device|')).forEach(k=>{const nk=identity.id+'|'+k.slice('guest-device|'.length);if(!firstAttempts[nk])firstAttempts[nk]=firstAttempts[k];delete firstAttempts[k]});localStorage.setItem(LS_ATT,JSON.stringify(firstAttempts))}
  localStorage.setItem(LS_ID,JSON.stringify(identity));
- document.getElementById('identityMsg').textContent='שלום '+name+'! אפשר להתחיל ללמוד ולשחק.';
+ document.getElementById('identityMsg').textContent='שלום '+name+'! האתר יזכור אותך במכשיר הזה ויבנה לך תרגול אישי.';
  try{BP.track('identity','student','identity',null,null,{student:identity.name,studentId:identity.id,course:'science4-animals'})}catch(e){}
  updateAdaptive();
 }
@@ -390,7 +276,7 @@ function mastery(){
 function updateAdaptive(){
  const el=document.getElementById('skillSummary');if(!el)return;
  if(identity){const inp=document.getElementById('studentName');if(inp&&!inp.value)inp.value=identity.name;
-  document.getElementById('identityMsg').textContent='שלום '+identity.name+'! שמחים שחזרת.'}
+  document.getElementById('identityMsg').textContent='שלום '+identity.name+'! האתר זוכר אותך במכשיר הזה.'}
  const m=mastery();
  el.innerHTML='<div class="skillgrid">'+TOPICS.map(t=>{const x=m[t.id];
   const pct=x.evidence?Math.round(100*x.acc):0;
@@ -448,23 +334,22 @@ function buildFocus(){
  document.getElementById('focusQs').innerHTML=picked.map((item,i)=>{
   const opts=item.q[1].map((o,oi)=>({o,oi}));const shuffled=seededShuffle(opts,seed+i*31+item.bankIdx);
   const correctPos=shuffled.findIndex(z=>z.oi===item.q[2]);
-  return `<div class="q focus-q"><p><b>${i+1}.</b> ${item.q[0]}</p><div class="opts">${shuffled.map((z,pos)=>`<button onclick="answerFocus(this,'${item.topic}',${item.bankIdx},${pos},${correctPos})">${z.o}</button>`).join('')}</div><div class="fb" hidden><p class="fbt"></p><button class="ghost" onclick="this.nextElementSibling.hidden=false">חשפו הסבר</button><p class="sol" hidden>${item.q[3]}</p></div></div>`}).join('');
+  return `<div class="q focus-q"><p><b>${i+1}.</b> ${item.q[0]}</p><span class="skilltag">מיומנות: ${item.skill[1]}</span><div class="opts">${shuffled.map((z,pos)=>`<button onclick="answerFocus(this,'${item.topic}',${item.bankIdx},${pos},${correctPos})">${z.o}</button>`).join('')}</div><div class="fb" hidden><p class="fbt"></p><button class="ghost" onclick="this.nextElementSibling.hidden=false">חשפו הסבר</button><p class="sol" hidden>${item.q[3]}</p></div></div>`}).join('');
  try{BP.track('adaptive_focus','focus','build',null,picked.length,{student:identity?identity.name:null,studentId:studentKey(),weak:weak.map(x=>x.topic.id),run})}catch(e){}
  updateAdaptive();
  updateProgress();
  document.getElementById('focus').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function answerFocus(btn,topic,bankIdx,choice,correct){
- const box=btn.closest('.q');if(box.dataset.done)return;box.dataset.done='1';const ok=choice===correct;const beforeMastery=masterySnapshot();
+ const box=btn.closest('.q');if(box.dataset.done)return;box.dataset.done='1';const ok=choice===correct;
  const item=BANK[topic][bankIdx];const skill=SKILLS[topic][item[4]];
  [...box.querySelectorAll('.opts button')].forEach((b,i)=>{b.disabled=true;if(i===correct)b.classList.add('right');else if(i===choice)b.classList.add('wrong')});
  box.querySelector('.fb').hidden=false;box.querySelector('.fbt').textContent=ok?'🎉 נכון!':'לא הפעם, וזה בסדר. קראו את ההסבר.';
  const isFirst=recordAttempt('focus-'+topic+'-'+bankIdx,topic,skill,ok);
  saveAttemptDb('focus-'+topic+'-'+bankIdx,topic,skill,choice,ok,isFirst);try{BP.trackAnswer(topic,'focus-q'+(bankIdx+1),choice,ok,{topic,skill:skill[0],skillLabel:skill[1],first:isFirst,adaptive:true,student:identity?identity.name:null,studentId:studentKey()})}catch(e){}
  focusDone++;if(ok)focusOk++;
- document.getElementById('focusScore').textContent='עניתם על '+focusDone+' מתוך '+focusTotal+' · נכון: '+focusOk+(focusDone===focusTotal?' · סיימתם! אפשר לנסות שאלות חדשות.':'');
- updateAdaptive();updateProgress();noteAnswerForPopup(ok);checkTopicImprovement(beforeMastery);
- if(focusDone===focusTotal)noteRoundFinished(focusOk,focusTotal);
+ document.getElementById('focusScore').textContent='בתרגול האישי: '+focusDone+' מתוך '+focusTotal+' · נכון: '+focusOk+(focusDone===focusTotal?' · סיימתם! אפשר לבנות סבב חדש עם שאלות אחרות.':'');
+ updateAdaptive();updateProgress();
 }
 function startNewRound(){
  // New practice set only: first-attempt measurement/history is intentionally preserved.
@@ -479,18 +364,18 @@ function resetAdaptive(){startNewRound()}
 
 function qhtml(q,topic,idx,final){
  const sk=skillFor(topic,idx,final);
- return `<div class="q" data-topic="${sk.topic}" data-skill="${sk.skill[0]}"><p><b>${idx+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,i)=>`<button onclick="answer(this,'${topic}',${idx},${i},${q[2]},${final?1:0})">${o}</button>`).join('')}</div>
+ return `<div class="q" data-topic="${sk.topic}" data-skill="${sk.skill[0]}"><p><b>${idx+1}.</b> ${q[0]}</p><span class="skilltag">מיומנות: ${sk.skill[1]}</span><div class="opts">${q[1].map((o,i)=>`<button onclick="answer(this,'${topic}',${idx},${i},${q[2]},${final?1:0})">${o}</button>`).join('')}</div>
  <div class="fb" hidden><p class="fbt"></p><button class="ghost" onclick="this.nextElementSibling.hidden=false">חשפו הסבר</button><p class="sol" hidden>${q[3]}</p></div></div>`}
 let finalOk=0,finalDone=0;
 function answer(btn,topic,idx,choice,correct,isFinal){
- const box=btn.closest('.q');if(box.dataset.done)return;box.dataset.done='1';const ok=choice===correct;const beforeMastery=masterySnapshot();
+ const box=btn.closest('.q');if(box.dataset.done)return;box.dataset.done='1';const ok=choice===correct;
  [...box.querySelectorAll('.opts button')].forEach((b,i)=>{b.disabled=true;if(i===correct)b.classList.add('right');else if(i===choice)b.classList.add('wrong')});
  box.querySelector('.fb').hidden=false;
  box.querySelector('.fbt').textContent=ok?'🎉 נכון!':'לא הפעם, וזה בסדר. קראו את ההסבר.';
  const sk=skillFor(topic,idx,isFinal);
  const isFirst=recordAttempt((isFinal?'final-':'practice-')+sk.topic+'-'+idx,sk.topic,sk.skill,ok);
  saveAttemptDb((isFinal?'final-':'practice-')+sk.topic+'-'+idx,sk.topic,sk.skill,choice,ok,isFirst);try{BP.trackAnswer(sk.topic,(isFinal?'final-q':'q')+(idx+1),choice,ok,{topic:sk.topic,skill:sk.skill[0],skillLabel:sk.skill[1],first:isFirst,final:!!isFinal,student:identity?identity.name:null,studentId:studentKey()})}catch(e){}
- updateAdaptive();noteAnswerForPopup(ok);checkTopicImprovement(beforeMastery);
+ updateAdaptive();
  if(isFinal){finalDone++;if(ok)finalOk++;
   document.getElementById('score').textContent='עניתם על '+finalDone+' מתוך 14 · נכון: '+finalOk;
   if(finalDone===14)try{BP.track('test_done','final','final',null,finalOk,{})}catch(e){}}
@@ -541,7 +426,7 @@ tech:`<div class="viz"><h3>בתי גידול שהאדם בנה</h3><div class="h
 </div><p class="cap">בית גידול מלאכותי מספק מזון, מחסה וטמפרטורה מתאימה.</p></div>`};
 
 const TEACH={"needs": {"paras": ["כל בעל חיים, מהנמלה הקטנה ועד הפיל הגדול, צריך כמה דברים בסיסיים כדי לחיות. אלה נקראים צורכי קיום. אם אחד מהם חסר לאורך זמן, בעל החיים לא יוכל לפעול, לגדול ולהתרבות, ובסוף עלול למות.", "הצורך הראשון הוא מים ומזון. המזון נותן לגוף אנרגיה וחומרים לבניית הגוף, והמים עוזרים לכל התהליכים בגוף. הצורך השני הוא חמצן לנשימה. בעלי חיים ביבשה קולטים חמצן מהאוויר, ובעלי חיים במים, כמו דגים, קולטים חמצן שמומס במים.", "עוד שני צרכים חשובים הם טמפרטורה מתאימה ומרחב מחיה עם מחסה. מרחב המחיה הוא המקום שבו בעל החיים מוצא מזון, מים ומקום בטוח לנוח ולהתגונן מאויבים וממזג האוויר. שימו לב: בגדים, משחקים וטלוויזיה הם לא צורכי קיום, כי בעל חיים יכול לחיות בלעדיהם."], "example": "כלב בחצר צריך קערת מים, מזון, אוויר לנשימה, צל בקיץ ומלונה או מקום מוגן. אם ניקח לו את הצעצוע, הוא עדיין יחיה. אם ניקח לו את המים, הוא בסכנה.", "terms": [["צורכי קיום", "הדברים שבעל חיים חייב כדי לחיות"], ["מרחב מחיה", "המקום שבו בעל החיים חי ומשיג את צרכיו"], ["מחסה", "מקום מוגן למנוחה ולהתגוננות"]]}, "life": {"paras": ["איך יודעים שיצור הוא חי? לא מספיק שהוא זז. לענן יש תנועה, אבל ענן אינו חי. ליצורים חיים יש מאפייני חיים משותפים, ורק מי שיש לו את כולם נחשב יצור חי.", "מאפייני החיים הם: נשימה, הזנה, תנועה, הפרשה, רבייה, תקשורת, וגדילה והתפתחות. בנשימה בעלי החיים קולטים חמצן. בהזנה הם אוכלים: צמחוניים כמו פרה וארנב אוכלים צמחים, טורפים כמו אריה ונשר אוכלים בשר, ואוכלי־כל כמו עורב, עכבר ובני אדם אוכלים גם צמחים וגם בעלי חיים אחרים.", "בתנועה בעלי חיים נעים בדרכים שונות: הולכים ורצים ביבשה, שוחים במים בעזרת סנפירים וזנב, ועפים באוויר בעזרת כנפיים. בהפרשה הגוף מוציא פסולת, כמו שתן וזיעה. ברבייה נוצרים צאצאים, בהטלת ביצים, בהשרצה, בהמלטה או בלידה, וכך המין ממשיך להתקיים מדור לדור.", "בתקשורת בעלי חיים מעבירים מידע זה לזה: בקולות כמו נביחות וציוצים, בריחות, בצבעים כמו נוצות הטווס, בתנועות גוף ובמגע. ובגדילה והתפתחות הצאצאים גדלים ומשתנים, לפעמים מעט ולפעמים מאוד, כמו זחל שהופך לפרפר או ראשן שהופך לצפרדע."], "example": "דג האבנון נראה כמו אבן, אבל הוא חי: הוא נושם, ניזון, נע, מפריש, מתרבה, מתקשר וגדל. אבן אמיתית לא עושה אף אחד מאלה.", "terms": [["מאפייני חיים", "התכונות המשותפות לכל היצורים החיים"], ["צמחוני / טורף / אוכל־כל", "קבוצות לפי סוג המזון"], ["רבייה", "יצירת צאצאים כדי שהמין ימשיך"]]}, "adapt": {"paras": ["בעלי חיים חיים בסביבות חיים מגוונות: בים ובאגמים, במדבר, ביער, בהרים, עמוק בקרקע ואפילו באוויר. בכל סביבה התנאים שונים, ולכן בעלי החיים מותאמים לסביבה שבה הם חיים. להתאמות האלה קוראים התאמות לסביבה, והן עוזרות לבעל החיים להשיג מזון, להתגונן ולהתרבות.", "יש שני סוגי התאמה. התאמה מבנית קשורה לגוף או לצבע: סנפירים וגוף חלק של דג לשחייה, מקור ארוך של לבנית קטנה לציד דגים במים, דבשת של גמל לאגירת שומן, ורגליים קדמיות גדולות וחזקות של חולד לחפירת מחילות בקרקע. גם צבע הוא התאמה מבנית, כמו פרווה לבנה בשלג.", "התאמה התנהגותית היא פעולה שבעל החיים עושה: ציפורים נודדות בחורף למקום חם, בעלי חיים במדבר מסתתרים במחילות ביום החם, וסרטן החולות מסתתר ביום במחילה רטובה ויוצא בלילה לחפש מזון בצבתותיו. הזיקית היא דוגמה מעניינת: היא משנה את צבע גופה לפי הסביבה, נעה לאט, ונעזרת בזנב ובאצבעות כדי להיאחז בענפים, וכך קשה לגלות אותה.", "כדי להחליט איזה סוג התאמה זו, שואלים: האם זה חלק מהגוף או מהצבע? אז זו התאמה מבנית. האם זו פעולה שבעל החיים עושה? אז זו התאמה התנהגותית."], "example": "לשחף יש קרומי שחייה בין האצבעות ומקור חזק: התאמות מבניות. הוא גם עף מעל החוף ומחפש מזון: זו התנהגות.", "terms": [["סביבת חיים", "המקום שבו בעל החיים חי ומשיג את צרכיו"], ["התאמה מבנית", "התאמה בגוף או בצבע"], ["התאמה התנהגותית", "התאמה בפעולה שבעל החיים עושה"]]}, "daynight": {"paras": ["לא כל בעלי החיים פעילים באותו זמן. פעילי יום פעילים בעיקר בבוקר ובמשך היום, ופעילי לילה מתעוררים ופעילים בעיקר בלילה. זו התאמה התנהגותית לסביבה ולתנאיה.", "פעילי יום מוכרים הם דרור, יונה, דבורה, לטאה, חרדון וכלב. הם רואים היטב באור, מחפשים מזון ביום, והחרדון אף עומד בשמש כדי לחמם את גופו. פעילי לילה מוכרים הם ינשוף, עטלף, קיפוד, שועל, שממית וצרצר.", "לפעילי לילה יש התאמות שעוזרות בחושך, כמו עיניים גדולות שקולטות אור מועט ושמיעה חדה. הפעילות בלילה עוזרת להם כי פחות חם, יש פחות אויבים, וקל יותר להתקרב לטרף בלי שיראה אותם. סרטן החולות, למשל, מסתתר ביום ויוצא בלילה.", "שימו לב שיש בעלי חיים שפעילים גם ביום וגם בלילה, כמו חתול וכלב, אבל לרוב בעלי החיים יש זמן פעילות עיקרי."], "example": "בבוקר שומעים דרורים ובולבולים שרים. בלילה שומעים צרצרים, ורואים שממית על התקרה צדה חרקים ליד המנורה.", "terms": [["פעילי יום", "פעילים בעיקר ביום"], ["פעילי לילה", "פעילים בעיקר בלילה"]]}, "wild": {"paras": ["חיות בר חיות בטבע ודואגות לעצמן: הן מחפשות מזון, מוצאות מחסה, מתגוננות מאויבים ומגדלות את צאצאיהן בעצמן. שועל, צבי, ינשוף וזיקית הם חיות בר.", "בעלי חיים מבויתים חיים בקרבת האדם ותלויים בו במזון, במים, במחסה ובטיפול. כלב, חתול, פרה, תרנגולת, סוס ודגי נוי באקווריום הם בעלי חיים מבויתים. רובם לא יצליחו לחיות לאורך זמן בלי עזרת האדם.", "הביות הוא תהליך ארוך מאוד, שנמשך דורות רבים: האדם לקח חיות בר, גידל אותן בקרבתו, ובחר בכל דור את אלה שהתאימו לצרכיו. כך נוצרו גזעים שונים של כלבים, פרות שנותנות הרבה חלב ותרנגולות שמטילות ביצים רבות.", "האדם מגדל בעלי חיים למטרות שונות: מזון כמו בשר, חלב וביצים, דבש מהדבורים, הגנה ושמירה כמו כלב, הובלה ותנועה כמו סוס, הנאה כמו דגי נוי, ועזרה בעבודה. לצד התועלת, חשוב גם לדאוג לרווחת בעלי החיים ולסביבה, למשל לא לזהם מים בפסולת מהרפת."], "example": "תרנגולת בלול מקבלת מזון ומים מהאדם ומטילה ביצים. שועל ביער צריך לצוד בעצמו ולמצוא מחסה בעצמו.", "terms": [["חיית בר", "חיה בטבע ודואגת לעצמה"], ["בעל חיים מבוית", "חי בקרבת האדם ותלוי בו"], ["ביות", "גידול חיות בר בידי האדם לאורך דורות"]]}, "hood": {"paras": ["גם בשכונה שלנו חיים בעלי חיים רבים, וכל אחד פעיל בזמן אחר. בבוקר מתעוררים פעילי היום: בולבול ודרור שרים, עורב קורא בקול צרוד, ולפעמים שומעים את קריאת התרנגול.", "במשך היום אפשר לראות יונה או נחליאלי, חרדון עומד על קיר או על גזע ומתחמם בשמש, דבורים עפות בין פרחים ואוספות אבקה וצוף, פרפר בין הפרחים, ושיירת נמלים גוררת פירורי מזון לקן. על הארץ רואים חיפושית ומושית, ובשבילים שבלולים שמשאירים שיר רירי. כלב וחתול רואים ושומעים גם ביום וגם בלילה.", "בלילה מתעוררים פעילי הלילה: פרפרי לילה עפים אל המנורה במרפסת, שממית מטיילת על התקרה ומנסה לתפוס חרקים, צרצרים מצרצרים בחצר, ותיקנים ויתושים פעילים. כך אותה שכונה נראית אחרת לגמרי בבוקר, ביום ובלילה.", "כדי ללמוד על בעלי החיים עורכים תצפית מדעית: מסתכלים ומקשיבים בלי לגעת ובלי להפחיד, ורושמים בטבלה מי בעל החיים, מתי ראינו אותו, איפה, מה הוא עשה, ולמה הפעילות חשובה לו. אחר כך משווים בין בעלי החיים ומסיקים מסקנות. בתצפית משתמשים בחושים, ואפשר להיעזר במשקפת, במצלמה ובמגדיר."], "example": "טבלת השוואה: חיפושית פעילה ביום, הולכת ומחפשת מזון. חרדון פעיל ביום, עומד בשמש כדי לחמם את גופו. שממית פעילה בלילה וצדה חרקים.", "terms": [["תצפית מדעית", "הסתכלות ורישום מסודר בלי להפריע"], ["טבלת השוואה", "טבלה שמשווה בין בעלי חיים לפי קריטריונים"]]}, "tech": {"paras": ["האדם בונה לבעלי חיים מבויתים בתי גידול מלאכותיים, כלומר מקומות מגורים שהאדם תכנן ובנה, כדי לספק להם את צורכי הקיום: מזון, מים, מחסה וטמפרטורה מתאימה.", "דוגמאות לבתי גידול מלאכותיים: אקווריום לדגים, לול לתרנגולות, רפת לפרות, דיר לכבשים ועזים, אורווה לסוסים, כוורת מלאכותית לדבורים, וכלוב או בית גידול לאוגרים, שרקנים וארנבונים. בכל בית גידול כזה צריך לחשוב מה בעל החיים צריך: איזה מזון, כמה מקום, איזו טמפרטורה ואיך מנקים ושומרים עליו.", "אלה הם פתרונות טכנולוגיים: המצאות ובנייה של האדם שעוזרות לפתור בעיה. ברפת יש מערכות קירור וחימום ששומרות על טמפרטורה נעימה לפרות, שוקת שמספקת מים נקיים, ומאווררים. בלול יש תאורה וחימום לאפרוחים.", "פתרונות טכנולוגיים עוזרים גם לחיות בר: מעברי חיות, גשרים ומנהרות מעל כבישים ומתחתיהם, מאפשרים לחיות לעבור בבטחה בלי להידרס. כך האדם יכול גם לגדל בעלי חיים לצרכיו וגם לשמור על בעלי החיים בטבע."], "example": "דג באקווריום צריך מים נקיים, מזון, חמצן וטמפרטורה מתאימה. האקווריום והמסנן והמחמם הם פתרונות טכנולוגיים שמספקים לו את כל אלה.", "terms": [["בית גידול מלאכותי", "מקום מגורים לבעל חיים שהאדם בנה"], ["פתרון טכנולוגי", "המצאה או בנייה של האדם שפותרת בעיה"]]}};
-document.getElementById('nav').innerHTML=TOPICS.map(t=>`<a href="#${t.id}">${t.title}</a>`).join('')+'<a href="#final">🏆 מבחן מסכם</a><a href="#focus">🎯 תרגול בשבילי</a>';
+document.getElementById('nav').innerHTML=TOPICS.map(t=>`<a href="#${t.id}">${t.title}</a>`).join('')+'<a href="#final">🏆 מבחן מסכם</a><a href="#focus">🎯 תרגול אישי</a>';
 document.getElementById('main').innerHTML=TOPICS.map((t,i)=>`<section id="${t.id}">
  <div class="head"><div><h2>${t.title}</h2><p>${t.sub}</p></div>
  <button class="ghost" onclick="toggleAudio(${i},this)">🎧 הקשיבו להסבר המלא</button></div>
