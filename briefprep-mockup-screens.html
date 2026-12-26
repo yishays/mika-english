@@ -4,6 +4,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Rubik:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
+:root{--subject:#0c7a63;--subject-dark:#0c5c4a;--subject-soft:#e2f0e4;--subject-border:#bcd8c2}
 *{box-sizing:border-box}html,body{overflow-x:clip;max-width:100%}
 body{margin:0;font-family:Assistant,Arial,sans-serif;background:#fff7e8;color:#17301f;line-height:1.6;font-size:1.05rem}
 h1,h2,button,.logo{font-family:Rubik,Assistant,sans-serif}
@@ -11,32 +12,32 @@ h1,h2,button,.logo{font-family:Rubik,Assistant,sans-serif}
 .screen{display:none}.screen.active{display:block}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 0 18px}
 .logo{font-size:1.5rem;font-weight:900;display:flex;align-items:center;gap:10px;color:#123d2e}
-.paw{background:#0c5c4a;color:#fff;border-radius:10px;width:48px;height:48px;flex:0 0 48px;display:inline-flex;align-items:center;justify-content:center;line-height:0}
+.paw{background:var(--subject-dark);color:#fff;border-radius:10px;width:48px;height:48px;flex:0 0 48px;display:inline-flex;align-items:center;justify-content:center;line-height:0}
 .paw svg{display:block;width:28px;height:28px;flex:none}
 .nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.nav button,.nav a{border:1px solid #0c7a63;background:#fff;color:#0c5c4a;border-radius:8px;padding:9px 14px;font-weight:800;cursor:pointer;text-decoration:none;font-family:Rubik,Assistant,sans-serif}
-.nav .primary{background:#0c5c4a;color:#fff}
-.userchip{background:#e2f0e4;color:#0c5c4a;border-radius:8px;padding:8px 12px;font-weight:800;max-width:100%;overflow-wrap:anywhere}
-.chip{display:inline-block;background:#e2f0e4;color:#0c5c4a;border-radius:8px;padding:5px 14px;font-weight:800}
+.nav button,.nav a{border:1px solid var(--subject);background:#fff;color:var(--subject-dark);border-radius:8px;padding:9px 14px;font-weight:800;cursor:pointer;text-decoration:none;font-family:Rubik,Assistant,sans-serif}
+.nav .primary{background:var(--subject-dark);color:#fff}
+.userchip{background:var(--subject-soft);color:var(--subject-dark);border-radius:8px;padding:8px 12px;font-weight:800;max-width:100%;overflow-wrap:anywhere}
+.chip{display:inline-block;background:var(--subject-soft);color:var(--subject-dark);border-radius:8px;padding:5px 14px;font-weight:800}
 h1{font-size:clamp(2.4rem,8vw,4.4rem);line-height:1.05;margin:.25em 0;color:#123d2e;font-weight:900}
 @media(min-width:900px){h1.oneline{white-space:nowrap}}
 .sub{font-size:1.25rem;color:#4a6353}
 .hero{background:linear-gradient(180deg,#e7f2df,#cfe6d2);border-radius:10px;padding:28px;text-align:center;margin:22px 0}
 .fox{font-size:6rem;line-height:1.1}
-.card{background:#fff;border:1px solid #dce8d8;border-radius:10px;padding:24px;margin:16px 0;box-shadow:0 2px 10px #17301f10}
-.authcard{max-width:560px}
-.btn{display:block;width:100%;background:#0c5c4a;color:#fff;border:0;border-radius:8px;padding:17px;font-size:1.2rem;font-weight:900;cursor:pointer;margin-top:16px;text-align:center;text-decoration:none;font-family:Rubik,Assistant,sans-serif}
-.btn.light{background:#eef6ee;color:#0c5c4a;border:1px solid #bcd8c2}
+.card{background:#fff;border:1px solid var(--subject-border);border-radius:10px;padding:24px;margin:16px 0;box-shadow:0 2px 10px #17301f10}
+.authcard{max-width:560px}.guestcard{border-top:4px solid var(--subject);box-shadow:0 4px 18px color-mix(in srgb,var(--subject) 12%,transparent)}
+.btn{display:block;width:100%;background:var(--subject-dark);color:#fff;border:0;border-radius:8px;padding:17px;font-size:1.2rem;font-weight:900;cursor:pointer;margin-top:16px;text-align:center;text-decoration:none;font-family:Rubik,Assistant,sans-serif}
+.btn.light{background:#eef6ee;color:var(--subject-dark);border:1px solid var(--subject-border)}
 .btn[disabled]{opacity:.6;cursor:wait}
 label{display:block;font-weight:800;margin:14px 0 6px}
-input,select{width:100%;padding:15px;border:1px solid #cbdccf;border-radius:8px;font:inherit;background:#fff}
+#guestForm{accent-color:var(--subject)}#guestForm label{color:var(--subject-dark)}input,select{width:100%;padding:15px;border:1px solid var(--subject-border);border-radius:8px;font:inherit;background:#fff;color:inherit;caret-color:var(--subject);accent-color:var(--subject);outline:none}input:focus,select:focus{border-color:var(--subject);outline:3px solid color-mix(in srgb,var(--subject) 28%,transparent);outline-offset:1px;box-shadow:0 0 0 1px var(--subject)}button:focus-visible,a:focus-visible{outline:3px solid var(--subject);outline-offset:2px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px}
 .note{text-align:center;color:#5a7262}
 .msg{display:none;border-radius:8px;padding:12px 14px;margin:14px 0;font-weight:700}
 .msg.err{display:block;background:#ffe9e2;color:#8a3b22;border:1px solid #f0b49b}
-.msg.ok{display:block;background:#e2f0e4;color:#0c5c4a;border:1px solid #bcd8c2}
-.linkbtn{background:none;border:0;color:#0c5c4a;font-weight:800;cursor:pointer;padding:8px 0;font:inherit;text-decoration:underline}
-.segments{display:flex;gap:6px}.segments i{flex:1;height:6px;background:#dce8d8;border-radius:3px}.segments i.on{background:#0c5c4a}
+.msg.ok{display:block;background:var(--subject-soft);color:var(--subject-dark);border:1px solid var(--subject-border)}
+.linkbtn{background:none;border:0;color:var(--subject-dark);font-weight:800;cursor:pointer;padding:8px 0;font:inherit;text-decoration:underline}
+.segments{display:flex;gap:6px}.segments i{flex:1;height:6px;background:#dce8d8;border-radius:3px}.segments i.on{background:var(--subject-dark)}
 footer{text-align:center;padding:22px;opacity:.75}
 @media(max-width:640px){.wrap{padding:14px 10px 48px}.card{padding:18px}}
 </style></head><body>
@@ -48,7 +49,7 @@ footer{text-align:center;padding:22px;opacity:.75}
 <h1 class="oneline">עולם בעלי החיים</h1>
 <p class="sub">מה כל בעלי החיים צריכים כדי לחיות?</p>
 <div class="hero"><div class="fox" aria-hidden="true">🦊</div><p>הסבר קצר, שאלה אחת, ומתקדמים.</p></div>
-<div class="card"><p>הנושא הראשון</p><h2>צורכי קיום</h2><p>הסבר קצר ואז שאלה אחת.</p>
+<div class="card guestcard"><p>הנושא הראשון</p><h2>צורכי קיום</h2><p>הסבר קצר ואז שאלה אחת.</p>
 <form id="guestForm" novalidate><div class="msg" id="guestMsg" role="alert"></div><label for="guestName">שם התלמיד/ה</label><input id="guestName" placeholder="למשל: נועה כהן" autocomplete="name" required><p class="note">כניסת אורח: רק שם, בלי אימייל ובלי סיסמה. השם נשמר במכשיר כדי שהמורה יראה מי למד.</p><button class="btn" type="submit">מתחילים ללמוד ←</button></form>
 <button class="btn light" type="button" onclick="show('lesson')">לכל הנושאים</button></div>
 <p class="note">תלמידים נכנסים כאורח עם שם בלבד. מורה או הורה? <button class="linkbtn" type="button" onclick="show('login')">כניסה לחשבון</button></p>
