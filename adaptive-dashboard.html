@@ -39,7 +39,9 @@ footer{text-align:center;padding:22px;opacity:.75}
 <div class="row" style="margin-top:8px"><input id="email" type="email" placeholder="לדוגמה: admin@example.com" autocomplete="username"><label>סיסמה</label><input id="pass" type="password" placeholder="סיסמת מנהל" autocomplete="current-password"><button onclick="signIn()">התחברות</button><button class="ghost" onclick="signOut()">יציאה</button></div>
 </div></section>
 <section><h2>תמונת מצב</h2><div class="kpis" id="kpis"></div><div id="health" class="note"></div></section>
-<section><h2>📊 סיכום גרפי של הכיתה</h2><p>שמאל: הצלחה בניסיונות ראשונים. ימין: מצב נושאים בכיתה.</p><div class="grid"><div class="card" id="chartSuccess"></div><div class="card" id="chartClass"></div></div></section><section><h2>👧👦 תלמידים</h2><p>כל כרטיס: כמה ניסה, דיוק ראשון, חזק או כדאי לחזק לפי נושא.</p><div class="grid" id="students"></div></section>
+<section><h2>📊 סיכום גרפי של הכיתה</h2><p>שמאל: הצלחה בניסיונות ראשונים. ימין: מצב נושאים בכיתה.</p><div class="grid"><div class="card" id="chartSuccess"></div><div class="card" id="chartClass"></div></div></section><section><h2>💡 תובנות כיתה</h2><p>מסקנות אוטומטיות מהנתונים, רק כשיש מספיק ראיות.</p><div id="insights" class="note"></div><div class="grid"><div class="card" id="chartTopicsBar"></div><div class="card" id="chartSkillsBar"></div></div></section>
+<section><h2>👥 השתתפות והתקדמות בחומר</h2><div id="participation"></div></section>
+<section><h2>👧👦 תלמידים</h2><p>לחצו על תלמיד לפירוט מלא.</p><div id="studentDetail"></div><p>כל כרטיס: כמה ניסה, דיוק ראשון, חזק או כדאי לחזק לפי נושא.</p><div class="grid" id="students"></div></section>
 <section><h2>נושאים ומיומנויות</h2><div class="grid" id="topics"></div></section>
 <section><h2>פעילות אחרונה</h2><div class="scroll"><table><thead><tr><th>מתי</th><th>תלמיד</th><th>נושא / מיומנות</th><th>שאלה</th><th>תוצאה</th><th>ניסיון ראשון</th></tr></thead><tbody id="recent"></tbody></table></div></section>
 <footer>כל הזכויות שמורות ל־BriefPrep</footer></div>
@@ -90,6 +92,7 @@ function render(){
  document.getElementById('chartSuccess').innerHTML=donut('ניסיונות ראשונים: נכון מול טעות',[['נכון',okFirst,'#0c7a63'],['טעות',first.length-okFirst,'#e07a5f']]);
  const topicStatus={strong:0,weak:0,unknown:0,growing:0};Object.values(groupBy(first,r=>r.topic_id)).forEach(a=>topicStatus[statusOf(a.length,a.filter(r=>r.correct).length)[0]]++);
  document.getElementById('chartClass').innerHTML=donut('מצב נושאים בכיתה',[['חזק',topicStatus.strong,'#0c7a63'],['מתקדם',topicStatus.growing,'#7bc8a4'],['כדאי לחזק',topicStatus.weak,'#e07a5f'],['עוד לא יודעים',topicStatus.unknown,'#c9c9c9']]);
+ renderInsights(first,students);
  document.getElementById('students').innerHTML=Object.entries(students).map(([id,arr])=>{
   const f=arr.filter(r=>r.is_first),name=(arr.find(r=>r.student_name)||{}).student_name||'אורח/ת';
   const byTopic=groupBy(f,r=>r.topic_id);
@@ -105,6 +108,38 @@ function render(){
   return '<div class="card '+s[0]+'"><h3>'+esc(TOPIC_LABELS[t]||t)+'</h3><div>'+s[1]+' · '+ok+' מתוך '+a.length+' ראיות ראשונות · '+pct(ok,a.length)+'%</div><div class="bar"><i style="width:'+pct(ok,a.length)+'%"></i></div><div>'+skills+'</div></div>';
  }).join('')||'<p>אין נושאים עדיין.</p>';
  document.getElementById('recent').innerHTML=rows.slice(0,50).map(r=>'<tr><td>'+esc(new Date(r.created_at).toLocaleString('he-IL'))+'</td><td>'+esc(r.student_name||'אורח/ת')+'</td><td>'+esc(TOPIC_LABELS[r.topic_id]||r.topic_id)+'<br><small>'+esc(r.skill_id)+'</small></td><td>'+esc(r.question_id)+'</td><td>'+(r.correct?'✅ נכון':'❌ טעות')+'</td><td>'+(r.is_first?'כן':'לא')+'</td></tr>').join('')||'<tr><td colspan="6">אין פעילות עדיין.</td></tr>';
+}
+
+function agg(arr,key){return Object.entries(groupBy(arr,key)).map(([k,a])=>{const ok=a.filter(r=>r.correct).length;return{k,n:a.length,ok,acc:a.length?ok/a.length:0,st:statusOf(a.length,ok)}})}
+function barChart(title,items,labelFn){const sorted=[...items].sort((a,b)=>a.acc-b.acc);return '<h3>'+esc(title)+'</h3>'+(sorted.map(x=>'<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;gap:8px"><span>'+esc(labelFn(x.k))+'</span><b>'+x.ok+'/'+x.n+' · '+pct(x.ok,x.n)+'%</b></div><div class="bar"><i style="width:'+pct(x.ok,x.n)+'%;background:'+(x.st[0]==='weak'?'#e07a5f':x.st[0]==='strong'?'#0c7a63':'#7bc8a4')+'"></i></div><small>'+x.st[1]+'</small></div>').join('')||'<p>אין נתונים.</p>')}
+function renderInsights(first,students){
+ const topics=agg(first,r=>r.topic_id),skills=agg(first,r=>r.skill_id);
+ document.getElementById('chartTopicsBar').innerHTML=barChart('נושאים: מהחלש לחזק',topics,k=>TOPIC_LABELS[k]||k);
+ document.getElementById('chartSkillsBar').innerHTML=barChart('מיומנויות: מהחלשה לחזקה',skills,k=>k);
+ const weakT=topics.filter(x=>x.st[0]==='weak'),strongT=topics.filter(x=>x.st[0]==='strong'),weakS=skills.filter(x=>x.st[0]==='weak');
+ const totalStudents=Object.keys(students).length;
+ const active7=Object.values(students).filter(a=>Date.now()-Math.max(...a.map(r=>new Date(r.created_at)))<7*864e5).length;
+ const coveredTopics=new Set(first.map(r=>r.topic_id)).size;
+ let ins=[];
+ if(!first.length)ins.push('עדיין אין ראיות. כשתלמידים יענו, התובנות יופיעו כאן.');
+ else{
+  ins.push('השתתפו '+totalStudents+' תלמידים, '+active7+' פעילים בשבוע האחרון, כיסוי '+coveredTopics+' מתוך 7 נושאים.');
+  if(weakT.length)ins.push('כדאי לחזק בכיתה: '+weakT.map(x=>(TOPIC_LABELS[x.k]||x.k)+' ('+pct(x.ok,x.n)+'%, '+x.n+' ראיות)').join(', ')+'.');
+  if(strongT.length)ins.push('הכיתה חזקה ב: '+strongT.map(x=>(TOPIC_LABELS[x.k]||x.k)+' ('+pct(x.ok,x.n)+'%)').join(', ')+'.');
+  if(weakS.length)ins.push('מיומנויות חלשות במיוחד: '+weakS.slice(0,5).map(x=>x.k+' ('+x.ok+'/'+x.n+')').join(', ')+'. מומלץ תרגול ממוקד שם.');
+  const low=topics.filter(x=>x.n<3);if(low.length)ins.push('עוד לא יודעים על: '+low.map(x=>TOPIC_LABELS[x.k]||x.k).join(', ')+' (פחות מ־3 ראיות), לא לסמן כחולשה.');
+  const acc=pct(first.filter(r=>r.correct).length,first.length);ins.push(acc>=80?'דיוק ראשון גבוה ('+acc+'%), אפשר להתקדם לחומר הבא.':acc<60?'דיוק ראשון נמוך ('+acc+'%), כדאי חזרה והסבר לפני התקדמות.':'דיוק ראשון בינוני ('+acc+'%), תרגול ממוקד יעזור.');
+ }
+ document.getElementById('insights').innerHTML=ins.map(x=>'<div>• '+esc(x)+'</div>').join('');
+ const perTopic=Object.keys(TOPIC_LABELS).map(t=>{const a=first.filter(r=>r.topic_id===t);const studs=new Set(a.map(r=>r.student_id)).size;return '<div class="card"><h3>'+esc(TOPIC_LABELS[t])+'</h3><div>'+studs+' תלמידים · '+a.length+' ראיות · דיוק '+pct(a.filter(r=>r.correct).length,a.length)+'%</div><div class="bar"><i style="width:'+(totalStudents?pct(studs,totalStudents):0)+'%"></i></div><small>השתתפות: '+pct(studs,totalStudents)+'% מהתלמידים</small></div>'}).join('');
+ document.getElementById('participation').innerHTML='<div class="grid">'+perTopic+'</div>';
+}
+function showStudent(id){
+ const arr=rows.filter(r=>(r.student_id||'unknown')===id),f=arr.filter(r=>r.is_first);
+ const name=(arr.find(r=>r.student_name)||{}).student_name||'אורח/ת';
+ const topics=agg(f,r=>r.topic_id),skills=agg(f,r=>r.skill_id);
+ document.getElementById('studentDetail').innerHTML='<div class="card"><h3>🔍 '+esc(name)+'</h3><div>ניסיונות '+arr.length+' · ראשונים '+f.length+' · דיוק ראשון '+pct(f.filter(r=>r.correct).length,f.length)+'%</div><div class="grid"><div>'+barChart('נושאים',topics,k=>TOPIC_LABELS[k]||k)+'</div><div>'+barChart('מיומנויות',skills,k=>k)+'</div></div><h4>פעילות אחרונה</h4>'+arr.slice(0,15).map(r=>'<div>'+esc(new Date(r.created_at).toLocaleString('he-IL'))+' · '+esc(TOPIC_LABELS[r.topic_id]||r.topic_id)+' · '+esc(r.skill_id)+' · '+(r.correct?'✅':'❌')+(r.is_first?' · ראשון':'')+'</div>').join('')+'</div>';
+ document.getElementById('studentDetail').scrollIntoView({behavior:'smooth'});
 }
 function demo(){
  const now=Date.now();rows=[];
