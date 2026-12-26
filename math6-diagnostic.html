@@ -17,6 +17,17 @@ button.ghost{background:transparent;color:#fff;border:1px solid #ffffff66}
 .bar{height:14px;background:#ffffff22;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#2fbf9b}
 .row{margin:14px 0}.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 @media(max-width:640px){.opts,.modes{grid-template-columns:1fr}}
+
+.duelHud{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:12px 0}
+.duelHud .side{background:#ffffff14;border-radius:14px;padding:12px;text-align:center}
+.duelHud .side.me{outline:2px solid #2fbf9b}
+.duelHud .big{font-size:1.5rem;font-weight:800}
+.code{font-size:2rem;font-weight:800;letter-spacing:.25em;direction:ltr;text-align:center;background:#ffffff14;border-radius:14px;padding:12px}
+input[type=text]{font:inherit;padding:12px 14px;border-radius:12px;border:1px solid #ffffff55;background:#0f2a22;color:#fff;width:100%}
+.shareRow{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.shareRow>*{flex:1;min-width:140px;text-align:center}
+a.wa{display:inline-block;background:#25d366;color:#06231b;font-weight:800;border-radius:14px;padding:14px 20px;text-decoration:none}
+.prog{height:10px;background:#ffffff22;border-radius:99px;overflow:hidden;margin-top:8px}.prog i{display:block;height:100%;background:#2fbf9b;transition:width .3s}
+@media(max-width:640px){.duelHud{grid-template-columns:1fr 1fr}.duelHud .vs{display:none}}
 footer{text-align:center;opacity:.7;padding:24px}
 h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.2}
 .how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
@@ -43,11 +54,11 @@ h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.2}
 <h2>בחרו מצב משחק</h2>
 <div class="modes">
 <button onclick="startGame()">👤 יחיד, מתחילים</button>
-<button class="ghost" onclick="soon('דו־קרב')">⚔️ דו־קרב חברים, בקרוב</button>
+<button onclick="openDuel()">⚔️ דו־קרב חברים</button>
 <button class="ghost" onclick="soon('חדר כיתה')">🏫 חדר כיתה בקוד, בקרוב</button>
 </div>
 <p id="soon"></p>
-<p>18 שאלות, טיימר, נקודות ורצפים. בסוף: דוח חוזקות וחולשות ותוכנית תרגול אישית.</p>
+<p>יחיד: 18 שאלות אדפטיביות. דו־קרב: 12 שאלות זהות לשני השחקנים, מי שצודק ומהיר מנצח. בסוף: דוח חוזקות וחולשות אישי.</p>
 </div>
 <div class="card" id="game" hidden>
 <div class="hud"><span>שאלה <b id="qn"></b>/18</span><span>⭐ <b id="pts">0</b></span><span>🔥 רצף <b id="streak">0</b></span><span>⏱ <b id="timer">0</b></span><span id="topic"></span><span>רמה <b id="lvl"></b></span></div>
@@ -57,6 +68,39 @@ h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.2}
 <p id="sol" hidden></p><button onclick="next()">השאלה הבאה ←</button></div>
 </div>
 <div class="card" id="report" hidden></div>
+<div class="card" id="duelLobby" hidden>
+<h2>⚔️ דו־קרב חברים</h2>
+<div id="duelSetup"><p id="inviteMsg" style="font-weight:800"></p>
+<p>12 שאלות זהות לשניכם, באותו סדר. עונים כל אחד בקצב שלו, הניקוד של החבר מתעדכן חי. תשובה נכונה ומהירה שווה יותר.</p>
+<p><input type="text" id="duelName" maxlength="20" placeholder="השם שלך במשחק (למשל: ישי)"></p>
+<div class="shareRow"><button onclick="createRoom()">יצירת חדר והזמנת חבר</button></div>
+<p style="text-align:center;opacity:.8">או הצטרפות עם קוד שקיבלתם:</p>
+<div class="shareRow"><input type="text" id="joinCode" maxlength="6" placeholder="קוד חדר" style="text-transform:uppercase;text-align:center;direction:ltr"><button class="ghost" onclick="joinRoom(document.getElementById('joinCode').value)">הצטרפות</button></div>
+</div>
+<div id="duelWait" hidden>
+<p>קוד החדר:</p><div class="code" id="roomCode"></div>
+<div class="shareRow"><button onclick="copyInvite()">📋 העתקת קישור הזמנה</button><a class="wa" id="waShare" target="_blank" rel="noopener">שליחה בוואטסאפ</a></div>
+<p id="duelStatus">מתחברים לחדר…</p>
+<div class="duelHud"><div class="side me"><div id="meName">אתה</div><div class="big" id="meReady">ממתין</div></div><div class="vs">נגד</div><div class="side"><div id="oppName">ממתין לחבר…</div><div class="big" id="oppReady">—</div></div></div>
+<div class="shareRow"><button id="readyBtn" onclick="setReady()">✅ אני מוכן</button><button id="startDuelBtn" onclick="hostStart()" hidden disabled>🚀 התחלת הדו־קרב</button></div>
+<p id="copyMsg"></p>
+</div>
+<button class="ghost" onclick="leaveDuel()">יציאה מהדו־קרב</button>
+</div>
+<div class="card" id="duelGame" hidden>
+<div class="duelHud">
+<div class="side me"><div id="dMeName">אתה</div><div class="big">⭐ <span id="dMePts">0</span></div><div>שאלה <span id="dMeQ">1</span>/12 · 🔥 <span id="dMeStreak">0</span></div><div class="prog"><i id="dMeProg" style="width:0%"></i></div></div>
+<div class="vs">⏱<br><b id="dTimer">0</b></div>
+<div class="side"><div id="dOppName">החבר</div><div class="big">⭐ <span id="dOppPts">0</span></div><div>שאלה <span id="dOppQ">—</span>/12</div><div class="prog"><i id="dOppProg" style="width:0%"></i></div></div>
+</div>
+<p id="dTopic" style="text-align:center;opacity:.85"></p>
+<p class="math" id="dQ"></p>
+<div class="opts" id="dOpts"></div>
+<p id="dFb" hidden></p>
+<p id="dNotice"></p>
+</div>
+<div class="card" id="duelReport" hidden></div>
+
 <footer>כל הזכויות שמורות ל־BriefPrep</footer>
 <audio id="narr" preload="none"></audio>
 <button id="stopAudio" hidden onclick="stopAudio()">⏹ עצירת הקריינות</button>
@@ -93,4 +137,128 @@ try{BP.track('test_done','final','final',null,pts,{weak:weak.map(x=>x.t),strong:
 let curAudioBtn=null;
 function stopAudio(){let a=document.getElementById('narr');a.pause();a.currentTime=0;document.getElementById('stopAudio').hidden=true;if(curAudioBtn){curAudioBtn.textContent=curAudioBtn.dataset.label||curAudioBtn.textContent;curAudioBtn=null}}
 function toggleAudio(src,btn){let a=document.getElementById('narr');if(!a.paused&&a.dataset.src===src){stopAudio();return}stopAudio();a.src=src;a.dataset.src=src;curAudioBtn=btn;btn.dataset.label=btn.textContent;btn.textContent='⏹ עצירה';document.getElementById('stopAudio').hidden=false;a.play().catch(()=>{btn.textContent='🔊 הקריינות תתווסף בקרוב';document.getElementById('stopAudio').hidden=true});a.onended=stopAudio}
+
+/* ===== Duel mode: Supabase Realtime broadcast + presence ===== */
+const DUEL_N=12;
+let sb=null,duelCh=null,D=null;
+function duelClient(){if(!sb){if(!window.BP_CONFIG||!window.supabase)throw new Error('no supabase');sb=window.supabase.createClient(BP_CONFIG.supabaseUrl,BP_CONFIG.supabaseAnonKey)}return sb}
+function seedRand(str){let h=2166136261;for(let k=0;k<str.length;k++){h^=str.charCodeAt(k);h=Math.imul(h,16777619)}return function(){h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return(h>>>0)/4294967296}}
+function duelQuestions(code){let rnd=seedRand('duel-'+code),picked=[];order.forEach(t=>{let pool=BANK.filter(x=>x.topic===t).slice();for(let k=pool.length-1;k>0;k--){let j=Math.floor(rnd()*(k+1));[pool[k],pool[j]]=[pool[j],pool[k]]}picked.push(pool[0],pool[1])});for(let k=picked.length-1;k>0;k--){let j=Math.floor(rnd()*(k+1));[picked[k],picked[j]]=[picked[j],picked[k]]}return picked}
+function makeCode(){let c='ABCDEFGHJKMNPQRSTUVWXYZ23456789',out='';for(let k=0;k<6;k++)out+=c[Math.floor(Math.random()*c.length)];return out}
+function myName(){let v=(document.getElementById('duelName').value||'').trim();return v||'שחקן'}
+function openDuel(){document.getElementById('start').hidden=true;document.getElementById('instructions').hidden=true;document.getElementById('duelLobby').hidden=false;window.scrollTo({top:0,behavior:'smooth'})}
+function createRoom(){enterRoom(makeCode(),true)}
+function joinRoom(code){code=(code||'').trim().toUpperCase();if(code.length!==6){alert('קוד חדר הוא 6 תווים');return}enterRoom(code,false)}
+function inviteLink(){return location.origin+location.pathname+'?duel='+D.code}
+function enterRoom(code,isHost){
+  let name=myName();
+  D={code:code,isHost:isHost,pid:'p'+Math.random().toString(36).slice(2,10),name:name,ready:false,oppReady:false,opp:null,started:false,finished:false,oppDone:false,oppPts:0,oppQ:0,idx:0,pts:0,streak:0,correct:0,stats:{},questions:duelQuestions(code),t0:0,sec:0,timerInt:null,oppLeft:false};
+  order.forEach(t=>D.stats[t]={ok:0,total:0});
+  document.getElementById('duelSetup').hidden=true;document.getElementById('duelWait').hidden=false;
+  document.getElementById('roomCode').textContent=code;
+  document.getElementById('meName').textContent=name+(isHost?' (מארח)':'');
+  document.getElementById('waShare').href='https://wa.me/?text='+encodeURIComponent('בוא לדו־קרב מתמטיקה ב-BriefPrep ⚔️ 12 שאלות, מי מנצח? '+inviteLink());
+  document.getElementById('duelStatus').textContent=isHost?'שלחו את הקישור לחבר. כשהוא ייכנס, שניכם לוחצים "אני מוכן" ואז המארח מתחיל.':'מתחברים לחדר '+code+'…';
+  try{history.replaceState(null,'','?duel='+code)}catch(e){}
+  let ch;
+  try{ch=duelClient().channel('briefprep-duel-'+code,{config:{broadcast:{self:false},presence:{key:D.pid}}})}catch(e){document.getElementById('duelStatus').textContent='אין חיבור לשרת המשחק כרגע. נסו שוב בעוד רגע.';return}
+  duelCh=ch;
+  ch.on('presence',{event:'sync'},onPresence);
+  ch.on('presence',{event:'leave'},function(p){if(D&&!D.finished&&p.leftPresences&&p.leftPresences.some(x=>D.opp&&x.pid===D.opp.pid))onOppLeft()});
+  ch.on('broadcast',{event:'ready'},function(m){if(m.payload.pid!==D.pid){D.oppReady=true;renderLobby()}});
+  ch.on('broadcast',{event:'start'},function(m){if(m.payload.pid!==D.pid)beginDuel(m.payload.at)});
+  ch.on('broadcast',{event:'progress'},function(m){if(m.payload.pid!==D.pid){D.oppPts=m.payload.pts;D.oppQ=m.payload.q;renderDuelHud()}});
+  ch.on('broadcast',{event:'done'},function(m){if(m.payload.pid!==D.pid){D.oppDone=true;D.oppPts=m.payload.pts;D.oppQ=DUEL_N;renderDuelHud();maybeFinish()}});
+  ch.subscribe(function(status){if(status==='SUBSCRIBED'){ch.track({pid:D.pid,name:D.name,isHost:D.isHost});
+    if(!isHost)setTimeout(function(){if(D&&!D.opp&&!D.started)document.getElementById('duelStatus').textContent='המארח עדיין לא נראה בחדר. ודאו שהקוד נכון ושהחבר מחכה בחדר עם הדף פתוח.'},6000);
+  }else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){document.getElementById('duelStatus').textContent='החיבור לחדר נכשל. בדקו אינטרנט ונסו שוב.'}});
+}
+function presencePlayers(){if(!duelCh)return[];let st=duelCh.presenceState(),out=[];Object.keys(st).forEach(k=>st[k].forEach(p=>out.push(p)));return out}
+function onPresence(){if(!D)return;let players=presencePlayers();
+  let others=players.filter(p=>p.pid!==D.pid);
+  if(others.length>1&&!D.started){document.getElementById('duelStatus').textContent='החדר כבר מלא (שני שחקנים). בקשו קוד חדש.';leaveDuel(true);return}
+  let opp=others[0]||null;
+  if(opp&&(!D.opp||D.opp.pid!==opp.pid)){D.opp=opp;D.oppReady=false;document.getElementById('duelStatus').textContent='החבר נכנס לחדר 🎉 שניכם לוחצים "אני מוכן"'+(D.isHost?', ואז אתם מתחילים.':', והמארח יתחיל.')}
+  if(!opp&&D.opp&&!D.started){D.opp=null;D.oppReady=false;document.getElementById('duelStatus').textContent='החבר יצא מהחדר. אפשר לחכות שיחזור עם אותו קישור, או לצאת.'}
+  renderLobby();
+}
+function renderLobby(){if(!D)return;
+  document.getElementById('meReady').textContent=D.ready?'מוכן ✅':'ממתין';
+  document.getElementById('oppName').textContent=D.opp?D.opp.name:'ממתין לחבר…';
+  document.getElementById('oppReady').textContent=D.opp?(D.oppReady?'מוכן ✅':'ממתין'):'—';
+  let b=document.getElementById('startDuelBtn');b.hidden=!D.isHost;b.disabled=!(D.isHost&&D.opp&&D.ready&&D.oppReady);
+}
+function setReady(){if(!D||D.ready)return;D.ready=true;renderLobby();if(duelCh)duelCh.send({type:'broadcast',event:'ready',payload:{pid:D.pid}})}
+function hostStart(){if(!D||!D.isHost||!D.opp||!D.ready||!D.oppReady)return;let at=Date.now()+3000;duelCh.send({type:'broadcast',event:'start',payload:{pid:D.pid,at:at}});beginDuel(at)}
+function beginDuel(at){if(!D||D.started)return;D.started=true;
+  document.getElementById('duelLobby').hidden=true;document.getElementById('duelGame').hidden=false;
+  document.getElementById('dMeName').textContent=D.name;document.getElementById('dOppName').textContent=D.opp?D.opp.name:'החבר';
+  let wait=Math.max(0,(at||Date.now())-Date.now());
+  document.getElementById('dQ').textContent='מתחילים בעוד '+Math.ceil(wait/1000)+'…';
+  setTimeout(function(){D.sec=0;D.timerInt=setInterval(function(){D.sec++;document.getElementById('dTimer').textContent=D.sec},1000);duelNext()},wait);
+}
+function duelNext(){if(!D)return;if(D.idx>=DUEL_N)return duelDone();
+  let q=D.questions[D.idx];D.cur=q;D.t0=Date.now();
+  document.getElementById('dTopic').textContent=TOPICS[q.topic]+' · רמה '+q.level;
+  document.getElementById('dQ').textContent=q.q;
+  let fb=document.getElementById('dFb');fb.hidden=true;
+  let o=document.getElementById('dOpts');o.innerHTML='';
+  q.opts.forEach(function(x,idx){let b=document.createElement('button');b.textContent=x;b.onclick=function(){duelAnswer(idx)};o.appendChild(b)});
+  renderDuelHud();
+}
+function duelAnswer(idx){if(!D||D.finished)return;let q=D.cur,ok=idx===q.a,dt=(Date.now()-D.t0)/1000;
+  D.stats[q.topic].total++;if(ok){D.stats[q.topic].ok++;D.correct++;D.streak++;D.pts+=100+Math.max(0,50-Math.round(dt*5))+D.streak*10}else D.streak=0;
+  D.idx++;
+  [...document.getElementById('dOpts').children].forEach(function(x,j){x.disabled=true;if(j===q.a)x.classList.add('right');else if(j===idx)x.classList.add('wrong')});
+  let fb=document.getElementById('dFb');fb.hidden=false;fb.textContent=(ok?'🎉 נכון! ':'לא הפעם. ')+q.sol;
+  try{BP.trackAnswer(q.topic,'duel-q'+D.idx,idx,ok,{topic:q.topic,level:q.level,mode:'duel',room:D.code})}catch(e){}
+  if(duelCh)duelCh.send({type:'broadcast',event:'progress',payload:{pid:D.pid,pts:D.pts,q:Math.min(D.idx+1,DUEL_N)}});
+  renderDuelHud();
+  setTimeout(duelNext,1100);
+}
+function renderDuelHud(){if(!D)return;
+  document.getElementById('dMePts').textContent=D.pts;
+  document.getElementById('dMeQ').textContent=Math.min(D.idx+1,DUEL_N);
+  document.getElementById('dMeStreak').textContent=D.streak;
+  document.getElementById('dMeProg').style.width=(D.idx/DUEL_N*100)+'%';
+  document.getElementById('dOppPts').textContent=D.oppPts;
+  document.getElementById('dOppQ').textContent=D.oppQ||'—';
+  document.getElementById('dOppProg').style.width=(Math.max(0,D.oppQ-1)/DUEL_N*100)+'%';
+}
+function duelDone(){if(!D)return;D.myDone=true;renderDuelHud();
+  if(duelCh)duelCh.send({type:'broadcast',event:'done',payload:{pid:D.pid,pts:D.pts,correct:D.correct}});
+  document.getElementById('dQ').textContent='סיימת! 🏁';
+  document.getElementById('dOpts').innerHTML='';
+  document.getElementById('dTopic').textContent=D.oppDone||D.oppLeft?'':'מחכים שהחבר יסיים…';
+  maybeFinish();
+}
+function onOppLeft(){if(!D)return;D.oppLeft=true;
+  if(D.started&&!D.finished){document.getElementById('dNotice').textContent='החבר התנתק. אפשר לסיים את השאלות ולקבל את הדוח, הניצחון שלך.';maybeFinish()}
+}
+function maybeFinish(){if(!D||D.finished||!D.myDone)return;if(!D.oppDone&&!D.oppLeft)return;D.finished=true;clearInterval(D.timerInt);
+  document.getElementById('duelGame').hidden=true;
+  let verdict=D.oppLeft&&!D.oppDone?'🏆 ניצחת, החבר התנתק':(D.pts>D.oppPts?'🏆 ניצחת!':D.pts<D.oppPts?'החבר ניצח הפעם':'🤝 תיקו!');
+  let rows=order.map(function(t){let st=D.stats[t],p=st.total?Math.round(100*st.ok/st.total):0;return{t:t,p:p,s:st}}).sort((a,b)=>b.p-a.p);
+  let weak=rows.filter(x=>x.s.total&&x.p<70),strong=rows.filter(x=>x.s.total&&x.p>=70);
+  let r=document.getElementById('duelReport');r.hidden=false;
+  r.innerHTML='<h2>'+verdict+'</h2><p><b>'+D.name+': '+D.pts+' נקודות</b> ('+D.correct+'/'+DUEL_N+' נכונות, '+D.sec+' שניות) · <b>'+(D.opp?D.opp.name:'החבר')+': '+D.oppPts+' נקודות</b></p>'+
+  '<h3>הדוח האישי שלך</h3>'+
+  rows.filter(x=>x.s.total).map(x=>'<div class="row"><b>'+TOPICS[x.t]+'</b> '+x.s.ok+'/'+x.s.total+' ('+x.p+'%)<div class="bar"><i style="width:'+x.p+'%"></i></div></div>').join('')+
+  '<h3>💪 חוזקות</h3><p>'+(strong.map(x=>TOPICS[x.t]).join(', ')||'עוד בונים אותן')+'</p>'+
+  '<h3>🎯 להתחזק ב</h3><p>'+(weak.length?weak.map(x=>TOPICS[x.t]).join(', ')+'. שלוש שאלות ביום מכל נושא, ואז דו־קרב חוזר.':'כל הנושאים חזקים. אתגרו חבר נוסף.')+'</p>'+
+  '<p><a style="color:#2fbf9b;font-weight:800" href="math6-practice.html">לתרגול מלא במתמטיקה כיתה ו׳ ←</a></p>'+
+  '<div class="shareRow"><button onclick="location.href=location.pathname">דו־קרב חדש</button><button class="ghost" onclick="location.reload()">למסך הראשי</button></div>';
+  try{BP.track('duel_done','final','final',null,D.pts,{room:D.code,oppPts:D.oppPts,won:D.pts>D.oppPts||(D.oppLeft&&!D.oppDone),weak:weak.map(x=>x.t),strong:strong.map(x=>x.t)})}catch(e){}
+}
+function copyInvite(){let link=inviteLink(),msg=document.getElementById('copyMsg');
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(function(){msg.textContent='הקישור הועתק: '+link},function(){msg.textContent=link})}else msg.textContent=link;
+}
+function leaveDuel(keepMsg){if(duelCh){try{duelCh.untrack()}catch(e){}try{sb.removeChannel(duelCh)}catch(e){}duelCh=null}
+  if(D&&D.timerInt)clearInterval(D.timerInt);D=null;
+  document.getElementById('duelLobby').hidden=true;document.getElementById('duelGame').hidden=true;
+  document.getElementById('start').hidden=false;document.getElementById('instructions').hidden=false;
+  try{history.replaceState(null,'',location.pathname)}catch(e){}
+}
+(function(){let code=new URLSearchParams(location.search).get('duel');if(code&&code.trim().length===6){openDuel();document.getElementById('joinCode').value=code.trim().toUpperCase();document.getElementById('inviteMsg').textContent='הוזמנת לדו־קרב ⚔️ כתבו את שמכם ולחצו הצטרפות, הקוד כבר מולא.';document.getElementById('duelName').focus()}})();
+
 </script></body></html>
