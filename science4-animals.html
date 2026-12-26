@@ -8,7 +8,7 @@
 <style>
 :root{--font-body:"Assistant","Heebo","Segoe UI",Arial,sans-serif;--font-display:"Rubik","Assistant","Heebo","Segoe UI",Arial,sans-serif}
 *{box-sizing:border-box}html,body{overflow-x:clip;max-width:100%}img,svg{max-width:100%}body{margin:0;font-family:var(--font-body);font-size:1.06rem;background:linear-gradient(180deg,#fff7e8,#e8f7ef 55%,#e3f2fd);color:#17301f;line-height:1.65}
-h1,h2,h3,button,nav a,.flow span,.card b,.panel b,.lcell,.hab .h,.wheel .hub,.wheel .spoke,#progress .plabel,.identity label,.skillcard b{font-family:var(--font-display)}
+h1,h2,h3,button,nav a,.flow span,.card b,.panel b,.lcell,.hab .h,.wheel .hub,.wheel .spoke,#progress .plabel,.skillcard b{font-family:var(--font-display)}
 h1{font-weight:900;letter-spacing:-.01em}h2,h3{font-weight:800;letter-spacing:-.005em}button{font-weight:700}
 .wrap{width:100%;max-width:980px;margin:auto;padding:18px}header{text-align:center;padding:26px 10px}h1{font-size:2.2rem;margin:.2em;color:#0c5c4a}
 nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}nav a{background:#fff;border:2px solid #0c7a63;color:#0c5c4a;border-radius:8px;padding:8px 14px;text-decoration:none;font-weight:800}
@@ -79,10 +79,7 @@ table.obs tr:nth-child(even) td{background:#f4fbf7}
 #progress .pcount{font-weight:800;color:#3d5a48;font-size:.92rem;white-space:nowrap}
 @media(max-width:640px){.wrap{padding:10px}section{padding:14px}.viz{padding:12px 8px}.teach{padding:14px}.opts{grid-template-columns:1fr}h1{font-size:1.7rem}#progress{padding-inline-end:158px}#progress .pcount{display:none}#progress .plabel{font-size:.92rem}}
 
-.identity{background:#fff;border:2px solid #bfe3d4;border-radius:8px;padding:16px;margin:14px auto;max-width:640px;text-align:start}
-.identity label{font-weight:900;color:#0c5c4a;display:block;margin-bottom:8px}
-.identity .row{display:flex;gap:8px;flex-wrap:wrap}.identity input{flex:1;min-width:min(220px,100%);font:inherit;padding:12px;border:2px solid #bfe3d4;border-radius:8px}
-.identity p{margin:.5em 0 0;color:#3d5a48}.skilltag{display:inline-block;background:#e8f7ef;color:#0c5c4a;border-radius:8px;padding:2px 10px;font-size:.85rem;font-weight:800}
+.skilltag{display:inline-block;background:#e8f7ef;color:#0c5c4a;border-radius:8px;padding:2px 10px;font-size:.85rem;font-weight:800}
 .skillgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:10px;margin:12px 0}
 .skillcard{border:1px solid #bfe3d4;border-radius:8px;padding:12px;background:#f4fbf7;min-width:0;overflow-wrap:break-word}
 .skillcard b{color:#0c5c4a}.skillbar{height:12px;background:#dcefe4;border-radius:8px;overflow:hidden;margin:8px 0}.skillbar i{display:block;height:100%;background:#0c7a63}
@@ -98,9 +95,9 @@ table.obs tr:nth-child(even) td{background:#f4fbf7}
 .pstat span{font-weight:800;color:#3d5a48}
 #weakStrongSummary{background:#fff;border:1px solid #bfe3d4;border-radius:8px;padding:10px 14px;font-weight:700}
 #bannerStatus{display:block;margin-top:6px;font-size:.95rem}
-@media(max-width:640px){.identity .row button{width:100%}.focus-actions button{flex:1 1 100%}}
+@media(max-width:640px){.focus-actions button{flex:1 1 100%}}
 </style></head><body><div id="progress" role="progressbar" aria-label="התקדמות" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="pin"><span class="plabel" id="plabel">התקדמות 0%</span><div class="ptrack"><div class="pfill" id="pfill"></div></div><span class="pcount" id="pcount"></span></div></div><div class="wrap">
-<header><h1>🐾 עולם בעלי החיים</h1><p>מדעים כיתה ד׳. קודם לומדים את החומר בהסבר מלא, אחר כך מתרגלים, ובסוף מבחן מסכם.</p><div class="flow"><span>1. לומדים</span><span>2. מתרגלים</span><span>3. מבחן מסכם</span></div><div class="identity"><label for="studentName">👋 איך קוראים לך? (שם או כינוי)</label><div class="row"><input id="studentName" maxlength="30" autocomplete="off" placeholder="למשל: ג׳ואנה"><button type="button" onclick="saveIdentity()">שמרו אותי</button></div><p id="identityMsg">בלי מייל ובלי טלפון.</p></div><nav id="nav"></nav></header>
+<header><h1>🐾 עולם בעלי החיים</h1><nav id="nav"></nav></header>
 <main id="main"></main>
 <section id="final"><h2>🏆 מבחן מסכם</h2><p>14 שאלות מכל הנושאים. ענו וראו את התוצאה.</p><div id="fq"></div><p id="score" style="font-weight:900;font-size:1.2rem"></p></section>
 <section id="focus"><h2>🎯 תרגול נוסף</h2>
@@ -217,17 +214,13 @@ tech:[
 const LS_ID='bp-science4-identity',LS_ATT='bp-science4-first-attempts',LS_RUN='bp-science4-focus-runs';
 let identity=null;try{identity=JSON.parse(localStorage.getItem(LS_ID)||'null')}catch(e){}
 let firstAttempts={};try{firstAttempts=JSON.parse(localStorage.getItem(LS_ATT)||'{}')}catch(e){}
-function studentKey(){return identity&&identity.id?identity.id:'guest-device'}
-function saveIdentity(){
- const name=document.getElementById('studentName').value.trim();
- if(!name){document.getElementById('identityMsg').textContent='כתבו שם או כינוי ואז לחצו שמרו אותי.';return}
- const isNewIdentity=!(identity&&identity.id);
- identity={name,id:(identity&&identity.id)?identity.id:'s-'+Math.random().toString(36).slice(2,10)};
- if(isNewIdentity){Object.keys(firstAttempts).filter(k=>k.startsWith('guest-device|')).forEach(k=>{const nk=identity.id+'|'+k.slice('guest-device|'.length);if(!firstAttempts[nk])firstAttempts[nk]=firstAttempts[k];delete firstAttempts[k]});localStorage.setItem(LS_ATT,JSON.stringify(firstAttempts))}
- localStorage.setItem(LS_ID,JSON.stringify(identity));
- document.getElementById('identityMsg').textContent='שלום '+name+'!';
- try{BP.track('identity','student','identity',null,null,{student:identity.name,studentId:identity.id,course:'science4-animals'})}catch(e){}
- updateAdaptive();
+ensureGuestIdentity();
+function studentKey(){return ensureGuestIdentity().id}
+function ensureGuestIdentity(){
+ if(!identity||!identity.id){identity={name:null,id:dbStudentId()};Object.keys(firstAttempts).filter(k=>k.startsWith('guest-device|')).forEach(k=>{const nk=identity.id+'|'+k.slice('guest-device|'.length);if(!firstAttempts[nk])firstAttempts[nk]=firstAttempts[k];delete firstAttempts[k]});try{localStorage.setItem(LS_ATT,JSON.stringify(firstAttempts))}catch(e){}}
+ else{identity={name:null,id:identity.id}}
+ try{localStorage.setItem(LS_ID,JSON.stringify(identity))}catch(e){}
+ return identity;
 }
 function skillFor(topic,idx,isFinal){
  if(isFinal){const m=FINAL_MAP[idx];return{topic:m[0],skill:SKILLS[m[0]][m[1]]}}
@@ -257,10 +250,7 @@ function mastery(){
   m.label=m.status==='unknown'?'עוד לא יודעים':(m.status==='weak'?'כדאי לחזק':(m.status==='strong'?'חזק':'מתקדם'));});
  return out;
 }
-function updateAdaptive(){
- if(identity){const inp=document.getElementById('studentName');if(inp&&!inp.value)inp.value=identity.name;
-  const msg=document.getElementById('identityMsg');if(msg)msg.textContent='שלום '+identity.name+'!'}
-}
+function updateAdaptive(){ensureGuestIdentity()}
 function seededShuffle(arr,seed){
  const a=arr.slice();let x=seed||1;
  for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor((x/233280)*(i+1));[a[i],a[j]]=[a[j],a[i]]}
