@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff7e8"><title>BriefPrep - מתמטיקה כיתה ו׳</title><link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Rubik:wght@500;700;800;900&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box}body{margin:0;font-family:Assistant,Arial,sans-serif;background:#fff7e8;color:#1d2440;line-height:1.6}h1,h2,button,.logo{font-family:Rubik,Assistant,sans-serif}
+.switcher{position:sticky;top:0;background:#fffdf7;border-bottom:1px solid #e3d9c2;padding:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;z-index:9}.switcher button{border:1px solid #4f46e5;background:#fff;color:#3730a3;border-radius:8px;padding:9px 14px;font-weight:800;cursor:pointer}.switcher button.active{background:#3730a3;color:#fff}
+.wrap{max-width:980px;margin:auto;padding:22px 16px 60px}.screen{display:none}.screen.active{display:block}.top{display:flex;justify-content:space-between;align-items:center;padding:8px 0 18px}.logo{font-size:1.5rem;font-weight:900}
+.subject-icon{background:#3730a3;color:#fff;border-radius:10px;padding:8px 13px}
+.chip{display:inline-block;background:#e0e7ff;color:#3730a3;border-radius:999px;padding:5px 14px;font-weight:800}
+h1{font-size:clamp(2.4rem,8vw,4.4rem);line-height:1.05;margin:.25em 0;color:#1e1b4b}.sub{font-size:1.25rem;color:#525b7a}
+.hero{background:linear-gradient(180deg,#e0e7ff,#c7d2fe);border-radius:10px;padding:28px;text-align:center;margin:22px 0}.symbols{font-size:clamp(2.4rem,9vw,4.6rem);font-family:Rubik;font-weight:900;color:#3730a3;direction:ltr}
+.card{background:#fff;border:1px solid #dde3f5;border-radius:10px;padding:24px;margin:16px 0}
+.btn{display:block;width:100%;background:#3730a3;color:#fff;border:0;border-radius:8px;padding:17px;font-size:1.2rem;font-weight:900;cursor:pointer;margin-top:16px}.btn.light{background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.topic{cursor:pointer}
+.segments{display:flex;gap:6px;margin:14px 0}.segments i{flex:1;height:6px;background:#dde3f5;border-radius:3px}.segments i.on{background:#3730a3}
+.math{direction:ltr;font-family:Rubik;font-weight:800}
+.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 .15em}.frac span:first-child{border-bottom:3px solid currentColor;padding:0 .35em}
+.pie{width:170px;height:170px;border-radius:50%;margin:18px auto;background:conic-gradient(#4f46e5 0 25%,#e0e7ff 25% 100%);border:6px solid #fff;box-shadow:0 4px 18px #0002}
+.bars{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;max-width:520px;margin:18px auto}.bars i{height:54px;background:#e0e7ff;border-radius:6px}.bars i.on{background:#f59e0b}
+.answers{display:grid;gap:12px}.answers button{text-align:right;background:#fff;border:2px solid #c7d2fe;border-radius:8px;padding:16px;font-size:1.15rem;font-weight:800;cursor:pointer;min-height:60px}.answers button.correct{background:#dcfce7;border-color:#16a34a}.answers button.wrong{background:#ffe4e6;border-color:#e11d48}
+.feedback{display:none;border-radius:8px;padding:16px;margin-top:14px;font-weight:700}.feedback.show{display:block}.feedback.good{background:#dcfce7}.feedback.bad{background:#ffe4e6}
+.note{text-align:center;color:#5b6485}.scratch{width:100%;height:150px;border:2px dashed #a5b4fc;border-radius:8px;background:#fff;touch-action:none}
+.subjects{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.subjects span{border-radius:8px;padding:8px 12px;font-weight:800;color:#fff}
+@media(max-width:560px){.wrap{padding:16px 12px 44px}.card{padding:18px}}
+</style></head><body>
+<nav class="switcher"><button class="active" data-screen="home">בית</button><button data-screen="lesson">שיעור</button><button data-screen="question">שאלה</button></nav>
+<main class="wrap">
+<section class="screen active" id="home">
+<div class="top"><div class="logo"><span class="subject-icon">÷</span> BriefPrep</div><span>כניסה לחשבון</span></div>
+<span class="chip">● מתמטיקה · כיתה ו׳</span>
+<h1>שברים<br>ואחוזים</h1><p class="sub">איך חלק קטן מספר סיפור שלם?</p>
+<div class="hero"><div class="symbols">½ &nbsp; 25% &nbsp; ¾</div><p>הסבר קצר, שאלה אחת, ומתקדמים.</p></div>
+<div class="card"><p>הנושא הראשון</p><h2>מהו אחוז?</h2><p>אחוז הוא חלק מתוך מאה. הסבר קצר ואז שאלה אחת.</p><button class="btn" onclick="show('lesson')">מתחילים ללמוד ←</button></div>
+<div class="grid">
+<div class="card topic" onclick="show('lesson')"><span class="chip">נושא 1</span><h2>אחוז מתוך כמות</h2><p>כמה הם 20% מתוך 150?</p></div>
+<div class="card topic"><span class="chip">נושא 2</span><h2>שבר לאחוז</h2><p><span class="math">1/4 = 25%</span></p></div>
+<div class="card topic"><span class="chip">נושא 3</span><h2>הנחות ומחירים</h2><p>מחיר אחרי הנחה, בלי להתבלבל.</p></div>
+</div>
+<h2>אותו עיצוב, אייקון וצבע לכל מקצוע</h2>
+<div class="subjects"><span style="background:#0c5c4a">🐾 מדעים</span><span style="background:#3730a3">÷ מתמטיקה</span><span style="background:#92400e">📜 תנך</span><span style="background:#be185d">Aa אנגלית</span></div>
+<p class="note">אפשר להתחיל בלי חשבון ובלי שם</p></section>
+
+<section class="screen" id="lesson">
+<div class="top"><span>→ כל הנושאים</span><span>נושא 1 מתוך 6</span></div>
+<div class="segments"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+<h1>מהו אחוז?</h1><p class="sub">אחוז הוא חלק מתוך מאה חלקים שווים.</p>
+<div class="card"><div class="pie"></div><p style="text-align:center;font-size:1.3rem"><span class="math">25%</span> מהעיגול צבוע, וזה בדיוק <span class="frac"><span>1</span><span>4</span></span></p></div>
+<h2>עשרה חלקים, שלושה צבועים</h2>
+<div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p style="text-align:center">3 מתוך 10 הם <b class="math">30%</b></p>
+<div class="grid"><button class="btn light" onclick="alert('מוקאפ: כאן תתנגן הקריינות')">▶ האזנה להסבר</button><button class="btn light" onclick="document.getElementById('readmore').style.display='block'">קריאת ההסבר ⌄</button></div>
+<div class="card" id="readmore" style="display:none"><p>כדי למצוא אחוז מתוך כמות, מחלקים ב־100 ומכפילים באחוז. למשל <span class="math">20%</span> מתוך <span class="math">150</span>: <span class="math">150 ÷ 100 = 1.5</span>, ואז <span class="math">1.5 × 20 = 30</span>.</p></div>
+<button class="btn" onclick="show('question')">לשאלה הראשונה ←</button><p class="note">זו שאלה לתרגול, לא למבחן.</p></section>
+
+<section class="screen" id="question">
+<div class="top"><span>→ חזרה להסבר</span><span>שאלה 1 מתוך 4</span></div>
+<div class="segments"><i class="on"></i><i></i><i></i><i></i></div>
+<h1 style="font-size:clamp(1.8rem,6vw,2.8rem)">כמה הם <span class="math">20%</span> מתוך <span class="math">150</span>?</h1>
+<div class="answers"><button onclick="answer(this,false)">15</button><button onclick="answer(this,true)">30</button><button onclick="answer(this,false)">45</button><button onclick="answer(this,false)">120</button></div>
+<div class="feedback" id="feedback"></div>
+<div class="card"><h2>טיוטה לחישוב</h2><canvas class="scratch" id="scratch"></canvas><button class="btn light" onclick="clearScratch()">נקה טיוטה</button></div>
+<button class="btn" onclick="show('home')">סיום וחזרה לבית</button></section>
+</main><footer class="note" style="padding:20px">כל הזכויות שמורות ל־BriefPrep</footer>
+<script>
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.switcher button').forEach(b=>b.classList.toggle('active',b.dataset.screen===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.switcher button').forEach(b=>b.onclick=()=>show(b.dataset.screen));
+function answer(btn,ok){document.querySelectorAll('.answers button').forEach(b=>b.disabled=true);btn.classList.add(ok?'correct':'wrong');const f=document.getElementById('feedback');f.className='feedback show '+(ok?'good':'bad');f.textContent=ok?'נכון. 150 ÷ 100 = 1.5, ו־1.5 × 20 = 30.':'לא בדיוק. חשבו קודם כמה הוא 1% מתוך 150, ואז הכפילו ב־20.'}
+const c=document.getElementById('scratch'),x=c.getContext('2d');let draw=false;
+function pos(e){const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]}
+function fit(){c.width=c.offsetWidth*2;c.height=300;x.lineWidth=5;x.lineCap='round';x.strokeStyle='#3730a3'}
+fit();addEventListener('resize',fit);
+c.addEventListener('pointerdown',e=>{draw=true;const[a,b]=pos(e);x.beginPath();x.moveTo(a,b)});
+c.addEventListener('pointermove',e=>{if(!draw)return;const[a,b]=pos(e);x.lineTo(a,b);x.stroke()});
+addEventListener('pointerup',()=>draw=false);
+function clearScratch(){x.clearRect(0,0,c.width,c.height)}
+</script></body></html>
