@@ -1,0 +1,236 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff7e8">
+<title>BriefPrep: BriefStyle, משחק ניהול חנות ומתמטיקה כיתה ו׳</title>
+<meta name="description" content="מנהלים חנות אופנה, מחשבים הנחות ותקציב, משדרגים את החנות ומקבלים דוח מתמטיקה אישי">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="bp-config.js"></script><script src="bp-platform.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Heebo,Arial,sans-serif;color:#17352c;background:linear-gradient(160deg,#fff7e8,#e7f6ef 55%,#e3f1fb);min-height:100vh}
+.wrap{max-width:1100px;margin:auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:1.7rem;font-weight:900;color:#0c7a63}.logo small{display:block;font-size:.85rem;color:#5b7a70;letter-spacing:.12em}
+.worlds{display:flex;gap:8px;flex-wrap:wrap}.worlds span{border-radius:99px;padding:9px 14px;font-weight:800;border:2px solid #bfe3d6;background:#fff}
+.worlds .on{background:#0c7a63;color:#fff;border-color:#0c7a63}.worlds .soon{opacity:.55}
+.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start;margin-top:14px}
+.card{background:#fff;border:2px solid #d8eee4;border-radius:24px;padding:20px;box-shadow:0 8px 24px #0c7a6314;margin-bottom:16px}
+.shop{position:sticky;top:12px}
+h1{font-size:1.55rem;margin:.2em 0}h2{margin:.2em 0 .6em}
+.shelf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.prod{background:#fffaf0;border:2px dashed #f0d9a8;border-radius:18px;padding:14px;text-align:center;position:relative}
+.prod .emo{font-size:2.6rem;line-height:1.2}.prod b{display:block;font-size:1.1rem}
+.sale{position:absolute;top:10px;inset-inline-start:10px;background:#e4572e;color:#fff;font-weight:900;border-radius:8px;padding:2px 8px;transform:rotate(-6deg);direction:ltr}
+.stock{font-weight:800;color:#0c7a63}.empty{opacity:.45;filter:grayscale(.7)}
+.register{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.register span{background:#e7f6ef;border-radius:99px;padding:9px 14px;font-weight:800}
+.upgrade-zone{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.zone{border:2px dashed #c9d8e8;border-radius:18px;padding:14px;text-align:center;color:#7a93a8;background:#f4f9fd}
+.zone.built{border-style:solid;border-color:#0c7a63;color:#17352c;background:#e7f6ef;font-weight:800}
+.customer{display:flex;gap:12px;align-items:flex-start}.customer .face{font-size:2.4rem}
+.budget{background:#fff3d6;border-radius:14px;padding:10px 14px;font-weight:800}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:16px;padding:14px 18px;background:#0c7a63;color:#fff;font-weight:900;min-height:52px}
+button.ghost{background:#fff;color:#17352c;border:2px solid #bfe3d6}
+button.sel{background:#ffb703;color:#3d2c00;border:2px solid #e09f00}
+input[type=number]{font:inherit;font-size:1.3rem;font-weight:800;width:150px;padding:12px;border:2px solid #bfe3d6;border-radius:14px;direction:ltr;text-align:center}
+.calc{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.fb{border-radius:16px;padding:14px;margin-top:14px;font-weight:700}
+.fb.ok{background:#dff5e9;border:2px solid #2fbf9b}.fb.bad{background:#ffe9e2;border:2px solid #f08a76}
+.math{direction:ltr;unicode-bidi:isolate;font-weight:800}
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.modes div{background:#f4f9fd;border-radius:16px;padding:14px;text-align:center;font-weight:800}
+.modes .soon{opacity:.55}
+.beforeafter{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ba{background:#fffaf0;border-radius:18px;padding:16px}
+footer{text-align:center;opacity:.75;padding:24px}
+:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.shop{position:static}.modes{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.opts{grid-template-columns:1fr}.beforeafter{grid-template-columns:1fr}.customer .face{font-size:2rem}input[type=number]{width:130px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body><div class="wrap">
+<header>
+<div class="logo">BriefPrep<small>BRIEFSTYLE · חנות אופנה</small></div>
+<nav class="worlds" aria-label="עולמות">
+<span class="on">👕 BriefStyle</span>
+<span class="soon">🧁 BriefShake · בקרוב</span>
+<span class="soon">🚚 BriefDelivery · בקרוב</span>
+</nav>
+</header>
+<div class="layout">
+<section class="card shop" aria-label="החנות שלך">
+<h1>🏪 החנות שלך</h1>
+<div class="shelf" id="shelf"></div>
+<div class="upgrade-zone">
+<div class="zone" id="zone-shelf">🗄️ מדף נוסף<br><small>עוד לא נבנה</small></div>
+<div class="zone" id="zone-pickup">📦 עמדת איסוף עצמי<br><small>עוד לא נבנתה</small></div>
+</div>
+<div class="register">
+<span>🧾 קופה · יתרת שדרוגים: <b id="balance">0</b> ₪</span>
+<span>✅ הזמנות שנסגרו: <b id="orders">0</b></span>
+<span>💰 רווח מצטבר: <b id="profit">0</b> ₪</span>
+</div>
+<p><small>כל הכסף מדומה. המלאי יורד והרווח נכנס רק כשעסקה נסגרת.</small></p>
+</section>
+<section class="card" id="stage" aria-live="polite"></section>
+</div>
+<section class="card">
+<h2>איך משחקים?</h2>
+<div class="modes">
+<div>👤 סולו<br><small>עובד עכשיו</small></div>
+<div class="soon">🤝 שיתוף פעולה בזוג<br><small>שלב הבא</small></div>
+<div class="soon">⚔️ דו־קרב<br><small>שלב הבא</small></div>
+<div class="soon">🏫 חדר כיתה<br><small>שלב הבא</small></div>
+</div>
+</section>
+<footer>כל הזכויות שמורות ל־BriefPrep</footer>
+</div>
+<script>
+const PRICE={shirt:80,pants:90},COST={shirt:50,pants:55},SHIP=12;
+let S={shirts:2,pants:2,balance:0,orders:0,profit:0,upgrade:null,discount:null,delivery:null,first:{},attempts:{}};
+try{BP.init({courseId:'briefstyle-game',title:'BriefStyle משחק חנות מתמטיקה כיתה ו׳',storageKey:'briefstyle-game-v1',readGuestState:()=>null,hasProgress:s=>false,onReady:()=>{},onLogout:()=>{}})}catch(e){}
+const $=id=>document.getElementById(id);
+const fmt=n=>(Math.round(n*100)/100).toString().replace(/\.0+$/,'');
+function renderShop(){
+ const item=(emo,name,price,n)=>'<div class="prod'+(n?'':' empty')+'"><span class="sale">SALE</span><div class="emo">'+emo+'</div><b>'+name+'</b>'+price+' ₪<br><span class="stock">על המדף: '+n+'</span></div>';
+ $('shelf').innerHTML=item('👕','חולצה',PRICE.shirt,S.shirts)+item('👖','מכנסיים',PRICE.pants,S.pants);
+ $('balance').textContent=fmt(S.balance);$('orders').textContent=S.orders;$('profit').textContent=fmt(S.profit);
+ if(S.upgrade==='shelf'){$('zone-shelf').className='zone built';$('zone-shelf').innerHTML='🗄️ מדף נוסף<br><small>נבנה ✓ מלאי מורחב</small>'}
+ if(S.upgrade==='pickup'){$('zone-pickup').className='zone built';$('zone-pickup').innerHTML='📦 עמדת איסוף עצמי<br><small>נבנתה ✓ אפשר לאסוף מהחנות</small>'}
+}
+function record(skill,ok,detail){
+ S.attempts[skill]=(S.attempts[skill]||0)+1;
+ if(!(skill in S.first))S.first[skill]=ok;
+ try{BP.trackAnswer(skill,skill+'-'+S.attempts[skill],detail,ok,{skill:skill,first:S.attempts[skill]===1})}catch(e){}
+}
+function fb(ok,html){return '<div class="fb '+(ok?'ok':'bad')+'">'+html+'</div>'}
+function order1(){
+ S.discount=null;
+ $('stage').innerHTML=
+ '<div class="customer"><div class="face">🧑</div><div><h2>הזמנה ראשונה</h2>'+
+ '<p>הלקוח רוצה <b>חולצה ומכנסיים</b>. בחרו מבצע, חשבו כמה ישלם <b>כולל משלוח</b> ('+SHIP+' ₪), והזינו את החישוב לפני האישור.</p>'+
+ '<p class="budget">🎯 תקציב הלקוח: עד 150 ₪ כולל משלוח</p></div></div>'+
+ '<p>מחיר רגיל: חולצה '+PRICE.shirt+' ₪ + מכנסיים '+PRICE.pants+' ₪</p>'+
+ '<div class="opts" role="group" aria-label="בחירת מבצע">'+
+ [10,15,20].map(d=>'<button class="ghost" data-d="'+d+'" onclick="pickDiscount('+d+',this)">מבצע '+d+'%</button>').join('')+'</div>'+
+ '<div class="calc"><label for="calc1">הלקוח ישלם כולל משלוח:</label>'+
+ '<input type="number" id="calc1" inputmode="decimal" placeholder="₪">'+
+ '<button onclick="confirm1()">אישור עסקה 🧾</button></div><div id="msg"></div>';
+}
+function pickDiscount(d,btn){S.discount=d;document.querySelectorAll('[data-d]').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel')}
+function confirm1(){
+ if(S.discount===null){$('msg').innerHTML=fb(false,'קודם בוחרים מבצע, אחר כך מחשבים.');return}
+ const entered=parseFloat($('calc1').value);
+ if(isNaN(entered)){$('msg').innerHTML=fb(false,'הזינו את החישוב שלכם לפני האישור.');return}
+ const items=(PRICE.shirt+PRICE.pants)*(1-S.discount/100),total=items+SHIP;
+ const calcOk=Math.abs(entered-total)<0.01;
+ record('discount-price',calcOk,S.discount+'%='+entered);
+ if(!calcOk){
+  $('msg').innerHTML=fb(false,'החישוב עוד לא מדויק, וההזמנה נשארת פתוחה. בלי חיוב ובלי הורדת מלאי.')+
+  '<p><button class="ghost" onclick="hint1()">💡 רמז</button> <button class="ghost" onclick="sol1()">פתרון מוסבר</button></p><div id="help"></div>';
+  return;
+ }
+ if(total>150){
+  $('msg').innerHTML=fb(false,'החישוב נכון: <span class="math">'+fmt(items)+' + '+SHIP+' = '+fmt(total)+'</span> ₪. אבל זה מעל התקציב של 150 ₪, אז הלקוח לא יכול לאשר. בחרו מבצע גדול יותר ונסו שוב. המלאי והקופה לא השתנו.');
+  return;
+ }
+ const profit=total-COST.shirt-COST.pants-SHIP;
+ S.shirts--;S.pants--;S.balance+=profit;S.profit+=profit;S.orders++;renderShop();
+ $('stage').innerHTML='<h2>🎉 העסקה נסגרה!</h2>'+
+ fb(true,'הלקוח שילם <b>'+fmt(total)+' ₪</b> ('+fmt(items)+' ₪ פריטים אחרי '+S.discount+'% הנחה + '+SHIP+' ₪ משלוח).<br>הרווח, <b>'+fmt(profit)+' ₪</b>, נכנס ליתרת השדרוגים. החולצה והמכנסיים ירדו מהמדף.')+
+ '<p><button onclick="upgradeStage()">לבחירת שדרוג לחנות ←</button></p>';
+}
+function hint1(){$('help').innerHTML='<p>💡 קודם מחשבים את מחיר הפריטים אחרי ההנחה, ורק בסוף מוסיפים '+SHIP+' ₪ משלוח.</p>'}
+function sol1(){const items=(PRICE.shirt+PRICE.pants)*(1-S.discount/100);
+ $('help').innerHTML='<p>מחיר רגיל: <span class="math">80 + 90 = 170</span>. אחרי '+S.discount+'% הנחה: <span class="math">170 × '+(1-S.discount/100)+' = '+fmt(items)+'</span>. עם משלוח: <span class="math">'+fmt(items)+' + 12 = '+fmt(items+SHIP)+'</span> ₪.</p>'}
+function upgradeStage(){
+ $('stage').innerHTML='<h2>🛠️ משקיעים בחנות?</h2>'+
+ '<p>יש לכם <b>'+fmt(S.balance)+' ₪</b> ביתרת השדרוגים. כל שדרוג עולה 25 ₪ ומשנה מה החנות יכולה לעשות. אפשר גם לשמור את הכסף.</p>'+
+ '<div class="opts" style="grid-template-columns:1fr">'+
+ '<button class="ghost" onclick="chooseUpgrade(\'shelf\')">🗄️ מדף נוסף · 25 ₪<br><small>מוסיף 2 חולצות ו־2 מכנסיים מהמלאי האחורי. פותח הזמנות גדולות.</small></button>'+
+ '<button class="ghost" onclick="chooseUpgrade(\'pickup\')">📦 עמדת איסוף עצמי · 25 ₪<br><small>לקוחות יכולים לאסוף מהחנות בלי דמי משלוח. לא מגדיל מלאי.</small></button>'+
+ '<button class="ghost" onclick="chooseUpgrade(null)">💰 לא משדרגים עכשיו<br><small>ממשיכים להזמנות שמתאימות לחנות הקיימת.</small></button></div>';
+}
+function chooseUpgrade(u){
+ S.upgrade=u;if(u)S.balance-=25;
+ if(u==='shelf'){S.shirts+=2;S.pants+=2}
+ renderShop();
+ if(u==='shelf')orderShelf();else if(u==='pickup')orderPickup();else orderNone();
+}
+function orderShelf(){
+ $('stage').innerHTML='<div class="customer"><div class="face">👩</div><div><h2>הזמנה גדולה</h2>'+
+ '<p>לקוחה רוצה <b>שלושה סטים</b>: 3 חולצות ו־3 מכנסיים, בלי מבצע, עם משלוח אחד של '+SHIP+' ₪. המדף החדש בדיוק בשביל זה.</p>'+
+ '<p class="budget">🎯 תקציב: עד 525 ₪ כולל משלוח</p></div></div>'+
+ '<div class="calc"><label for="calc2">הלקוחה תשלם כולל משלוח:</label>'+
+ '<input type="number" id="calc2" inputmode="decimal" placeholder="₪">'+
+ '<button onclick="confirmShelf()">אישור עסקה 🧾</button></div><div id="msg"></div>';
+}
+function confirmShelf(){
+ const entered=parseFloat($('calc2').value);if(isNaN(entered)){$('msg').innerHTML=fb(false,'הזינו את החישוב לפני האישור.');return}
+ const total=3*(PRICE.shirt+PRICE.pants)+SHIP,ok=Math.abs(entered-total)<0.01;
+ record('multi-item-total',ok,'3sets='+entered);
+ if(!ok){$('msg').innerHTML=fb(false,'עוד לא. סט אחד עולה <span class="math">80 + 90 = 170</span> ₪. כמה עולים שלושה סטים, ועוד משלוח אחד? ההזמנה פתוחה, המלאי לא ירד.');return}
+ const profit=total-3*(COST.shirt+COST.pants)-SHIP;
+ S.shirts-=3;S.pants-=3;S.balance+=profit;S.profit+=profit;S.orders++;renderShop();
+ endScreen('שלושת הסטים ירדו מהמדף המורחב, והלקוחה שילמה '+fmt(total)+' ₪ בתוך התקציב.');
+}
+function orderPickup(){
+ S.delivery=null;
+ $('stage').innerHTML='<div class="customer"><div class="face">🧒</div><div><h2>הזמנה במחיר קבוע</h2>'+
+ '<p>לקוח רוצה <b>חולצה ב־80 ₪</b>, בלי מבצע על ההזמנה הזו. בחרו איך הוא מקבל אותה וחשבו כמה ישלם.</p>'+
+ '<p class="budget">🎯 תקציב: עד 85 ₪</p></div></div>'+
+ '<div class="opts" style="grid-template-columns:1fr 1fr">'+
+ '<button class="ghost" data-del="pickup" onclick="pickDelivery(\'pickup\',this)">📦 איסוף עצמי מהעמדה<br><small>בלי דמי משלוח</small></button>'+
+ '<button class="ghost" data-del="ship" onclick="pickDelivery(\'ship\',this)">🚚 משלוח<br><small>+'+SHIP+' ₪</small></button></div>'+
+ '<div class="calc"><label for="calc2">הלקוח ישלם:</label>'+
+ '<input type="number" id="calc2" inputmode="decimal" placeholder="₪">'+
+ '<button onclick="confirmPickup()">אישור עסקה 🧾</button></div><div id="msg"></div>';
+}
+function pickDelivery(d,btn){S.delivery=d;document.querySelectorAll('[data-del]').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel')}
+function confirmPickup(){
+ if(!S.delivery){$('msg').innerHTML=fb(false,'בחרו איסוף עצמי או משלוח.');return}
+ const entered=parseFloat($('calc2').value);if(isNaN(entered)){$('msg').innerHTML=fb(false,'הזינו את החישוב לפני האישור.');return}
+ const total=PRICE.shirt+(S.delivery==='ship'?SHIP:0),ok=Math.abs(entered-total)<0.01;
+ record('budget-compare',ok,S.delivery+'='+entered);
+ if(!ok){$('msg').innerHTML=fb(false,'בדקו שוב: חולצה 80 ₪'+(S.delivery==='ship'?', ועוד '+SHIP+' ₪ משלוח':' באיסוף עצמי, בלי תוספת')+'.');return}
+ if(total>85){$('msg').innerHTML=fb(false,'החישוב נכון: '+fmt(total)+' ₪, אבל התקציב 85 ₪. עם משלוח העסקה לא עוברת. העמדה שבניתם פותרת את זה, נסו איסוף עצמי.');return}
+ const profit=total-COST.shirt;
+ S.shirts--;S.balance+=profit;S.profit+=profit;S.orders++;renderShop();
+ endScreen('הלקוח אסף את החולצה מהעמדה ושילם '+fmt(total)+' ₪, בתוך התקציב וללא דמי משלוח.');
+}
+function orderNone(){
+ $('stage').innerHTML='<div class="customer"><div class="face">🧑</div><div><h2>הזמנה לחנות הקיימת</h2>'+
+ '<p>לקוח רוצה <b>חולצה אחת</b> עם משלוח של '+SHIP+' ₪, בלי מבצע. חשבו כמה ישלם.</p>'+
+ '<p class="budget">🎯 תקציב: עד 100 ₪ כולל משלוח</p></div></div>'+
+ '<div class="calc"><label for="calc2">הלקוח ישלם כולל משלוח:</label>'+
+ '<input type="number" id="calc2" inputmode="decimal" placeholder="₪">'+
+ '<button onclick="confirmNone()">אישור עסקה 🧾</button></div><div id="msg"></div>';
+}
+function confirmNone(){
+ const entered=parseFloat($('calc2').value);if(isNaN(entered)){$('msg').innerHTML=fb(false,'הזינו את החישוב לפני האישור.');return}
+ const total=PRICE.shirt+SHIP,ok=Math.abs(entered-total)<0.01;
+ record('budget-compare',ok,'shirt+ship='+entered);
+ if(!ok){$('msg').innerHTML=fb(false,'חולצה 80 ₪ ועוד משלוח '+SHIP+' ₪. נסו שוב, ההזמנה פתוחה.');return}
+ const profit=total-COST.shirt-SHIP;
+ S.shirts--;S.balance+=profit;S.profit+=profit;S.orders++;renderShop();
+ endScreen('החולצה ירדה מהמדף והלקוח שילם '+fmt(total)+' ₪ בתוך התקציב, בלי שדרוג.');
+}
+const SKILL_NAMES={'discount-price':'חישוב מחיר אחרי הנחה','multi-item-total':'סכום לכמות ומשלוח','budget-compare':'השוואה לתקציב'};
+function endScreen(note){
+ const skills=Object.keys(S.first);
+ const rows=skills.map(k=>'<li>'+SKILL_NAMES[k]+': '+(S.first[k]?'✅ נכון בניסיון הראשון':'🔁 כדאי לבדוק שוב')+' <small>(בסיס: ניסיון ראשון אחד, '+S.attempts[k]+' ניסיונות סך הכול)</small></li>').join('');
+ const weak=skills.filter(k=>!S.first[k]);
+ $('stage').innerHTML='<h2>🏁 סוף הסיבוב</h2><p>'+note+'</p>'+
+ '<div class="beforeafter">'+
+ '<div class="ba"><h3>החנות בהתחלה</h3><p>👕 2 חולצות · 👖 2 מכנסיים<br>יתרת שדרוגים: 0 ₪<br>בלי שדרוגים</p></div>'+
+ '<div class="ba"><h3>החנות שבניתם</h3><p>👕 '+S.shirts+' חולצות · 👖 '+S.pants+' מכנסיים<br>יתרת שדרוגים: '+fmt(S.balance)+' ₪<br>'+
+ (S.upgrade==='shelf'?'🗄️ מדף נוסף':S.upgrade==='pickup'?'📦 עמדת איסוף עצמי':'בלי שדרוג, הכסף נשמר')+'</p></div></div>'+
+ '<h3>🎮 תוצאת המשחק</h3><p>הזמנות שנסגרו: <b>'+S.orders+'</b> · רווח מצטבר: <b>'+fmt(S.profit)+' ₪</b></p>'+
+ '<h3>🧮 הערכת המתמטיקה</h3><p><small>מבוססת על הניסיון הראשון בכל מיומנות, לפני רמז או תיקון. מהירות לא משפיעה.</small></p><ul>'+rows+'</ul>'+
+ (weak.length?'<p>🎯 לתרגול הבא: <b>'+weak.map(k=>SKILL_NAMES[k]).join(', ')+'</b></p>'
+             :'<p>💪 כל המיומנויות שנבדקו נכונות בניסיון הראשון. מעט ראיות, אז כדאי לבדוק שוב בסיבוב נוסף.</p>')+
+ '<p><a href="math6-practice.html" style="color:#0c7a63;font-weight:900">לתרגול אחוזים והנחות במתמטיקה כיתה ו׳ ←</a></p>'+
+ '<p><button onclick="location.reload()">סיבוב חדש, לבחור שדרוג אחר 🔄</button></p>';
+ try{BP.track('game_done','final','final',null,S.profit,{orders:S.orders,upgrade:S.upgrade,first:S.first})}catch(e){}
+}
+renderShop();order1();
+</script></body></html>
