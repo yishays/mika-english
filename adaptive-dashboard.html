@@ -27,29 +27,21 @@ input{font:inherit;padding:11px 12px;border:2px solid #bfe3d4;border-radius:14px
 .tag.weak{background:#ffe0d6;color:#8a3b22}.tag.strong{background:#c8f2dc;color:#0c5c4a}.tag.unknown{background:#eee;color:#555}
 table{width:100%;border-collapse:collapse}th{background:#0c7a63;color:#fff;padding:9px;text-align:right}td{padding:9px;border-top:1px solid #dcefe4;vertical-align:top}
 .scroll{overflow-x:auto}.note{background:#fff7e8;border-inline-start:5px solid #f0c46b;border-radius:14px;padding:12px 14px;margin:10px 0}
-code{direction:ltr;display:block;text-align:left;background:#17301f;color:#e8f7ef;border-radius:12px;padding:12px;overflow-x:auto;font-size:.85rem;white-space:pre}
 footer{text-align:center;padding:22px;opacity:.75}
 @media(max-width:640px){.wrap{padding:10px}section{padding:14px}h1{font-size:1.6rem}.row>*{flex-basis:100%}}
 </style></head><body><div class="wrap">
-<header><h1>🎯 דשבורד למידה אישית</h1><p>מי ניסה, איפה כל תלמיד עומד, במה חזק ובמה כדאי לחזק. הנתונים מטבלת <b>bp_adaptive_attempts</b> ב־Supabase.</p></header>
+<header><h1>🎯 דשבורד למידה אישית</h1><p>מי ניסה, איפה כל תלמיד עומד, במה חזק ובמה כדאי לחזק.</p></header>
 <section><h2>חיבור</h2>
 <div class="row"><input id="course" value="science4-animals" aria-label="מזהה קורס"><button onclick="loadData()">רענון נתונים</button><button class="ghost" onclick="demo()">הצגת דוגמה</button></div>
 <p id="status">טוען…</p>
 <div id="authBox" class="note" hidden>
-<b>לא רואים נתונים?</b> כנראה ש־RLS חוסם קריאה אנונימית, וזה טוב לפרטיות של ילדים. התחברו עם משתמש Supabase Auth שהרשיתם לו קריאה (ראו SQL למטה).
+<b>כדי לראות נתונים, התחברו כאן.</b> הדשבורד פרטי ומראה נתונים רק למנהל מחובר.
 <div class="row" style="margin-top:8px"><input id="email" type="email" placeholder="אימייל מנהל" autocomplete="username"><input id="pass" type="password" placeholder="סיסמה" autocomplete="current-password"><button onclick="signIn()">התחברות</button><button class="ghost" onclick="signOut()">יציאה</button></div>
 </div></section>
 <section><h2>תמונת מצב</h2><div class="kpis" id="kpis"></div><div id="health" class="note"></div></section>
 <section><h2>תלמידים</h2><div class="grid" id="students"></div></section>
 <section><h2>נושאים ומיומנויות</h2><div class="grid" id="topics"></div></section>
 <section><h2>פעילות אחרונה</h2><div class="scroll"><table><thead><tr><th>מתי</th><th>תלמיד</th><th>נושא / מיומנות</th><th>שאלה</th><th>תוצאה</th><th>ניסיון ראשון</th></tr></thead><tbody id="recent"></tbody></table></div></section>
-<section><h2>הגדרת קריאה ב־Supabase</h2>
-<p>מומלץ: קריאה רק למשתמש מחובר, לא לכל האינטרנט. הריצו ב־SQL Editor, וצרו משתמש מנהל ב־Authentication:</p>
-<code>drop policy if exists "authenticated read adaptive attempts" on public.bp_adaptive_attempts;
-create policy "authenticated read adaptive attempts"
-  on public.bp_adaptive_attempts for select to authenticated using (true);</code>
-<p>מדיניות select ל־anon תחשוף שמות ותוצאות של ילדים לכל מי שיש לו קישור ומפתח ציבורי. לא להשאיר פתוח.</p>
-</section>
 <footer>כל הזכויות שמורות ל־BriefPrep</footer></div>
 <script>
 const TOPIC_LABELS={needs:'🌱 צרכי קיום',life:'❤️ מאפייני חיים',adapt:'🦎 סביבות חיים והתאמה',daynight:'🌞🌙 פעילי יום ולילה',wild:'🦊 בר ומבוית',hood:'🏘️ שכונה ותצפית',tech:'🏡 בתי גידול מלאכותיים'};
@@ -66,11 +58,11 @@ async function loadData(){
   if(error)throw error;
   rows=data||[];
   document.getElementById('authBox').hidden=rows.length>0;
-  st.textContent=rows.length?('נטענו '+rows.length+' ניסיונות · עודכן '+new Date().toLocaleTimeString('he-IL')):'אין עדיין שורות לקורס הזה, או שהקריאה חסומה ב־RLS. אם תלמידים כבר ענו, התחברו למטה או בדקו את מדיניות הקריאה.';
+  st.textContent=rows.length?('נטענו '+rows.length+' ניסיונות · עודכן '+new Date().toLocaleTimeString('he-IL')):'עדיין אין נתונים לקורס הזה. אם תלמידים כבר ענו, התחברו כאן כדי לראות אותם.';
   render();
  }catch(e){
   rows=[];document.getElementById('authBox').hidden=false;
-  st.textContent='שגיאת קריאה: '+(e.message||e)+' · כנראה RLS או חיבור. הנתונים לא נחשפים אנונימית, וזה מכוון.';
+  st.textContent='כדי לראות נתונים, התחברו כאן למטה.';
   render();
  }
 }
@@ -78,7 +70,7 @@ async function signIn(){
  const st=document.getElementById('status');
  try{const {error}=await client().auth.signInWithPassword({email:document.getElementById('email').value.trim(),password:document.getElementById('pass').value});
   if(error)throw error;st.textContent='מחוברים. טוען נתונים…';loadData();
- }catch(e){st.textContent='התחברות נכשלה: '+(e.message||e)}
+ }catch(e){st.textContent='ההתחברות לא הצליחה. בדקו אימייל וסיסמה ונסו שוב.'}
 }
 async function signOut(){try{await client().auth.signOut()}catch(e){}loadData()}
 function groupBy(arr,key){const m={};arr.forEach(r=>{const k=key(r);(m[k]=m[k]||[]).push(r)});return m}
@@ -92,7 +84,7 @@ function render(){
  document.getElementById('kpis').innerHTML=kpis.map(k=>'<div class="kpi"><b>'+esc(k[1])+'</b><span>'+esc(k[0])+'</span></div>').join('');
  document.getElementById('health').innerHTML=rows.length
   ?('✅ המנגנון מקבל נתונים. פעילות אחרונה: <b>'+esc(last.toLocaleString('he-IL'))+'</b> · '+(anon?'יש גם אורחים בלי שם, הם נספרים לפי מזהה מכשיר.':'כל התלמידים מזוהים בשם.'))
-  :'⏳ עדיין אין נתונים להציג. כשתלמיד יענה על שאלה באתר, שורה תופיע כאן. אם כבר ענו ולא מופיע, בדקו RLS והתחברות למעלה.';
+  :'⏳ עדיין אין נתונים להציג. כשתלמיד יענה על שאלה באתר, הנתונים יופיעו כאן. אם כבר ענו, התחברו למעלה.';
  document.getElementById('students').innerHTML=Object.entries(students).map(([id,arr])=>{
   const f=arr.filter(r=>r.is_first),name=(arr.find(r=>r.student_name)||{}).student_name||'אורח/ת';
   const byTopic=groupBy(f,r=>r.topic_id);
