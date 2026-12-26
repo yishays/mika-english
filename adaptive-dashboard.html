@@ -1,0 +1,122 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff7e8"><title>BriefPrep: דשבורד למידה אישית</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="bp-config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Rubik:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{overflow-x:clip;max-width:100%}
+body{margin:0;font-family:"Assistant","Heebo","Segoe UI",Arial,sans-serif;font-size:1.05rem;background:linear-gradient(180deg,#fff7e8,#e8f7ef 55%,#e3f2fd);color:#17301f;line-height:1.6}
+h1,h2,h3,button,.kpi b{font-family:"Rubik","Assistant",sans-serif}
+.wrap{width:100%;max-width:1080px;margin:auto;padding:18px}
+header{text-align:center;padding:22px 10px 6px}h1{font-size:2.1rem;margin:.2em;color:#0c5c4a;font-weight:900}
+section{background:#fff;border:1px solid #bfe3d4;border-radius:24px;padding:20px;margin:16px 0;box-shadow:0 4px 18px #0c7a6318}
+h2{color:#0c5c4a;margin:.2em 0 .6em}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:11px 18px;background:#0c7a63;color:#fff;font-weight:800;min-height:48px}
+button.ghost{background:#e8f7ef;color:#0c5c4a;border:1px solid #0c7a63}
+input{font:inherit;padding:11px 12px;border:2px solid #bfe3d4;border-radius:14px;min-width:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 160px}.row button{flex:0 1 auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}
+.kpi{background:#f4fbf7;border:1px solid #bfe3d4;border-radius:18px;padding:14px;text-align:center}
+.kpi b{display:block;font-size:1.7rem;color:#0c5c4a}.kpi span{color:#3d5a48;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}
+.card{border:1px solid #bfe3d4;border-radius:18px;padding:14px;background:#f4fbf7;min-width:0;overflow-wrap:break-word}
+.card.weak{background:#fff7e8;border-color:#f0c46b}.card.strong{background:#e8f7ef}
+.bar{height:12px;background:#dcefe4;border-radius:99px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:#0c7a63}
+.tag{display:inline-block;border-radius:99px;padding:2px 10px;font-size:.85rem;font-weight:800;background:#e8f7ef;color:#0c5c4a;margin:2px}
+.tag.weak{background:#ffe0d6;color:#8a3b22}.tag.strong{background:#c8f2dc;color:#0c5c4a}.tag.unknown{background:#eee;color:#555}
+table{width:100%;border-collapse:collapse}th{background:#0c7a63;color:#fff;padding:9px;text-align:right}td{padding:9px;border-top:1px solid #dcefe4;vertical-align:top}
+.scroll{overflow-x:auto}.note{background:#fff7e8;border-inline-start:5px solid #f0c46b;border-radius:14px;padding:12px 14px;margin:10px 0}
+code{direction:ltr;display:block;text-align:left;background:#17301f;color:#e8f7ef;border-radius:12px;padding:12px;overflow-x:auto;font-size:.85rem;white-space:pre}
+footer{text-align:center;padding:22px;opacity:.75}
+@media(max-width:640px){.wrap{padding:10px}section{padding:14px}h1{font-size:1.6rem}.row>*{flex-basis:100%}}
+</style></head><body><div class="wrap">
+<header><h1>🎯 דשבורד למידה אישית</h1><p>מי ניסה, איפה כל תלמיד עומד, במה חזק ובמה כדאי לחזק. הנתונים מטבלת <b>bp_adaptive_attempts</b> ב־Supabase.</p></header>
+<section><h2>חיבור</h2>
+<div class="row"><input id="course" value="science4-animals" aria-label="מזהה קורס"><button onclick="loadData()">רענון נתונים</button><button class="ghost" onclick="demo()">הצגת דוגמה</button></div>
+<p id="status">טוען…</p>
+<div id="authBox" class="note" hidden>
+<b>לא רואים נתונים?</b> כנראה ש־RLS חוסם קריאה אנונימית, וזה טוב לפרטיות של ילדים. התחברו עם משתמש Supabase Auth שהרשיתם לו קריאה (ראו SQL למטה).
+<div class="row" style="margin-top:8px"><input id="email" type="email" placeholder="אימייל מנהל" autocomplete="username"><input id="pass" type="password" placeholder="סיסמה" autocomplete="current-password"><button onclick="signIn()">התחברות</button><button class="ghost" onclick="signOut()">יציאה</button></div>
+</div></section>
+<section><h2>תמונת מצב</h2><div class="kpis" id="kpis"></div><div id="health" class="note"></div></section>
+<section><h2>תלמידים</h2><div class="grid" id="students"></div></section>
+<section><h2>נושאים ומיומנויות</h2><div class="grid" id="topics"></div></section>
+<section><h2>פעילות אחרונה</h2><div class="scroll"><table><thead><tr><th>מתי</th><th>תלמיד</th><th>נושא / מיומנות</th><th>שאלה</th><th>תוצאה</th><th>ניסיון ראשון</th></tr></thead><tbody id="recent"></tbody></table></div></section>
+<section><h2>הגדרת קריאה ב־Supabase</h2>
+<p>מומלץ: קריאה רק למשתמש מחובר, לא לכל האינטרנט. הריצו ב־SQL Editor, וצרו משתמש מנהל ב־Authentication:</p>
+<code>drop policy if exists "authenticated read adaptive attempts" on public.bp_adaptive_attempts;
+create policy "authenticated read adaptive attempts"
+  on public.bp_adaptive_attempts for select to authenticated using (true);</code>
+<p>מדיניות select ל־anon תחשוף שמות ותוצאות של ילדים לכל מי שיש לו קישור ומפתח ציבורי. לא להשאיר פתוח.</p>
+</section>
+<footer>כל הזכויות שמורות ל־BriefPrep</footer></div>
+<script>
+const TOPIC_LABELS={needs:'🌱 צרכי קיום',life:'❤️ מאפייני חיים',adapt:'🦎 סביבות חיים והתאמה',daynight:'🌞🌙 פעילי יום ולילה',wild:'🦊 בר ומבוית',hood:'🏘️ שכונה ותצפית',tech:'🏡 בתי גידול מלאכותיים'};
+let sb=null,rows=[];
+function client(){if(sb)return sb;if(!window.BP_CONFIG||!window.supabase)throw new Error('bp-config.js לא נטען');sb=window.supabase.createClient(BP_CONFIG.supabaseUrl,BP_CONFIG.supabaseAnonKey);return sb}
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function pct(a,b){return b?Math.round(100*a/b):0}
+function statusOf(ev,ok){if(ev<3)return['unknown','עוד לא יודעים'];const a=ok/ev;return a<0.6?['weak','כדאי לחזק']:(a>=0.8?['strong','חזק']:['growing','מתקדם'])}
+async function loadData(){
+ const st=document.getElementById('status');st.textContent='טוען מ־Supabase…';
+ try{
+  const course=document.getElementById('course').value.trim();
+  const {data,error}=await client().from('bp_adaptive_attempts').select('*').eq('course_id',course).order('created_at',{ascending:false}).limit(2000);
+  if(error)throw error;
+  rows=data||[];
+  document.getElementById('authBox').hidden=rows.length>0;
+  st.textContent=rows.length?('נטענו '+rows.length+' ניסיונות · עודכן '+new Date().toLocaleTimeString('he-IL')):'אין עדיין שורות לקורס הזה, או שהקריאה חסומה ב־RLS. אם תלמידים כבר ענו, התחברו למטה או בדקו את מדיניות הקריאה.';
+  render();
+ }catch(e){
+  rows=[];document.getElementById('authBox').hidden=false;
+  st.textContent='שגיאת קריאה: '+(e.message||e)+' · כנראה RLS או חיבור. הנתונים לא נחשפים אנונימית, וזה מכוון.';
+  render();
+ }
+}
+async function signIn(){
+ const st=document.getElementById('status');
+ try{const {error}=await client().auth.signInWithPassword({email:document.getElementById('email').value.trim(),password:document.getElementById('pass').value});
+  if(error)throw error;st.textContent='מחוברים. טוען נתונים…';loadData();
+ }catch(e){st.textContent='התחברות נכשלה: '+(e.message||e)}
+}
+async function signOut(){try{await client().auth.signOut()}catch(e){}loadData()}
+function groupBy(arr,key){const m={};arr.forEach(r=>{const k=key(r);(m[k]=m[k]||[]).push(r)});return m}
+function render(){
+ const first=rows.filter(r=>r.is_first);
+ const students=groupBy(rows,r=>r.student_id||'unknown');
+ const named=Object.values(students).filter(a=>a.some(r=>r.student_name)).length;
+ const anon=Object.keys(students).length-named;
+ const last=rows.length?new Date(rows[0].created_at):null;
+ const kpis=[['תלמידים',Object.keys(students).length],['מזוהים בשם',named],['אורחים / אנונימיים',anon],['ניסיונות',rows.length],['ניסיונות ראשונים',first.length],['דיוק ראשון',pct(first.filter(r=>r.correct).length,first.length)+'%']];
+ document.getElementById('kpis').innerHTML=kpis.map(k=>'<div class="kpi"><b>'+esc(k[1])+'</b><span>'+esc(k[0])+'</span></div>').join('');
+ document.getElementById('health').innerHTML=rows.length
+  ?('✅ המנגנון מקבל נתונים. פעילות אחרונה: <b>'+esc(last.toLocaleString('he-IL'))+'</b> · '+(anon?'יש גם אורחים בלי שם, הם נספרים לפי מזהה מכשיר.':'כל התלמידים מזוהים בשם.'))
+  :'⏳ עדיין אין נתונים להציג. כשתלמיד יענה על שאלה באתר, שורה תופיע כאן. אם כבר ענו ולא מופיע, בדקו RLS והתחברות למעלה.';
+ document.getElementById('students').innerHTML=Object.entries(students).map(([id,arr])=>{
+  const f=arr.filter(r=>r.is_first),name=(arr.find(r=>r.student_name)||{}).student_name||'אורח/ת';
+  const byTopic=groupBy(f,r=>r.topic_id);
+  const tags=Object.entries(byTopic).map(([t,a])=>{const ok=a.filter(r=>r.correct).length;const s=statusOf(a.length,ok);return '<span class="tag '+s[0]+'">'+esc(TOPIC_LABELS[t]||t)+': '+s[1]+' ('+ok+'/'+a.length+')</span>'}).join('');
+  const weakSkills=Object.entries(groupBy(f.filter(r=>!r.correct),r=>r.skill_id)).map(([s,a])=>esc(s)+' ×'+a.length).join(', ');
+  const lastA=new Date(Math.max(...arr.map(r=>new Date(r.created_at))));
+  return '<div class="card"><h3>'+esc(name)+'</h3><div>ניסיונות: <b>'+arr.length+'</b> · ראשונים: <b>'+f.length+'</b> · דיוק ראשון: <b>'+pct(f.filter(r=>r.correct).length,f.length)+'%</b></div><div class="bar"><i style="width:'+pct(f.filter(r=>r.correct).length,f.length)+'%"></i></div><div>'+(tags||'עוד אין ראיות')+'</div>'+(weakSkills?'<div>טעויות ראשונות לפי מיומנות: '+weakSkills+'</div>':'')+'<div>פעילות אחרונה: '+esc(lastA.toLocaleString('he-IL'))+'</div><small>'+esc(id)+'</small></div>';
+ }).join('')||'<p>אין תלמידים עדיין.</p>';
+ const byTopic=groupBy(first,r=>r.topic_id);
+ document.getElementById('topics').innerHTML=Object.entries(byTopic).map(([t,a])=>{
+  const ok=a.filter(r=>r.correct).length,s=statusOf(a.length,ok);
+  const skills=Object.entries(groupBy(a,r=>r.skill_id)).map(([sk,sa])=>{const sok=sa.filter(r=>r.correct).length;const ss=statusOf(sa.length,sok);return '<span class="tag '+ss[0]+'">'+esc(sk)+': '+sok+'/'+sa.length+'</span>'}).join('');
+  return '<div class="card '+s[0]+'"><h3>'+esc(TOPIC_LABELS[t]||t)+'</h3><div>'+s[1]+' · '+ok+' מתוך '+a.length+' ראיות ראשונות · '+pct(ok,a.length)+'%</div><div class="bar"><i style="width:'+pct(ok,a.length)+'%"></i></div><div>'+skills+'</div></div>';
+ }).join('')||'<p>אין נושאים עדיין.</p>';
+ document.getElementById('recent').innerHTML=rows.slice(0,50).map(r=>'<tr><td>'+esc(new Date(r.created_at).toLocaleString('he-IL'))+'</td><td>'+esc(r.student_name||'אורח/ת')+'</td><td>'+esc(TOPIC_LABELS[r.topic_id]||r.topic_id)+'<br><small>'+esc(r.skill_id)+'</small></td><td>'+esc(r.question_id)+'</td><td>'+(r.correct?'✅ נכון':'❌ טעות')+'</td><td>'+(r.is_first?'כן':'לא')+'</td></tr>').join('')||'<tr><td colspan="6">אין פעילות עדיין.</td></tr>';
+}
+function demo(){
+ const now=Date.now();rows=[];
+ const mk=(sid,name,topic,skill,ok,i)=>rows.push({student_id:sid,student_name:name,topic_id:topic,skill_id:skill,question_id:'demo-q'+i,correct:ok,is_first:true,created_at:new Date(now-i*600000).toISOString()});
+ mk('s-demo1','דוגמה: נועה','needs','needs-water',true,1);mk('s-demo1','דוגמה: נועה','needs','needs-shelter',true,2);mk('s-demo1','דוגמה: נועה','needs','needs-oxygen',false,3);
+ mk('s-demo1','דוגמה: נועה','adapt','adapt-structural',false,4);mk('s-demo1','דוגמה: נועה','adapt','adapt-behavioral',false,5);mk('s-demo1','דוגמה: נועה','adapt','adapt-chameleon',true,6);
+ mk('guest-demo',null,'life','life-nutrition',true,7);mk('guest-demo',null,'life','life-breathing',true,8);
+ document.getElementById('status').textContent='מצב דוגמה בלבד, לא נתונים אמיתיים.';
+ document.getElementById('authBox').hidden=true;render();
+}
+loadData();
+</script></body></html>
