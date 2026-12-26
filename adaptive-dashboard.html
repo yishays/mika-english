@@ -17,32 +17,42 @@ button.ghost{background:#e8f7ef;color:#0c5c4a;border:1px solid #0c7a63}
 input{font:inherit;padding:11px 12px;border:2px solid #bfe3d4;border-radius:8px;min-width:0}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 160px}.row button{flex:0 1 auto}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}
-.kpi{background:#f4fbf7;border:1px solid #dce8d8;border-radius:8px;padding:14px;text-align:center}
+.kpi{background:#f3f8f0;border:1px solid #dce8d8;border-radius:8px;padding:14px;text-align:center}
 .kpi b{display:block;font-size:1.7rem;color:#0c5c4a}.kpi span{color:#3d5a48;font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}
-.card{border:1px solid #dce8d8;border-radius:8px;padding:14px;background:#f4fbf7;min-width:0;overflow-wrap:break-word}
+.card{border:1px solid #dce8d8;border-radius:10px;padding:18px;background:#fff;min-width:0;overflow-wrap:break-word}
 .card.weak{background:#fff7e8;border-color:#f0c46b}.card.strong{background:#e8f7ef}
-.bar{height:12px;background:#dcefe4;border-radius:99px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:#0c7a63}
-.tag{display:inline-block;border-radius:99px;padding:2px 10px;font-size:.85rem;font-weight:800;background:#e8f7ef;color:#0c5c4a;margin:2px}
+.bar{height:12px;background:#e3eee3;border-radius:6px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:#0c7a63}
+.tag{display:inline-block;border-radius:8px;padding:2px 10px;font-size:.85rem;font-weight:800;background:#e8f7ef;color:#0c5c4a;margin:2px}
 .tag.weak{background:#ffe0d6;color:#8a3b22}.tag.strong{background:#c8f2dc;color:#0c5c4a}.tag.unknown{background:#eee;color:#555}
-table{width:100%;border-collapse:collapse}th{background:#0c7a63;color:#fff;padding:9px;text-align:right}td{padding:9px;border-top:1px solid #dcefe4;vertical-align:top}
+table{width:100%;border-collapse:collapse}th{background:#0c5c4a;color:#fff;padding:9px;text-align:right}td{padding:9px;border-top:1px solid #dcefe4;vertical-align:top}
 .scroll{overflow-x:auto}.note{background:#fff7e8;border-inline-start:5px solid #f0c46b;border-radius:8px;padding:12px 14px;margin:10px 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 0 6px}
+.logo{font-size:1.5rem;font-weight:900;display:flex;align-items:center;gap:10px;color:#123d2e;font-family:"Rubik","Assistant",sans-serif}
+.paw{background:#0c5c4a;color:#fff;border-radius:10px;width:48px;height:48px;flex:0 0 48px;display:inline-flex;align-items:center;justify-content:center;line-height:0}
+.paw svg{display:block;width:28px;height:28px;flex:none}
+.chip{display:inline-block;background:#e2f0e4;color:#0c5c4a;border-radius:8px;padding:5px 14px;font-weight:800}
+.navlink{border:1px solid #0c7a63;background:#fff;color:#0c5c4a;border-radius:8px;padding:9px 14px;font-weight:800;text-decoration:none}
+label{display:block;font-weight:800;margin:12px 0 6px}
+#students .card{cursor:pointer}#students .card:hover{border-color:#0c7a63}
+.stat b{font-size:2rem;color:#0c5c4a}
 footer{text-align:center;padding:22px;opacity:.75}
 @media(max-width:640px){.wrap{padding:10px}section{padding:14px}h1{font-size:1.6rem}.row>*{flex-basis:100%}}
 </style></head><body><div class="wrap">
-<header><h1>🎯 דשבורד למידה אישית</h1><p>מי ניסה, איפה כל תלמיד עומד, במה חזק ובמה כדאי לחזק.</p></header>
-<section><h2>🔐 התחברות מנהל</h2><p>הדשבורד פרטי. התחברו עם המשתמש שיצרתם ב־Supabase כדי לראות נתוני תלמידים.</p>
-<div class="row"><input id="course" value="science4-animals" aria-label="מזהה קורס"><button onclick="loadData()">רענון נתונים</button><button class="ghost" onclick="demo()">הצגת דוגמה</button></div>
+<div class="top"><div class="logo"><span class="paw" role="img" aria-label="BriefPrep"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet"><g fill="#fff"><ellipse cx="12" cy="15.5" rx="4.6" ry="3.6"/><ellipse cx="5.2" cy="10.5" rx="2" ry="2.7" transform="rotate(-18 5.2 10.5)"/><ellipse cx="9" cy="7.2" rx="2.1" ry="2.9" transform="rotate(-6 9 7.2)"/><ellipse cx="15" cy="7.2" rx="2.1" ry="2.9" transform="rotate(6 15 7.2)"/><ellipse cx="18.8" cy="10.5" rx="2" ry="2.7" transform="rotate(18 18.8 10.5)"/></g></svg></span> BriefPrep</div><span class="chip">דשבורד מורה</span><a class="navlink" href="briefprep-mockup-screens.html">כניסה / הכיתה שלי</a></div>
+<header><span class="chip">● מדעים · כיתה ד׳</span><h1>מה קורה בכיתה?</h1><p>השתתפות והתקדמות בחומר, במה הכיתה חזקה או חלשה, ותובנות עם ירידה לרמת התלמיד.</p></header>
+<section><h2>התחברות מורה / הורה</h2><p>הדשבורד פרטי. תלמידים לא צריכים חשבון, נתוני תלמידים נראים רק אחרי התחברות.</p>
+<label for="course">קורס</label><div class="row"><input id="course" value="science4-animals" aria-label="מזהה קורס"><button onclick="loadData()">רענון נתונים</button><button class="ghost" onclick="demo()">הצגת דוגמה</button></div>
 <p id="status">טוען…</p>
 <div id="authBox" class="note">
-<label>אימייל מנהל</label>
-<div class="row" style="margin-top:8px"><input id="email" type="email" placeholder="לדוגמה: admin@example.com" autocomplete="username"><label>סיסמה</label><input id="pass" type="password" placeholder="סיסמת מנהל" autocomplete="current-password"><button onclick="signIn()">התחברות</button><button class="ghost" onclick="signOut()">יציאה</button></div>
+<label for="email">אימייל</label>
+<div class="row" style="margin-top:8px"><input id="email" type="email" placeholder="name@example.com" autocomplete="username"><label for="pass">סיסמה</label><input id="pass" type="password" placeholder="••••••••" autocomplete="current-password"><button onclick="signIn()">התחברות</button><button class="ghost" onclick="signOut()">יציאה</button></div>
 </div></section>
 <section><h2>תמונת מצב</h2><div class="kpis" id="kpis"></div><div id="health" class="note"></div></section>
-<section><h2>📊 סיכום גרפי של הכיתה</h2><p>שמאל: הצלחה בניסיונות ראשונים. ימין: מצב נושאים בכיתה.</p><div class="grid"><div class="card" id="chartSuccess"></div><div class="card" id="chartClass"></div></div></section><section><h2>💡 תובנות כיתה</h2><p>מסקנות אוטומטיות מהנתונים, רק כשיש מספיק ראיות.</p><div id="insights" class="note"></div><div class="grid"><div class="card" id="chartTopicsBar"></div><div class="card" id="chartSkillsBar"></div></div></section>
-<section><h2>👥 השתתפות והתקדמות בחומר</h2><div id="participation"></div></section>
-<section><h2>👧👦 תלמידים</h2><p>לחצו על תלמיד לפירוט מלא.</p><div id="studentDetail"></div><p>כל כרטיס: כמה ניסה, דיוק ראשון, חזק או כדאי לחזק לפי נושא.</p><div class="grid" id="students"></div></section>
-<section><h2>נושאים ומיומנויות</h2><div class="grid" id="topics"></div></section>
+<section><h2>סיכום גרפי של הכיתה</h2><p>שמאל: הצלחה בניסיונות ראשונים. ימין: מצב נושאים בכיתה.</p><div class="grid"><div class="card" id="chartSuccess"></div><div class="card" id="chartClass"></div></div></section><section><h2>תובנות כיתה</h2><p>מסקנות אוטומטיות מהנתונים, רק כשיש מספיק ראיות.</p><div id="insights" class="note"></div><div class="grid"><div class="card" id="chartTopicsBar"></div><div class="card" id="chartSkillsBar"></div></div></section>
+<section><h2>השתתפות והתקדמות בחומר</h2><div id="participation"></div></section>
+<section><h2>תלמידים</h2><p>לחצו על תלמיד לפירוט מלא.</p><div id="studentDetail"></div><p>כל כרטיס: כמה ניסה, דיוק ראשון, חזק או כדאי לחזק לפי נושא.</p><div class="grid" id="students"></div></section>
+<section><h2>חזק וחלש לפי נושא ומיומנות</h2><div class="grid" id="topics"></div></section>
 <section><h2>פעילות אחרונה</h2><div class="scroll"><table><thead><tr><th>מתי</th><th>תלמיד</th><th>נושא / מיומנות</th><th>שאלה</th><th>תוצאה</th><th>ניסיון ראשון</th></tr></thead><tbody id="recent"></tbody></table></div></section>
 <footer>כל הזכויות שמורות ל־BriefPrep</footer></div>
 <script>
@@ -74,7 +84,7 @@ async function signIn(){
   if(error)throw error;st.textContent='מחוברים. טוען נתונים…';loadData();
  }catch(e){st.textContent='ההתחברות לא הצליחה. בדקו אימייל וסיסמה ונסו שוב.'}
 }
-async function signOut(){try{await client().auth.signOut()}catch(e){}loadData()}
+async function signOut(){try{await client().auth.signOut()}catch(e){}document.getElementById('status').textContent='יצאתם. כדי לראות נתונים, התחברו שוב.';rows=[];render()}
 function groupBy(arr,key){const m={};arr.forEach(r=>{const k=key(r);(m[k]=m[k]||[]).push(r)});return m}
 function donut(title,parts){const total=parts.reduce((a,p)=>a+p[1],0);let acc=0;const stops=parts.map(p=>{const a=total?acc/total*360:0;acc+=p[1];const b=total?acc/total*360:0;return p[2]+' '+a+'deg '+b+'deg'}).join(',');const legend=parts.map(p=>'<div><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:'+p[2]+'"></span> '+esc(p[0])+': <b>'+p[1]+'</b> ('+pct(p[1],total)+'%)</div>').join('');return '<h3>'+esc(title)+'</h3><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div role="img" aria-label="'+esc(title)+'" style="width:150px;height:150px;border-radius:50%;background:conic-gradient('+(total?stops:'#eee 0deg 360deg')+');display:grid;place-items:center"><div style="width:88px;height:88px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:900;font-size:1.3rem">'+total+'</div></div><div>'+legend+'</div></div>'}
 function render(){
@@ -150,5 +160,5 @@ function demo(){
  document.getElementById('status').textContent='מצב דוגמה בלבד, לא נתונים אמיתיים.';
  render();
 }
-loadData();
+(async()=>{try{const {data}=await client().auth.getSession();if(data&&data.session)document.getElementById('status').textContent='מחוברים כ־'+(data.session.user.email||'')+'. טוען נתונים…'}catch(e){}loadData()})();
 </script></body></html>
