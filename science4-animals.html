@@ -53,6 +53,13 @@ table.obs tr:nth-child(even) td{background:#f4fbf7}
 .hab small{display:block;color:#3d5a48;font-weight:600}
 .teach{background:#f4fbf7;border:1px solid #bfe3d4;border-radius:18px;padding:18px;margin:14px 0}
 .teach h3{color:#0c5c4a;margin:.1em 0 .5em}.teach p{margin:.6em 0;font-size:1.05rem}
+.teach-body{position:relative;overflow:hidden;max-height:7.4em;transition:max-height .35s ease}
+.teach-body::after{content:"";position:absolute;inset-inline:0;bottom:0;height:2.6em;background:linear-gradient(transparent,#f4fbf7);pointer-events:none}
+.teach.expanded .teach-body{max-height:80em}
+.teach.expanded .teach-body::after{display:none}
+.teach-toggle{width:100%;margin-top:10px;min-height:48px}
+.teach-toggle:focus-visible{outline:3px solid #0c7a63;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.teach-body{transition:none}}
 .example{background:#fff7e8;border-inline-start:5px solid #f0c46b;border-radius:12px;padding:12px 14px;margin:12px 0}
 .terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:10px;margin-top:10px}
 .term{background:#fff;border:1px solid #bfe3d4;border-radius:14px;padding:10px 12px}.term b{color:#0c5c4a;display:block}
@@ -108,6 +115,12 @@ async function toggleAudio(i,btn){
  }catch(e){
   if(token===audioToken){stopAudio();btn.textContent='לא ניתן לנגן כרגע'}
  }
+}
+function toggleTeach(btn){
+ const box=btn.closest('.teach');
+ const open=box.classList.toggle('expanded');
+ btn.setAttribute('aria-expanded',String(open));
+ btn.textContent=open?'הציגו פחות ▲':'קראו עוד ▼';
 }
 function qhtml(q,topic,idx,final){
  return `<div class="q"><p><b>${idx+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,i)=>`<button onclick="answer(this,'${topic}',${idx},${i},${q[2]},${final?1:0})">${o}</button>`).join('')}</div>
@@ -173,10 +186,10 @@ document.getElementById('nav').innerHTML=TOPICS.map(t=>`<a href="#${t.id}">${t.t
 document.getElementById('main').innerHTML=TOPICS.map((t,i)=>`<section id="${t.id}">
  <div class="head"><div><h2>${t.title}</h2><p>${t.sub}</p></div>
  <button class="ghost" onclick="toggleAudio(${i},this)">🎧 הקשיבו להסבר המלא</button></div>
- <div class="teach"><h3>📖 לומדים את החומר</h3>${TEACH[t.id].paras.map(p=>`<p>${p}</p>`).join('')}
+ <div class="teach"><h3>📖 לומדים את החומר</h3><div class="teach-body" id="teach-${t.id}">${TEACH[t.id].paras.map(p=>`<p>${p}</p>`).join('')}
  <div class="example"><b>דוגמה:</b> ${TEACH[t.id].example}</div>
  <h3>🔑 מושגים חשובים</h3><div class="terms">${TEACH[t.id].terms.map(x=>`<div class="term"><b>${x[0]}</b>${x[1]}</div>`).join('')}</div>
- </div>
+ </div><button class="ghost teach-toggle" aria-expanded="false" aria-controls="teach-${t.id}" onclick="toggleTeach(this)">קראו עוד ▼</button></div>
  ${VISUALS[t.id]||''}
  <h3>🃏 סיכום בכרטיסים</h3><div class="carousel">${t.cards.map(c=>`<div class="card"><div class="e">${c[0]}</div><b>${c[1]}</b><p>${c[2]}</p></div>`).join('')}</div>
  <h3>✏️ תרגול</h3>${t.qs.map((q,j)=>qhtml(q,t.id,j,false)).join('')}</section>`).join('');
