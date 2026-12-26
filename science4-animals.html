@@ -91,7 +91,7 @@ table.obs tr:nth-child(even) td{background:#f4fbf7}
 .focus-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 @media(max-width:640px){.identity .row button{width:100%}}
 </style></head><body><div id="progress" role="progressbar" aria-label="התקדמות" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="pin"><span class="plabel" id="plabel">התקדמות 0%</span><div class="ptrack"><div class="pfill" id="pfill"></div></div><span class="pcount" id="pcount"></span></div></div><div class="wrap">
-<header><h1>🐾 עולם בעלי החיים</h1><p>מדעים כיתה ד׳. קודם לומדים את החומר בהסבר מלא, אחר כך מתרגלים, ובסוף מבחן מסכם.</p><div class="flow"><span>1. לומדים</span><span>2. מתרגלים</span><span>3. מבחן מסכם</span></div><div class="identity"><label for="studentName">👋 איך קוראים לך? (שם או כינוי)</label><div class="row"><input id="studentName" maxlength="30" autocomplete="off" placeholder="למשל: ג׳ואנה"><button type="button" onclick="saveIdentity()">שמרו אותי</button></div><p id="identityMsg">השם נשמר במכשיר הזה, כדי שהאתר יזכור במה את/ה חזק/ה ובמה כדאי לחזק. בלי מייל ובלי טלפון.</p></div><nav id="nav"></nav></header>
+<header><h1>🐾 עולם בעלי החיים</h1><p>מדעים כיתה ד׳. קודם לומדים את החומר בהסבר מלא, אחר כך מתרגלים, ובסוף מבחן מסכם.</p><div class="flow"><span>1. לומדים</span><span>2. מתרגלים</span><span>3. מבחן מסכם</span><span>4. תרגול אישי 🎯</span></div><a href="#focus" style="display:block;max-width:640px;margin:14px auto 0;background:#0c7a63;color:#fff;border-radius:18px;padding:14px 18px;text-decoration:none;font-weight:900;font-family:var(--font-display)">🎯 חדש: התרגול האישי שלי<br><span style="font-weight:600;font-size:.95rem">האתר לומד מהתשובות שלך ובונה תרגול לפי מה שכדאי לחזק. אפשר לקפוץ ישר לשם, או ללמוד קודם לפי הסדר.</span></a><div class="identity"><label for="studentName">👋 איך קוראים לך? (שם או כינוי)</label><div class="row"><input id="studentName" maxlength="30" autocomplete="off" placeholder="למשל: ג׳ואנה"><button type="button" onclick="saveIdentity()">שמרו אותי</button></div><p id="identityMsg">השם נשמר במכשיר הזה, כדי שהאתר יזכור במה את/ה חזק/ה ובמה כדאי לחזק. בלי מייל ובלי טלפון.</p></div><nav id="nav"></nav></header>
 <main id="main"></main>
 <section id="final"><h2>🏆 מבחן מסכם</h2><p>14 שאלות מכל הנושאים. ענו וראו את התוצאה.</p><div id="fq"></div><p id="score" style="font-weight:900;font-size:1.2rem"></p></section>
 <section id="focus"><h2>🎯 התרגול האישי שלי</h2><p>האתר לומד מהתשובות הראשונות שלך. אחרי לפחות 3 ראיות בנושא אפשר לדעת אם כדאי לחזק אותו או שהוא כבר חזק. פחות מ־3 ראיות = עוד לא יודעים.</p><div id="skillSummary"></div><div class="focus-actions"><button type="button" onclick="buildFocus()">בנו לי תרגול אישי</button><button type="button" class="ghost" onclick="resetAdaptive()">איפוס ההתקדמות האישית</button></div><div id="focusRecap"></div><div id="focusQs"></div><p id="focusScore" style="font-weight:900"></p></section><footer>כל הזכויות שמורות ל־BriefPrep</footer></div>
@@ -222,6 +222,16 @@ function recordAttempt(qid,topic,skill,ok){
  if(isFirst){firstAttempts[key]={topic,skill:skill[0],ok:!!ok,at:Date.now()};localStorage.setItem(LS_ATT,JSON.stringify(firstAttempts))}
  return isFirst;
 }
+
+let _sb=null;
+function dbStudentId(){if(identity&&identity.id)return identity.id;let d=localStorage.getItem('bp-science4-device');if(!d){d='guest-'+Math.random().toString(36).slice(2,10);localStorage.setItem('bp-science4-device',d)}return d}
+function saveAttemptDb(qid,topic,skill,choice,ok,isFirst){
+ try{
+  if(!window.BP_CONFIG||!window.supabase)return;
+  if(!_sb)_sb=window.supabase.createClient(BP_CONFIG.supabaseUrl,BP_CONFIG.supabaseAnonKey);
+  _sb.from('bp_adaptive_attempts').insert({course_id:'science4-animals',student_id:dbStudentId(),student_name:identity?identity.name:null,question_id:qid,topic_id:topic,skill_id:skill[0],choice:choice,correct:!!ok,is_first:!!isFirst}).then(()=>{},()=>{});
+ }catch(e){}
+}
 function mastery(){
  const out={};TOPICS.forEach(t=>out[t.id]={topic:t,evidence:0,correct:0,missedSkills:{}});
  Object.values(firstAttempts).forEach(a=>{if(!out[a.topic])return;out[a.topic].evidence++;if(a.ok)out[a.topic].correct++;else out[a.topic].missedSkills[a.skill]=(out[a.topic].missedSkills[a.skill]||0)+1});
@@ -283,7 +293,7 @@ function answerFocus(btn,topic,bankIdx,choice,correct){
  [...box.querySelectorAll('.opts button')].forEach((b,i)=>{b.disabled=true;if(i===correct)b.classList.add('right');else if(i===choice)b.classList.add('wrong')});
  box.querySelector('.fb').hidden=false;box.querySelector('.fbt').textContent=ok?'🎉 נכון!':'לא הפעם, וזה בסדר. קראו את ההסבר.';
  const isFirst=recordAttempt('focus-'+topic+'-'+bankIdx,topic,skill,ok);
- try{BP.trackAnswer(topic,'focus-q'+(bankIdx+1),choice,ok,{topic,skill:skill[0],skillLabel:skill[1],first:isFirst,adaptive:true,student:identity?identity.name:null,studentId:studentKey()})}catch(e){}
+ saveAttemptDb('focus-'+topic+'-'+bankIdx,topic,skill,choice,ok,isFirst);try{BP.trackAnswer(topic,'focus-q'+(bankIdx+1),choice,ok,{topic,skill:skill[0],skillLabel:skill[1],first:isFirst,adaptive:true,student:identity?identity.name:null,studentId:studentKey()})}catch(e){}
  focusDone++;if(ok)focusOk++;
  document.getElementById('focusScore').textContent='בתרגול האישי: '+focusDone+' מתוך '+focusTotal+' · נכון: '+focusOk+(focusDone===focusTotal?' · סיימתם! אפשר לבנות סבב חדש עם שאלות אחרות.':'');
  updateAdaptive();updateProgress();
@@ -308,7 +318,7 @@ function answer(btn,topic,idx,choice,correct,isFinal){
  box.querySelector('.fbt').textContent=ok?'🎉 נכון!':'לא הפעם, וזה בסדר. קראו את ההסבר.';
  const sk=skillFor(topic,idx,isFinal);
  const isFirst=recordAttempt((isFinal?'final-':'practice-')+sk.topic+'-'+idx,sk.topic,sk.skill,ok);
- try{BP.trackAnswer(sk.topic,(isFinal?'final-q':'q')+(idx+1),choice,ok,{topic:sk.topic,skill:sk.skill[0],skillLabel:sk.skill[1],first:isFirst,final:!!isFinal,student:identity?identity.name:null,studentId:studentKey()})}catch(e){}
+ saveAttemptDb((isFinal?'final-':'practice-')+sk.topic+'-'+idx,sk.topic,sk.skill,choice,ok,isFirst);try{BP.trackAnswer(sk.topic,(isFinal?'final-q':'q')+(idx+1),choice,ok,{topic:sk.topic,skill:sk.skill[0],skillLabel:sk.skill[1],first:isFirst,final:!!isFinal,student:identity?identity.name:null,studentId:studentKey()})}catch(e){}
  updateAdaptive();
  if(isFinal){finalDone++;if(ok)finalOk++;
   document.getElementById('score').textContent='עניתם על '+finalDone+' מתוך 14 · נכון: '+finalOk;
