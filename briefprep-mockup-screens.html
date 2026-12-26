@@ -75,8 +75,11 @@ footer{text-align:center;padding:22px;opacity:.75}
 <p class="sub">חומר שלכם הופך לאתר לימוד בנייד, עם מעקב.</p>
 <form class="card authcard" id="signupForm" novalidate>
 <div class="msg" id="signupMsg" role="alert"></div>
-<label for="signupName">שם</label>
+<label for="signupName">שם מלא (מורה / הורה)</label>
 <input id="signupName" placeholder="השם שלך" autocomplete="name" required>
+<label for="signupStudentName">שם התלמיד/ה *</label>
+<input id="signupStudentName" name="student_name" placeholder="למשל: נועה כהן" autocomplete="name" required aria-required="true">
+<p class="note" style="text-align:right;margin:6px 0 0">חובה לתיוג התלמיד/ה בדשבורד המורה.</p>
 <label for="signupEmail">אימייל</label>
 <input id="signupEmail" type="email" placeholder="name@example.com" autocomplete="email" required>
 <label for="signupRole">אני</label>
@@ -155,12 +158,15 @@ document.getElementById('loginForm').addEventListener('submit',async e=>{
 });
 document.getElementById('signupForm').addEventListener('submit',async e=>{
  e.preventDefault();msg('signupMsg','');
- const name=document.getElementById('signupName').value.trim(),email=document.getElementById('signupEmail').value.trim(),role=document.getElementById('signupRole').value,password=document.getElementById('signupPass').value;
- if(!name||!email||password.length<6)return msg('signupMsg','צריך שם, אימייל וסיסמה של לפחות 6 תווים.');
+ const name=document.getElementById('signupName').value.trim(),studentName=document.getElementById('signupStudentName').value.trim().replace(/\s+/g,' '),email=document.getElementById('signupEmail').value.trim(),role=document.getElementById('signupRole').value,password=document.getElementById('signupPass').value;
+ if(!studentName){msg('signupMsg','צריך שם תלמיד/ה לתיוג בדשבורד.');document.getElementById('signupStudentName').focus();return}
+ if(!name||!email||password.length<6)return msg('signupMsg','צריך שם, שם תלמיד/ה, אימייל וסיסמה של לפחות 6 תווים.');
  busy('signupBtn',true,'יוצר חשבון…');
  try{
-  const {data,error}=await client().auth.signUp({email,password,options:{data:{full_name:name,role:role},emailRedirectTo:location.origin+location.pathname}});
+  const {data,error}=await client().auth.signUp({email,password,options:{data:{full_name:name,student_name:studentName,role:role},emailRedirectTo:location.origin+location.pathname}});
   if(error)throw error;
+  saveGuestIdentity(studentName);
+  try{localStorage.setItem('bp-student-name-pending',studentName)}catch(e){}
   if(data.session){currentUser=data.user;renderNav();show('home')}
   else msg('signupMsg','החשבון נוצר. שלחנו אימייל לאישור, אחרי האישור אפשר להתחבר כאן.',true);
  }catch(err){msg('signupMsg','ההרשמה לא הצליחה. אולי האימייל כבר רשום, נסו להתחבר.')}
@@ -185,7 +191,7 @@ function saveGuestIdentity(name){
  try{localStorage.setItem(GUEST_KEY,JSON.stringify(identity));localStorage.setItem(SCI_ID_KEY,JSON.stringify(identity));localStorage.setItem('bp-science4-device',id)}catch(e){}
  return identity;
 }
-(function(){const g=guestIdentity();if(g&&g.name)document.getElementById('guestName').value=g.name})();
+(function(){const g=guestIdentity();if(g&&g.name){document.getElementById('guestName').value=g.name;const sn=document.getElementById('signupStudentName');if(sn&&!sn.value)sn.value=g.name}})();
 document.getElementById('guestForm').addEventListener('submit',e=>{
  e.preventDefault();
  const name=document.getElementById('guestName').value.trim();
