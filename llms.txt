@@ -1,0 +1,21 @@
+# BriefPrep
+
+> BriefPrep builds branded, adaptive learning mini-sites from client material in 2-3 days, for teachers/schools and for company onboarding/training. An AI engine in the background adapts the material to each user, tracks their level, and surfaces insights on strengths and gaps for the teacher, parent or manager.
+
+## Main pages
+- [Homepage (Hebrew/English)](https://briefprep.io/)
+- [Teachers and schools (Hebrew)](https://briefprep.io/briefprep-teachers.html)
+- [Companies (Hebrew)](https://briefprep.io/briefprep-business.html)
+- [Companies (English)](https://briefprep.io/briefprep-companies.html): free 14-day pilot, one topic/site, up to 50 learners.
+
+## Live examples
+- [Grade 6 maths](https://briefprep.io/math6-practice.html)
+- [Grade 3 maths](https://briefprep.io/math3-practice.html)
+- [Grade 4 science: animals](https://briefprep.io/science4-animals.html)
+- [Grade 6 Tanach](https://briefprep.io/tanach6.html)
+- [Grade 6 English exam review](https://briefprep.io/english6.html)
+- [Grade 6 maths diagnostic game](https://briefprep.io/math6-diagnostic.html)
+
+## Notes
+- Teach-first, visual-first, narration, practice, worked solutions, progress tracking.
+- Student metrics go to teachers/parents/managers in a dashboard, not to young students.
