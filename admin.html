@@ -121,7 +121,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
     <section class="card">
       <h2>תלמידים ומשתמשים פעילים</h2>
       <div class="scroll"><table id="students-table">
-        <thead><tr><th>שם</th><th>קורסים</th><th>ביקורים</th><th>תשובות</th><th>אחוז נכון</th><th>נראה לאחרונה</th></tr></thead>
+        <thead><tr><th>שם</th><th>קורסים</th><th>ביקורים</th><th>תשובות</th><th>נכונות</th><th>אחוז נכון</th><th>נראה לאחרונה</th></tr></thead>
         <tbody></tbody>
       </table></div>
       <p class="muted" id="students-empty" hidden>אין עדיין תלמידים מזוהים בטווח שנבחר.</p>
@@ -136,7 +136,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
     <section class="card">
       <h2>חיבורים אחרונים</h2>
       <div class="scroll"><table id="sessions-table">
-        <thead><tr><th>התחיל</th><th>שם</th><th>קורס</th><th>מכשיר</th><th>משך החיבור</th><th>נראה לאחרונה</th></tr></thead>
+        <thead><tr><th>התחיל</th><th>שם</th><th>קורס</th><th>מכשיר</th><th>משך החיבור</th><th>תשובות</th><th>נכונות</th><th>אחוז הצלחה</th><th>נראה לאחרונה</th></tr></thead>
         <tbody></tbody>
       </table></div>
       <p class="muted" id="sessions-empty" hidden>אין חיבורים בטווח שנבחר.</p>
@@ -392,7 +392,6 @@ function render(){
   var answers = events.filter(function(e){ return e.type === 'answer'; });
   var correct = answers.filter(function(e){ return e.correct === true; }).length;
   var graded  = answers.filter(function(e){ return e.correct === true || e.correct === false; }).length;
-  var attFirst = attempts.filter(function(a){ return a.is_first !== false; });
 
   $('totals').innerHTML = [
     ['קורסים', Object.keys(courseIds).length],
@@ -438,12 +437,55 @@ function render(){
 
   var nameByUser = {};
   DATA.profiles.forEach(function(p){ nameByUser[p.id] = p.display_name || p.username || ''; });
-  function studentKey(r){
-    if(r.guest_name) return 'n:' + r.guest_name;
-    if(r.student_name) return 'n:' + r.student_name;
-    if(r.user_id && nameByUser[r.user_id]) return 'n:' + nameByUser[r.user_id];
+  // events carry session_id/guest_id, not the guest name: join via sessions
+  var sessionById = {};
+  DATA.sessions.forEach(function(s){ if(s.id) sessionById[s.id] = s; });
+  function rowName(r){
+    if(r.guest_name) return r.guest_name;
+    if(r.student_name) return r.student_name;
+    if(r.detail && (r.detail.student || r.detail.guest_name)) return r.detail.student || r.detail.guest_name;
+    var s = r.session_id && sessionById[r.session_id];
+    if(s && s.guest_name) return s.guest_name;
+    if(r.guest_id){
+      for(var i=0;i<DATA.sessions.length;i++){
+        var gs = DATA.sessions[i];
+        if(gs.guest_id === r.guest_id && gs.guest_name) return gs.guest_name;
+      }
+    }
+    if(r.user_id && nameByUser[r.user_id]) return nameByUser[r.user_id];
+    if(s && s.user_id && nameByUser[s.user_id]) return nameByUser[s.user_id];
     return null;
   }
+  function studentKey(r){
+    var n = rowName(r);
+    return n ? 'n:' + n : null;
+  }
+  // per-session answer stats, from answer events joined by session_id;
+  // older events without session_id fall back to guest/user + course + time window
+  function sessionForEvent(e){
+    if(e.session_id && sessionById[e.session_id]) return e.session_id;
+    var t = e.created_at ? new Date(e.created_at).getTime() : 0;
+    var best = null;
+    DATA.sessions.forEach(function(s){
+      if(s.course_id !== e.course_id) return;
+      var sameGuest = e.guest_id && s.guest_id === e.guest_id;
+      var sameUser = e.user_id && s.user_id === e.user_id;
+      if(!sameGuest && !sameUser) return;
+      var a = new Date(s.started_at || s.created_at || 0).getTime();
+      var b = new Date(s.last_seen_at || s.ended_at || s.updated_at || s.started_at || 0).getTime();
+      if(t >= a - 5*60*1000 && t <= b + 30*60*1000 && (!best || a > best.a)) best = { id:s.id, a:a };
+    });
+    return best ? best.id : e.session_id;
+  }
+  var answersBySession = {};
+  answers.forEach(function(e){
+    var sid = sessionForEvent(e);
+    if(!sid) return;
+    var a = answersBySession[sid] || (answersBySession[sid] = { total:0, ok:0, graded:0 });
+    a.total++;
+    if(e.correct === true){ a.ok++; a.graded++; }
+    else if(e.correct === false){ a.graded++; }
+  });
   sessions.concat(events).concat(attempts).forEach(function(r){
     var k = studentKey(r); if(!k) return;
     var st = students[k] || (students[k] = { name:k.slice(2), courses:{}, visits:0, answers:0, ok:0, graded:0, last:null });
@@ -458,18 +500,14 @@ function render(){
     if(e.correct === true){ students[k].ok++; students[k].graded++; }
     else if(e.correct === false){ students[k].graded++; }
   });
-  attFirst.forEach(function(a){
-    var k = studentKey(a); if(!k || !students[k]) return;
-    students[k].answers++;
-    students[k].graded++;
-    if(a.correct === true) students[k].ok++;
-  });
+  // adaptive attempts duplicate the same answers as 'answer' events (science),
+  // so they are not added again here; answer events are the canonical count.
   var srows = Object.keys(students).map(function(k){ return students[k]; })
     .sort(function(a,b){ return (b.last||'') < (a.last||'') ? -1 : 1; }).slice(0, 100);
   document.querySelector('#students-table tbody').innerHTML = srows.map(function(s){
     return '<tr><td><b>' + esc(s.name) + '</b></td>' +
       '<td>' + Object.keys(s.courses).map(function(c){ return esc(titles[c] || c); }).join(', ') + '</td>' +
-      '<td>' + s.visits + '</td><td>' + s.answers + '</td><td>' + pct(s.ok, s.graded) + '</td>' +
+      '<td>' + s.visits + '</td><td>' + s.answers + '</td><td>' + s.ok + '</td><td>' + pct(s.ok, s.graded) + '</td>' +
       '<td>' + fmtDate(s.last) + '</td></tr>';
   }).join('');
   $('students-empty').hidden = srows.length > 0;
@@ -490,12 +528,14 @@ function render(){
     return String(b.started_at || b.created_at || '') < String(a.started_at || a.created_at || '') ? -1 : 1;
   });
   document.querySelector('#sessions-table tbody').innerHTML = sessRows.slice(0, 100).map(function(s){
-    var who = s.guest_name || s.student_name || (s.user_id && nameByUser[s.user_id]) || 'אורח';
+    var who = rowName(s) || 'אורח';
+    var a = answersBySession[s.id] || { total:0, ok:0, graded:0 };
     return '<tr><td>' + fmtDate(s.started_at || s.created_at) + '</td>' +
       '<td><b>' + esc(who) + '</b></td>' +
       '<td>' + esc(titles[s.course_id] || s.course_id || '—') + '</td>' +
       '<td><span class="pill">' + esc(deviceLabel(s)) + '</span></td>' +
       '<td>' + fmtDuration(sessionSeconds(s)) + '</td>' +
+      '<td>' + a.total + '</td><td>' + a.ok + '</td><td>' + pct(a.ok, a.graded) + '</td>' +
       '<td>' + fmtDate(s.last_seen_at || s.ended_at || s.updated_at) + '</td></tr>';
   }).join('');
   $('sessions-empty').hidden = sessRows.length > 0;
