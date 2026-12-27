@@ -95,18 +95,23 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
 
     <section class="card">
       <div class="toolbar" style="justify-content:space-between">
-        <h2 style="margin:0">כל הקורסים והכיתות</h2>
+        <h2 style="margin:0" id="courses-heading">כל הקורסים והכיתות</h2>
+        <div class="toolbar">
+        <select id="course-filter" aria-label="סינון לפי קורס">
+          <option value="">כל הקורסים</option>
+        </select>
         <select id="range" aria-label="טווח זמן">
           <option value="0">כל הזמן</option>
           <option value="1">היום</option>
           <option value="7">7 ימים אחרונים</option>
           <option value="30">30 ימים אחרונים</option>
         </select>
+        </div>
       </div>
       <div class="scroll"><table id="courses-table">
         <thead><tr>
           <th>קורס</th><th>ביקורים</th><th>משתמשים</th><th>אירועים</th>
-          <th>תשובות</th><th>אחוז נכון</th><th>ניסיונות אדפטיביים</th><th>פעילות אחרונה</th>
+          <th>תשובות</th><th>אחוז נכון</th><th>ניסיונות אדפטיביים</th><th>זמן שהייה ממוצע</th><th>פעילות אחרונה</th>
         </tr></thead>
         <tbody></tbody>
       </table></div>
@@ -218,6 +223,7 @@ $('logout').addEventListener('click', async function(){
 });
 $('refresh').addEventListener('click', function(){ sb.auth.getSession().then(function(r){ enter(r.data && r.data.session); }); });
 $('range').addEventListener('change', render);
+$('course-filter').addEventListener('change', render);
 
 var recovery = /type=recovery/.test(location.hash) || /type=recovery/.test(location.search);
 sb.auth.onAuthStateChange(function(event){
@@ -302,11 +308,41 @@ function fmtDate(iso){
 }
 function pct(ok, total){ return total ? Math.round(ok/total*100) + '%' : '—'; }
 
+function sessionSeconds(s){
+  var a = s.started_at || s.created_at, b = s.last_seen_at || s.ended_at || s.updated_at;
+  if(!a || !b) return null;
+  var d = (new Date(b) - new Date(a)) / 1000;
+  if(!isFinite(d) || d <= 0) return null;
+  return Math.min(d, 2*60*60); // cap idle/forgotten tabs at 2h
+}
+function avgTime(list){
+  var vals = list.map(sessionSeconds).filter(function(v){ return v != null; });
+  if(!vals.length) return { text:'—', n:0 };
+  var avg = vals.reduce(function(x,y){ return x+y; },0) / vals.length;
+  var m = Math.floor(avg/60), sec = Math.round(avg%60);
+  if(sec===60){ m++; sec=0; }
+  var text = m >= 60 ? Math.floor(m/60) + ' שע׳ ' + (m%60) + ' דק׳'
+    : m + ':' + String(sec).padStart(2,'0') + ' דק׳';
+  return { text:text, n:vals.length };
+}
 function render(){
   var days = parseInt($('range').value, 10) || 0;
-  var sessions = DATA.sessions.filter(function(s){ return inRange(s.started_at || s.created_at, days); });
-  var events   = DATA.events.filter(function(e){ return inRange(e.created_at, days); });
-  var attempts = DATA.attempts.filter(function(a){ return inRange(a.created_at, days); });
+  var titles0 = {};
+  DATA.courses.forEach(function(c){ titles0[c.id] = c.title || c.id; });
+  var allIds = {};
+  DATA.courses.forEach(function(c){ allIds[c.id]=true; });
+  DATA.sessions.concat(DATA.events).concat(DATA.attempts).forEach(function(r){ if(r.course_id) allIds[r.course_id]=true; });
+  var sel = $('course-filter'), chosen = sel.value;
+  sel.innerHTML = '<option value="">כל הקורסים</option>' + Object.keys(allIds).sort(function(a,b){
+    return String(titles0[a]||a).localeCompare(String(titles0[b]||b),'he');
+  }).map(function(cid){ return '<option value="'+esc(cid)+'">'+esc(titles0[cid]||cid)+'</option>'; }).join('');
+  sel.value = allIds[chosen] ? chosen : '';
+  var course = sel.value;
+  $('courses-heading').textContent = course ? (titles0[course] || course) : 'כל הקורסים והכיתות';
+  function byCourse(r){ return !course || r.course_id === course; }
+  var sessions = DATA.sessions.filter(function(s){ return byCourse(s) && inRange(s.started_at || s.created_at, days); });
+  var events   = DATA.events.filter(function(e){ return byCourse(e) && inRange(e.created_at, days); });
+  var attempts = DATA.attempts.filter(function(a){ return byCourse(a) && inRange(a.created_at, days); });
 
   var warn = '';
   Object.keys(ERRORS).forEach(function(t){
@@ -319,7 +355,7 @@ function render(){
   DATA.courses.forEach(function(c){ titles[c.id] = c.title || c.id; urls[c.id] = c.url || ''; });
   var courseIds = {};
   sessions.concat(events).concat(attempts).forEach(function(r){ if(r.course_id) courseIds[r.course_id] = true; });
-  DATA.courses.forEach(function(c){ courseIds[c.id] = true; });
+  DATA.courses.forEach(function(c){ if(!course || c.id===course) courseIds[c.id] = true; });
 
   var visitors = {}, students = {};
   sessions.forEach(function(s){
@@ -339,6 +375,7 @@ function render(){
     ['תשובות', answers.length],
     ['אחוז נכון', pct(correct, graded)],
     ['ניסיונות אדפטיביים', attempts.length],
+    ['זמן שהייה ממוצע', avgTime(sessions).text],
     ['משתמשים רשומים', DATA.profiles.length]
   ].map(function(x){
     return '<div class="stat"><div class="n">' + esc(x[1]) + '</div><div class="t">' + esc(x[0]) + '</div></div>';
@@ -359,7 +396,7 @@ function render(){
       if(t && (!last || t > last)) last = t;
     });
     return { cid:cid, visits:cs.length, users:Object.keys(cv).length, events:ce.length,
-             answers:cans.length, pct:pct(cok,cgraded), attempts:ca.length, last:last };
+             answers:cans.length, pct:pct(cok,cgraded), attempts:ca.length, avg:avgTime(cs).text, last:last };
   }).sort(function(a,b){ return b.visits - a.visits || b.events - a.events; });
 
   document.querySelector('#courses-table tbody').innerHTML = rows.map(function(r){
@@ -367,7 +404,7 @@ function render(){
     var link = urls[r.cid] ? ' <a href="' + esc(urls[r.cid]) + '" target="_blank" rel="noopener">פתיחה</a>' : '';
     return '<tr><td><b>' + esc(name) + '</b>' + link + '<br><span class="muted ltr">' + esc(r.cid) + '</span></td>' +
       '<td>' + r.visits + '</td><td>' + r.users + '</td><td>' + r.events + '</td>' +
-      '<td>' + r.answers + '</td><td>' + r.pct + '</td><td>' + r.attempts + '</td>' +
+      '<td>' + r.answers + '</td><td>' + r.pct + '</td><td>' + r.attempts + '</td><td>' + r.avg + '</td>' +
       '<td>' + fmtDate(r.last) + '</td></tr>';
   }).join('');
   $('courses-empty').hidden = rows.length > 0;
