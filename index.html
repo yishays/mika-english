@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#c2207f">
+  <meta name="theme-color" content="#fff7e8">
   <meta name="description" content="חזרה למבחן באנגלית, כיתה ו׳, יחידה 1: דקדוק, אוצר מילים ומיני־מבחן עם הקראה באנגלית.">
   <meta name="artifact-type" content="narrative">
   <meta name="design-style" content="sticker">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
-  <title>חזרה למבחן באנגלית · כיתה ו׳ · יחידה 1</title>
+  <title>BriefPrep: אנגלית כיתה ו׳ - חזרה למבחן, יחידה 1</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Heebo:wght@400..900&display=swap" rel="stylesheet">
@@ -1083,12 +1083,77 @@
       }
     }
   </style>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Rubik:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style id="bp-new-design">
+
+:root{--subject:#c2207f;--subject-dark:#9c1765;--subject-soft:#fdeef6;--subject-border:#f3c6dd;--bp-ink:#331423;--bp-muted:#7a5568;
+--background:#fbf6ec;--surface-container-low:#fff;--surface-container:#fdeef6;--surface-container-high:#f9e3ef;
+--on-surface:#331423;--on-surface-variant:#7a5568;--outline:#c98bab;--outline-variant:#f3c6dd;
+--primary:#c2207f;--primary-container:#f9d3e7;--on-primary-container:#6d0f49;
+--secondary:#9c1765;--secondary-container:#fdeef6;
+--font-headline:'Rubik','Assistant','Heebo','DM Sans',sans-serif;
+--font-body:'Assistant','Heebo','DM Sans',sans-serif;
+--font-label:'Assistant','Heebo','DM Sans',sans-serif;
+--rounded:8px;--rounded-lg:10px;--rounded-full:8px;
+--shadow-pink:0 4px 18px rgb(194 32 127 / .10);--shadow-pink-deep:0 8px 24px rgb(194 32 127 / .16);
+--shadow-grape:0 4px 18px rgb(156 23 101 / .10);--shadow-grape-deep:0 8px 24px rgb(156 23 101 / .16);
+--shadow-sky:0 4px 18px rgb(194 32 127 / .08)}
+body{background:linear-gradient(180deg,#fff7e8,#fbf6ec 55%,#fdeef6)}
+.card,.hero-panel,.well,.g-stage{border:1px solid var(--subject-border)}
+.hero-panel{border-top:4px solid var(--subject)}
+.btn{border-radius:8px}
+.kicker{border-radius:8px;background:var(--subject-soft);color:var(--subject-dark)}
+.kicker-grape{background:var(--subject-soft);color:var(--subject-dark)}
+@media(min-width:900px){.display{white-space:nowrap}}
+
+/* BriefPrep platform entry/login recolored to subject, new design */
+html body .bp-bar{background:rgba(255,255,255,.96)!important;border:1px solid var(--subject-border)!important;border-radius:8px!important;color:var(--bp-ink)!important;box-shadow:0 4px 14px color-mix(in srgb,var(--subject) 18%,transparent)!important;font-family:Rubik,Assistant,system-ui,sans-serif!important}
+html body .bp-bar button,html body .bp-bar a{background:var(--subject-soft)!important;border-radius:6px!important;color:var(--subject-dark)!important;font-weight:800!important}
+html body .bp-dot{background:color-mix(in srgb,var(--subject) 45%,#fff)!important}
+html body .bp-gate{background:linear-gradient(160deg,#fff7e8 0%,var(--subject-soft) 60%,color-mix(in srgb,var(--subject-soft) 70%,#fff) 100%)!important;font-family:Rubik,Assistant,system-ui,sans-serif!important}
+html body .bp-card{border-radius:10px!important;border:1px solid var(--subject-border)!important;border-top:4px solid var(--subject)!important;box-shadow:0 18px 40px color-mix(in srgb,var(--subject) 20%,transparent)!important;background:#fff!important}
+html body .bp-title{color:var(--bp-ink)!important;font-family:Rubik,Assistant,sans-serif!important}
+html body .bp-sub,html body .bp-field label,html body .bp-note,html body .bp-or{color:var(--bp-muted)!important}
+html body .bp-field input,html body .bp-field textarea{border-radius:8px!important;border:1px solid var(--subject-border)!important;background:#fff!important;accent-color:var(--subject)!important;caret-color:var(--subject)!important;color:var(--bp-ink)!important}
+html body .bp-field input:focus,html body .bp-field textarea:focus{border-color:var(--subject)!important;outline:3px solid color-mix(in srgb,var(--subject) 28%,transparent)!important;background:#fff!important}
+html body .bp-btn{border-radius:8px!important;font-family:Rubik,Assistant,sans-serif!important}
+html body .bp-btn-primary{background:var(--subject-dark)!important;color:#fff!important;box-shadow:0 6px 18px color-mix(in srgb,var(--subject) 32%,transparent)!important}
+html body .bp-btn-ghost{background:var(--subject-soft)!important;color:var(--subject-dark)!important}
+html body .bp-tabs{background:var(--subject-soft)!important;border-radius:8px!important}
+html body .bp-tabs button{border-radius:6px!important;color:var(--bp-muted)!important}
+html body .bp-tabs button[aria-selected="true"]{background:#fff!important;color:var(--subject-dark)!important;box-shadow:0 2px 8px color-mix(in srgb,var(--subject) 20%,transparent)!important}
+html body .bp-or::before,html body .bp-or::after{background:var(--subject-border)!important}
+html body .bp-note a{color:var(--subject-dark)!important}
+html body .bp-err,html body .bp-ok{border-radius:8px!important}
+html body .bp-contact-link{border-top-color:var(--subject-border)!important}
+html body .bp-logo{display:none!important}
+html body .bp-toast{background:var(--bp-ink)!important;border-radius:8px!important;font-family:Rubik,Assistant,sans-serif!important}
+/* Mobile horizontal-shift fix: platform modal/bar must never exceed viewport */
+html,body{overflow-x:hidden!important;max-width:100vw!important}
+html body .bp-gate,html body .bp-gate *,html body .bp-bar,html body .bp-bar *{box-sizing:border-box!important}
+html body .bp-gate{left:0!important;right:0!important;width:100%!important;max-width:100vw!important;overflow-x:hidden!important;overflow-y:auto!important;padding:12px!important;margin:0!important}
+html body .bp-card{width:min(520px,calc(100vw - 24px))!important;width:min(520px,calc(100dvw - 24px))!important;max-width:calc(100vw - 24px)!important;max-width:calc(100dvw - 24px)!important;margin-inline:auto!important;min-width:0!important}
+html body .bp-bar{max-width:calc(100vw - 16px)!important;max-width:calc(100dvw - 16px)!important;min-width:0!important}
+html body .bp-bar button,html body .bp-bar a{min-width:0!important}
+html body .bp-tabs{display:flex!important;width:100%!important;max-width:100%!important;min-width:0!important}
+html body .bp-tabs button{flex:1 1 0!important;min-width:0!important;padding-inline:4px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html body .bp-field,html body .bp-field input,html body .bp-field textarea,html body .bp-btn{width:100%!important;max-width:100%!important;min-width:0!important}
+html body .bp-field input,html body .bp-field textarea{font-size:16px!important}
+html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!important;overflow-wrap:break-word!important}
+@media(max-width:640px){
+  html body .bp-card{padding:20px 16px!important}
+  html body .bp-gate{padding:10px!important}
+  html body .bp-card{width:calc(100vw - 20px)!important;width:calc(100dvw - 20px)!important;max-width:calc(100vw - 20px)!important;max-width:calc(100dvw - 20px)!important}
+}
+
+</style>
 </head>
 <body>
   <div class="page-grid">
     <!-- Hero Section -->
     <header class="hero-panel">
       <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;font-family:Rubik,Assistant,sans-serif;font-weight:900"><span aria-hidden="true" style="width:38px;height:38px;border-radius:8px;background:var(--subject);color:#fff;display:grid;place-items:center;font-size:1rem;flex:none">Aa</span><span>BriefPrep</span><span style="color:var(--subject-dark)">· אנגלית כיתה ו׳</span></div>
         <span class="kicker">חזרה למבחן באנגלית · כיתה ו׳ · יחידה 1</span>
         <h1 class="display" style="margin-top: var(--space-md);">חזרה למבחן <em>באנגלית</em></h1>
         <p class="prose-measure muted" style="margin-top: var(--space-sm);">
