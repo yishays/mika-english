@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="BriefPrep - Branded learning mini-sites in 2-3 days">
+  <rect width="1200" height="630" fill="#faf6ec"/>
+  <rect x="90" y="90" width="420" height="420" rx="48" fill="#0c7a63"/>
+  <path d="M253 205h70a42 42 0 0 1 0 84h-70a18 18 0 0 1-18-18v-48a18 18 0 0 1 18-18z" fill="#fbbf23"/>
+  <path d="M274 228v38l33-19z" fill="#1e1b4a" stroke="#1e1b4a" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M253 311h70a42 42 0 0 1 0 84h-70a18 18 0 0 1-18-18v-48a18 18 0 0 1 18-18z" fill="#ffffff"/>
+  <polyline points="268,353 288,373 326,333" fill="none" stroke="#0c7a63" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="590" y="305" font-family="Arial, Helvetica, sans-serif" font-size="92" font-weight="700" fill="#123a30">BriefPrep</text>
+  <text x="592" y="372" font-family="Arial, Helvetica, sans-serif" font-size="40" fill="#5a645c">Branded learning mini-sites</text>
+  <text x="592" y="428" font-family="Arial, Helvetica, sans-serif" font-size="40" fill="#5a645c">in 2-3 days</text>
+  <rect y="606" width="1200" height="24" fill="#0c7a63"/>
+</svg>
