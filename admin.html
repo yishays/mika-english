@@ -134,6 +134,16 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
     </div>
 
     <section class="card">
+      <h2>חיבורים אחרונים</h2>
+      <div class="scroll"><table id="sessions-table">
+        <thead><tr><th>התחיל</th><th>שם</th><th>קורס</th><th>מכשיר</th><th>משך החיבור</th><th>נראה לאחרונה</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <p class="muted" id="sessions-empty" hidden>אין חיבורים בטווח שנבחר.</p>
+      <p class="muted" id="sessions-note"></p>
+    </section>
+
+    <section class="card">
       <h2>פעילות אחרונה</h2>
       <div class="scroll"><table id="recent-table">
         <thead><tr><th>מתי</th><th>קורס</th><th>אירוע</th><th>מדור</th><th>תוצאה</th></tr></thead>
@@ -315,15 +325,32 @@ function sessionSeconds(s){
   if(!isFinite(d) || d <= 0) return null;
   return Math.min(d, 2*60*60); // cap idle/forgotten tabs at 2h
 }
+function fmtDuration(sec){
+  if(sec == null || !isFinite(sec)) return '—';
+  if(sec < 60) return Math.round(sec) + ' שנ׳';
+  var m = Math.floor(sec/60), s = Math.round(sec%60);
+  if(s===60){ m++; s=0; }
+  if(m >= 60) return Math.floor(m/60) + ' שע׳ ' + (m%60) + ' דק׳';
+  return m + ':' + String(s).padStart(2,'0') + ' דק׳';
+}
 function avgTime(list){
   var vals = list.map(sessionSeconds).filter(function(v){ return v != null; });
   if(!vals.length) return { text:'—', n:0 };
   var avg = vals.reduce(function(x,y){ return x+y; },0) / vals.length;
-  var m = Math.floor(avg/60), sec = Math.round(avg%60);
-  if(sec===60){ m++; sec=0; }
-  var text = m >= 60 ? Math.floor(m/60) + ' שע׳ ' + (m%60) + ' דק׳'
-    : m + ':' + String(sec).padStart(2,'0') + ' דק׳';
-  return { text:text, n:vals.length };
+  return { text:fmtDuration(avg), n:vals.length };
+}
+function deviceLabel(s){
+  var d = s.device || s.device_type || s.platform;
+  if(d) return d;
+  var ua = String(s.user_agent || s.ua || '');
+  if(!ua) return 'לא ידוע';
+  if(/iPhone/i.test(ua)) return 'אייפון';
+  if(/iPad/i.test(ua)) return 'אייפד';
+  if(/Android/i.test(ua)) return /Mobile/i.test(ua) ? 'אנדרואיד (נייד)' : 'אנדרואיד (טאבלט)';
+  if(/Windows/i.test(ua)) return 'מחשב Windows';
+  if(/Macintosh|Mac OS/i.test(ua)) return 'מחשב Mac';
+  if(/Linux/i.test(ua)) return 'מחשב Linux';
+  return 'אחר';
 }
 function render(){
   var days = parseInt($('range').value, 10) || 0;
@@ -455,9 +482,26 @@ function render(){
       ? keys.map(function(k){ return '<p style="margin:6px 0"><span class="pill">' + esc(k) + '</span> ' + counts[k] + '</p>'; }).join('')
       : '<p class="muted">אין נתונים.</p>';
   }
-  breakdown('devices', sessions.map(function(s){ return s.device; }));
+  breakdown('devices', sessions.map(deviceLabel));
   breakdown('referrers', sessions.map(function(s){ return s.referrer || 'ישיר'; }));
   breakdown('event-types', events.map(function(e){ return e.type; }));
+
+  var sessRows = sessions.slice().sort(function(a,b){
+    return String(b.started_at || b.created_at || '') < String(a.started_at || a.created_at || '') ? -1 : 1;
+  });
+  document.querySelector('#sessions-table tbody').innerHTML = sessRows.slice(0, 100).map(function(s){
+    var who = s.guest_name || s.student_name || (s.user_id && nameByUser[s.user_id]) || 'אורח';
+    return '<tr><td>' + fmtDate(s.started_at || s.created_at) + '</td>' +
+      '<td><b>' + esc(who) + '</b></td>' +
+      '<td>' + esc(titles[s.course_id] || s.course_id || '—') + '</td>' +
+      '<td><span class="pill">' + esc(deviceLabel(s)) + '</span></td>' +
+      '<td>' + fmtDuration(sessionSeconds(s)) + '</td>' +
+      '<td>' + fmtDate(s.last_seen_at || s.ended_at || s.updated_at) + '</td></tr>';
+  }).join('');
+  $('sessions-empty').hidden = sessRows.length > 0;
+  $('sessions-note').textContent = sessRows.length > 100
+    ? 'מוצגים 100 החיבורים האחרונים מתוך ' + sessRows.length + ' בטווח שנבחר.'
+    : (sessRows.length ? sessRows.length + ' חיבורים בטווח שנבחר.' : '');
 
   document.querySelector('#recent-table tbody').innerHTML = events.slice(0, 50).map(function(e){
     var result = e.correct === true ? '✓ נכון' : e.correct === false ? '✗ לא נכון'
