@@ -114,9 +114,14 @@ async function loadData(){
  const st=document.getElementById('status');st.textContent='טוען מ־Supabase…';
  try{
   const course=document.getElementById('course').value.trim();
-  const {data,error}=await client().from('bp_adaptive_attempts').select('*').eq('course_id',course).order('created_at',{ascending:false}).limit(2000);
-  if(error)throw error;
-  rows=data||[];
+  // PostgREST caps responses at 1000 rows: page with .range() up to 5000.
+  rows=[];
+  for(let from=0;from<5000;from+=1000){
+   const {data,error}=await client().from('bp_adaptive_attempts').select('*').eq('course_id',course).order('created_at',{ascending:false}).range(from,from+999);
+   if(error)throw error;
+   rows=rows.concat(data||[]);
+   if(!data||data.length<1000)break;
+  }
   
   st.textContent=rows.length?('נטענו '+rows.length+' ניסיונות · עודכן '+new Date().toLocaleTimeString('he-IL')):'עדיין אין נתונים לקורס הזה. אם תלמידים כבר ענו, התחברו כאן כדי לראות אותם.';
   render();

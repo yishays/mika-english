@@ -187,6 +187,15 @@ html body .bp-err,html body .bp-ok{border-radius:8px!important}
 html body .bp-contact-link{border-top-color:var(--subject-border)!important}
 html body .bp-logo{display:none!important}
 html body .bp-toast{background:#17301f!important;border-radius:8px!important;font-family:Rubik,Assistant,sans-serif!important}
+/* Adaptive encouragement popup: cream card, subject green, subtle near-square corners */
+.bp-encourage{position:fixed;inset-inline:0;bottom:calc(84px + env(safe-area-inset-bottom));z-index:330;display:flex;justify-content:center;padding:0 16px;pointer-events:none;font-family:Rubik,Assistant,sans-serif;direction:rtl}
+.bp-encourage .card{pointer-events:auto;display:flex;align-items:center;gap:12px;max-width:min(440px,100%);background:#fffdf6;color:#17301f;border:1.5px solid var(--subject-border,#bfe3d4);border-inline-start:6px solid var(--subject,#0c7a63);border-radius:10px;box-shadow:0 14px 34px rgba(23,48,31,.22);padding:14px 16px;animation:bpEncIn .35s ease}
+.bp-encourage .ico{flex:0 0 auto;width:42px;height:42px;display:grid;place-items:center;background:var(--subject,#0c7a63);color:#fff;border-radius:8px;font-size:1.3rem}
+.bp-encourage b{display:block;font-size:1.05rem;line-height:1.3}
+.bp-encourage span{display:block;color:#52665a;font-size:.92rem;line-height:1.45;margin-top:2px}
+.bp-encourage button{flex:0 0 auto;border:0;background:var(--subject-soft,#e6f4ee);color:var(--subject-dark,#0a5c4b);border-radius:8px;min-width:36px;min-height:36px;font:inherit;font-weight:800;cursor:pointer}
+@keyframes bpEncIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (max-width:520px){.bp-encourage{bottom:calc(72px + env(safe-area-inset-bottom))}.bp-encourage .card{padding:12px}.bp-encourage b{font-size:1rem}}
 /* Mobile horizontal-shift fix: platform modal/bar must never exceed viewport */
 html,body{overflow-x:hidden!important;max-width:100vw!important}
 html body .bp-gate,html body .bp-gate *,html body .bp-bar,html body .bp-bar *{box-sizing:border-box!important}
@@ -393,6 +402,25 @@ function mastery(){
  return out;
 }
 function updateAdaptive(){ensureGuestIdentity()}
+/* Encouragement popup (student-facing, no metrics/weak labels): the adaptive
+   engine works behind the scenes; the student only gets a warm nudge.
+   Fires on a 3-correct streak, on recovery after a miss, and at set finish. */
+let _streak=0,_lastOk=null,_encTimer=null;
+function showEncourage(icon,title,sub){
+ const old=document.querySelector('.bp-encourage');if(old)old.remove();
+ const wrap=document.createElement('div');wrap.className='bp-encourage';wrap.setAttribute('role','status');
+ wrap.innerHTML='<div class="card"><div class="ico">'+icon+'</div><div><b></b><span></span></div><button type="button" aria-label="סגירה">✕</button></div>';
+ wrap.querySelector('b').textContent=title;wrap.querySelector('span').textContent=sub;
+ wrap.querySelector('button').onclick=()=>wrap.remove();
+ document.body.appendChild(wrap);
+ clearTimeout(_encTimer);_encTimer=setTimeout(()=>{if(wrap.isConnected)wrap.remove()},5200);
+}
+function encourage(ok){
+ if(ok){_streak++;if(_streak>0&&_streak%3===0)showEncourage('🌟','רצף של '+_streak+' תשובות נכונות!','החומר מתחיל לשבת טוב. ממשיכים באותו קצב.');
+  else if(_lastOk===false)showEncourage('💪','יפה, חזרתם למסלול!','טעות אחת לא עוצרת אותנו. ככה בדיוק לומדים.');}
+ else _streak=0;
+ _lastOk=ok;
+}
 function seededShuffle(arr,seed){
  const a=arr.slice();let x=seed||1;
  for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor((x/233280)*(i+1));[a[i],a[j]]=[a[j],a[i]]}
@@ -438,8 +466,9 @@ function answerFocus(btn,topic,bankIdx,choice,correct){
  box.querySelector('.fb').hidden=false;box.querySelector('.fbt').textContent=ok?'🎉 נכון!':'לא הפעם, וזה בסדר. קראו את ההסבר.';
  const isFirst=recordAttempt('focus-'+topic+'-'+bankIdx,topic,skill,ok);
  saveAttemptDb('focus-'+topic+'-'+bankIdx,topic,skill,choice,ok,isFirst);try{BP.trackAnswer(topic,'focus-q'+(bankIdx+1),choice,ok,{topic,skill:skill[0],skillLabel:skill[1],first:isFirst,adaptive:true,student:identity?identity.name:null,studentId:studentKey()})}catch(e){}
- focusDone++;if(ok)focusOk++;
+ focusDone++;if(ok)focusOk++;encourage(ok);
  document.getElementById('focusScore').textContent=focusDone===focusTotal?'סיימתם! אפשר לנסות שאלות חדשות.':'';
+ if(focusDone===focusTotal)showEncourage('🏁','סיימתם את התרגול האישי!','התרגול הבא יתאים את עצמו למה שכבר שלטתם בו ולמה שכדאי לחזק.');
  updateAdaptive();updateProgress();
 }
 function startNewRound(){
@@ -466,10 +495,10 @@ function answer(btn,topic,idx,choice,correct,isFinal){
  const sk=skillFor(topic,idx,isFinal);
  const isFirst=recordAttempt((isFinal?'final-':'practice-')+sk.topic+'-'+idx,sk.topic,sk.skill,ok);
  saveAttemptDb((isFinal?'final-':'practice-')+sk.topic+'-'+idx,sk.topic,sk.skill,choice,ok,isFirst);try{BP.trackAnswer(sk.topic,(isFinal?'final-q':'q')+(idx+1),choice,ok,{topic:sk.topic,skill:sk.skill[0],skillLabel:sk.skill[1],first:isFirst,final:!!isFinal,student:identity?identity.name:null,studentId:studentKey()})}catch(e){}
- updateAdaptive();
+ updateAdaptive();encourage(ok);
  if(isFinal){finalDone++;if(ok)finalOk++;
   document.getElementById('score').textContent='עניתם על '+finalDone+' מתוך 14 · נכון: '+finalOk;
-  if(finalDone===14)try{BP.track('test_done','final','final',null,finalOk,{})}catch(e){}}
+  if(finalDone===14){showEncourage('🏆','סיימתם את המבחן המסכם!','כל הכבוד על ההתמדה. אפשר לחזור לתרגול נוסף בכל זמן.')}if(finalDone===14)try{BP.track('test_done','final','final',null,finalOk,{})}catch(e){}}
  updateProgress()}
 const VISUALS={
 needs:`<div class="viz"><h3>גלגל צורכי הקיום</h3><div class="wheel">

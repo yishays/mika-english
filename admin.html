@@ -279,13 +279,22 @@ async function enter(session){
 }
 
 async function fetchTable(name, orderCol, limit){
+  // Supabase/PostgREST caps every response at 1000 rows, whatever .limit()
+  // asks for. Without paging, only the newest 1000 events loaded and older
+  // courses (e.g. English) showed 0 answers. Page through with .range().
+  var max = limit || 5000, out = [], PAGE = 1000;
   try{
-    var q = sb.from(name).select('*');
-    if(orderCol) q = q.order(orderCol, { ascending:false });
-    var r = await q.limit(limit || 5000);
-    if(r.error){ ERRORS[name] = r.error.message; return []; }
-    return r.data || [];
-  }catch(e){ ERRORS[name] = String(e && e.message || e); return []; }
+    for(var from = 0; from < max; from += PAGE){
+      var q = sb.from(name).select('*');
+      if(orderCol) q = q.order(orderCol, { ascending:false });
+      var r = await q.range(from, Math.min(from + PAGE, max) - 1);
+      if(r.error){ ERRORS[name] = r.error.message; return out; }
+      var rows = r.data || [];
+      out = out.concat(rows);
+      if(rows.length < PAGE) break;
+    }
+    return out;
+  }catch(e){ ERRORS[name] = String(e && e.message || e); return out; }
 }
 
 async function loadAll(){
