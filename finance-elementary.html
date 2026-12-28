@@ -237,6 +237,13 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
   html body .bp-card{width:calc(100vw - 20px)!important;width:calc(100dvw - 20px)!important;max-width:calc(100vw - 20px)!important;max-width:calc(100dvw - 20px)!important}
   .wrap,#progress{width:100%!important;max-width:100vw!important;box-sizing:border-box!important}
 }
+
+/* v7: progress+coins sticky while scrolling; entry/login static in header only */
+html,body{overflow-x:clip!important}
+#progress{position:sticky!important;top:0!important;z-index:60!important}
+#bp-bar-slot{display:flex;align-items:center;min-height:38px}
+html body .bp-bar{position:static!important;top:auto!important;left:auto!important;right:auto!important;z-index:auto!important;flex:0 1 auto!important}
+@media(max-width:640px){.brandbar{gap:8px}.brand{font-size:1.15rem}html body .bp-bar{font-size:.78rem!important}}
 </style>
 <!-- BriefPrep SEO -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -245,7 +252,7 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "חינוך פיננסי ליסודי: כסף בעולם האמיתי", "description": "אתר חינוך פיננסי לכיתות ג׳ עד ו׳: איך משלמים, תקציב, פרסום, ריבית דריבית, בנק, אשראי, קנייה חכמה והונאות ברשת, עם הסברים ותרגול.", "url": "https://briefprep.io/finance-elementary.html", "inLanguage": "he", "publisher": {"@type": "Organization", "name": "BriefPrep", "url": "https://briefprep.io/", "logo": "https://briefprep.io/favicon.svg"}}</script>
 <!-- /BriefPrep SEO -->
 </head><body><div id="progress" role="progressbar" aria-label="התקדמות" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="pin"><span class="plabel" id="plabel">התקדמות 0%</span><div class="ptrack"><div class="pfill" id="pfill"></div></div><span class="pcount" id="pcount"></span><span class="coinbox" id="coinbox" aria-label="מטבעות שנצברו"><span class="coin" aria-hidden="true">₪</span><span id="coins">0</span> מטבעות</span><button type="button" id="mutebtn" aria-label="השתקת צליל מטבעות" title="צליל מטבעות" style="background:none;border:none;cursor:pointer;font-size:1rem;padding:2px">🔊</button></div></div><div class="wrap">
-<header class="home" id="home"><div class="brandbar"><div class="brand"><span class="paw" role="img" aria-label="כסף"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="#fff" stroke-width="2"/><text x="12" y="17" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Rubik,Arial">₪</text></svg></span>BriefPrep</div></div>
+<header class="home" id="home"><div class="brandbar"><div class="brand"><span class="paw" role="img" aria-label="כסף"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="#fff" stroke-width="2"/><text x="12" y="17" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Rubik,Arial">₪</text></svg></span>BriefPrep</div><div id="bp-bar-slot" aria-label="כניסה לחשבון"></div></div>
 <span class="chip">● חינוך פיננסי · כיתות ג׳–ו׳</span><h1>חינוך פיננסי ליסודי: כסף בעולם האמיתי</h1><p class="sub">איך משלמים, מאיפה מגיע הכסף, תקציב, פרסום, ריבית דריבית, בנק, אשראי וקנייה חכמה</p>
 <div class="illus"><svg viewBox="0 0 720 300" role="img" aria-label="מטבעות שקל וגרף חיסכון"><rect width="720" height="300" fill="#cdeedd"/><g font-family="Rubik,Arial" font-weight="900" text-anchor="middle"><circle cx="150" cy="190" r="62" fill="#f5b921" stroke="#c98a0a" stroke-width="6"/><text x="150" y="212" font-size="58" fill="#fff">₪</text><circle cx="270" cy="215" r="46" fill="#f5b921" stroke="#c98a0a" stroke-width="5"/><text x="270" y="232" font-size="42" fill="#7a5200">₪</text><circle cx="95" cy="105" r="36" fill="#dcf4e7" stroke="#147a52" stroke-width="5"/><text x="95" y="119" font-size="32" fill="#147a52">₪</text></g><g><rect x="430" y="205" width="52" height="55" rx="6" fill="#bfe6d2"/><rect x="500" y="165" width="52" height="95" rx="6" fill="#22b07c"/><rect x="570" y="115" width="52" height="145" rx="6" fill="#147a52"/><rect x="640" y="60" width="52" height="200" rx="6" fill="#147a52"/></g><polyline points="440,190 525,150 595,100 665,45" fill="none" stroke="#147a52" stroke-width="6" stroke-linecap="round"/></svg></div>
 <form class="guestcard" id="guestForm" novalidate><div id="guestHello" class="guesthello" hidden></div><label for="guestName">שם התלמיד/ה</label><div class="guestrow"><input id="guestName" placeholder="למשל: נועה כהן" autocomplete="name" required><button type="submit">שמירה והתחלה</button></div><p class="guestnote">כניסת אורח: רק שם, בלי אימייל ובלי סיסמה. השם נשמר במכשיר ומופיע למורה בדשבורד.</p><div class="guestmsg" id="guestMsg" role="alert"></div></form><div class="firstcard"><div class="k">השיעור הראשון · שכבות ג׳–ד׳</div><h2>איך משלמים</h2><p>מזומן, כרטיס, טלפון ואפליקציה: כולם כסף אמיתי. הסבר קצר ואז תרגול.</p><button class="bigbtn" type="button" onclick="startLearning()"><span>מתחילים ללמוד</span><span>←</span></button></div>
@@ -293,4 +300,9 @@ main.innerHTML=TOPICS.map((t,i)=>{const g=GROUPS.find(g=>g.at===i);return (g?'<d
 TOPICS.forEach(t=>{const root=document.querySelector('#'+t.id+' .qs');root.innerHTML=t.qs.map((q,i)=>qHtml(q,t.id,i,false)).join('');bindQ(root,t.qs,t.id,false)});
 const fq=document.getElementById('fq');fq.innerHTML=FINAL.map((q,i)=>qHtml(q,'final',i,true)).join('');bindQ(fq,FINAL,'final',true);
 updProgress();
-</script></body></html>
+</script><script>
+/* Move platform entry/login bar into header slot so it does not follow scroll */
+(function(){function place(){var bar=document.getElementById('bp-bar'),slot=document.getElementById('bp-bar-slot');if(bar&&slot&&bar.parentNode!==slot){slot.appendChild(bar);return true}return !!(bar&&slot&&bar.parentNode===slot)}
+if(!place()){var mo=new MutationObserver(function(){if(place())mo.disconnect()});mo.observe(document.body,{childList:true});setTimeout(function(){mo.disconnect();place()},8000)}})();
+</script>
+</body></html>
