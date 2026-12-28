@@ -95,7 +95,7 @@ table.obs tr:nth-child(even) td{background:#eefaf2}
 #progress .ptrack{flex:1;height:14px;background:#dcf4e7;border-radius:8px;overflow:hidden;min-width:40px}
 #progress .pfill{height:100%;width:0;background:linear-gradient(90deg,#22b07c,#147a52);border-radius:8px;transition:width .35s ease}
 #progress .pcount{font-weight:800;color:#147a52;font-size:.92rem;white-space:nowrap}
-@media(max-width:640px){.wrap{padding:10px}section{padding:14px}.viz{padding:12px 8px}.teach{padding:14px}.opts{grid-template-columns:1fr}h1{font-size:1.7rem}#progress{padding-inline-end:158px}#progress .pcount{display:none}#progress .plabel{font-size:.92rem}}
+@media(max-width:640px){.wrap{padding:10px}section{padding:14px}.viz{padding:12px 8px}.teach{padding:14px}.opts{grid-template-columns:1fr}h1{font-size:1.7rem}#progress .pcount{display:none}#progress .plabel{font-size:.92rem}}
 
 .skilltag{display:inline-block;background:#dcf4e7;color:#147a52;border-radius:8px;padding:2px 10px;font-size:.85rem;font-weight:800}
 .skillgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:10px;margin:12px 0}
@@ -228,6 +228,10 @@ html body .bp-field,html body .bp-field input,html body .bp-field textarea,html 
 html body .bp-field input,html body .bp-field textarea{font-size:16px!important}
 html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!important;overflow-wrap:break-word!important}
 @media(max-width:640px){
+  /* Entry/login bar below sticky progress+coins bar so it never covers the coin counter */
+  html body .bp-bar{top:calc(56px + env(safe-area-inset-top))!important;left:8px!important;z-index:35!important}
+  #progress{padding-inline-end:14px!important}
+  #progress .pin{gap:8px}
   html body .bp-card{padding:20px 16px!important}
   html body .bp-gate{padding:10px!important}
   html body .bp-card{width:calc(100vw - 20px)!important;width:calc(100dvw - 20px)!important;max-width:calc(100vw - 20px)!important;max-width:calc(100dvw - 20px)!important}
@@ -258,8 +262,10 @@ try{BP.init({courseId:'finance-elementary',title:'חינוך פיננסי ליס
 let identity=null;try{identity=JSON.parse(localStorage.getItem('bp-student-identity')||'null')}catch(e){}
 function saveIdentity(name){identity={name:name,id:(identity&&identity.name===name&&identity.id)||('g-'+Math.random().toString(36).slice(2,10))};try{localStorage.setItem('bp-student-identity',JSON.stringify(identity))}catch(e){}try{BP.track('identity','student','identity',null,null,{student:name,studentId:identity.id,course:'finance-elementary'})}catch(e){}}
 const gf=document.getElementById('guestForm'),gn=document.getElementById('guestName'),gm=document.getElementById('guestMsg'),gh=document.getElementById('guestHello');
-if(identity&&identity.name){gn.value=identity.name;gh.hidden=false;gh.textContent='שלום '+identity.name+', אפשר להמשיך ללמוד.'}
-gf.addEventListener('submit',e=>{e.preventDefault();const n=gn.value.trim();if(!n){gm.textContent='צריך למלא שם תלמיד/ה כדי להתחיל.';gm.classList.add('on');gn.focus();return}gm.classList.remove('on');saveIdentity(n);gh.hidden=false;gh.textContent='שלום '+n+', אפשר להמשיך ללמוד.';startLearning()});
+function showKnown(){gn.value=identity.name;gh.hidden=false;gh.innerHTML='שלום '+identity.name+', אפשר להמשיך ללמוד. <button type="button" id="switchStudent" style="background:none;border:none;color:var(--subject-dark,#147a52);font:inherit;font-weight:800;text-decoration:underline;cursor:pointer;padding:0">החלפת תלמיד/ה</button>';gf.querySelector('label').hidden=true;gf.querySelector('.guestrow').hidden=true;gf.querySelector('.guestnote').hidden=true;document.getElementById('switchStudent').onclick=()=>{gf.querySelector('label').hidden=false;gf.querySelector('.guestrow').hidden=false;gf.querySelector('.guestnote').hidden=false;gn.value='';gn.focus()}}
+if(!identity||!identity.name){try{const bn=(localStorage.getItem('bp-guest-name')||'').trim();if(bn)gn.value=bn}catch(e){}}
+if(identity&&identity.name)showKnown();
+gf.addEventListener('submit',e=>{e.preventDefault();const n=gn.value.trim();if(!n){gm.textContent='צריך למלא שם תלמיד/ה כדי להתחיל.';gm.classList.add('on');gn.focus();return}gm.classList.remove('on');saveIdentity(n);try{localStorage.setItem('bp-guest-name',n)}catch(e){}showKnown();startLearning()});
 function requireName(){if(identity&&identity.name)return true;gm.textContent='קודם מלאו שם תלמיד/ה למעלה.';gm.classList.add('on');gn.scrollIntoView({behavior:'smooth',block:'center'});gn.focus();return false}
 function startLearning(){if(!requireName())return;document.getElementById(TOPICS[0].id).scrollIntoView({behavior:'smooth'})}
 let answered=0,correct=0,streak=0,coins=0;
