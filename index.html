@@ -83,14 +83,14 @@ footer{border-top:1px solid #e7dfd0;padding:24px 0 34px;text-align:center;color:
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://briefprep.io/">
 <link rel="alternate" hreflang="he" href="https://briefprep.io/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "BriefPrep", "url": "https://briefprep.io/", "logo": "https://briefprep.io/favicon.svg"}, {"@type": "WebSite", "name": "BriefPrep", "description": "אתרי למידה מותאמים אישית למורים, בתי ספר וחברות. מנוע AI ברקע מתאים את החומר לכל משתמש, עוקב אחרי הרמה ומוציא תובנות על חוזקות ופערים.", "url": "https://briefprep.io/", "inLanguage": "he", "publisher": {"@type": "Organization", "name": "BriefPrep", "url": "https://briefprep.io/", "logo": "https://briefprep.io/favicon.svg"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://briefprep.io/#org", "name": "BriefPrep", "url": "https://briefprep.io/", "logo": "https://briefprep.io/apple-touch-icon.png", "description": "BriefPrep הופכת חומר לימוד או הדרכה קיים לאתר לימוד קצר וממותג בנייד, תוך 2 עד 3 ימים.", "telephone": "+972-52-872-1575", "areaServed": "IL", "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "telephone": "+972-52-872-1575", "availableLanguage": ["he", "en"]}}, {"@type": "WebSite", "@id": "https://briefprep.io/#site", "name": "BriefPrep", "url": "https://briefprep.io/", "inLanguage": ["he", "en"], "publisher": {"@id": "https://briefprep.io/#org"}}]}</script>
 <!-- /BriefPrep SEO -->
 </head>
 <body>
 <header><div class="wrap topbar">
 <a class="brand" href="/" aria-label="BriefPrep"><img src="/favicon.svg" alt=""><span>BriefPrep</span></a>
 <div class="top-actions">
-<a class="login" href="/briefprep-mockup-screens.html" data-i18n="login">כניסה לחשבון</a>
+<a class="login" href="/login/" data-i18n="login">כניסה לחשבון</a>
 <div class="lang" role="group" aria-label="Language">
 <button type="button" id="lang-he" aria-pressed="true">עברית</button>
 <button type="button" id="lang-en" aria-pressed="false">EN</button>
@@ -111,7 +111,7 @@ footer{border-top:1px solid #e7dfd0;padding:24px 0 34px;text-align:center;color:
 <p class="promo-cap" id="promo-cap"></p>
 </section>
 <section class="choose" aria-label="Choose">
-<a class="choice teachers" id="card-teachers" href="/briefprep-teachers.html">
+<a class="choice teachers" id="card-teachers" href="/teachers/">
 <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9L12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg></span>
 <h2 data-i18n="tTitle">מורים ובתי ספר</h2>
 <p data-i18n="tText">כל חומר למבחן הופך לחוויית לימוד בטלפון של כל תלמיד, במיתוג שלכם.</p>
@@ -122,7 +122,7 @@ footer{border-top:1px solid #e7dfd0;padding:24px 0 34px;text-align:center;color:
 </ul>
 <span class="cta"><span data-i18n="tCta">לדף המורים</span><span class="arrow" aria-hidden="true">→</span></span>
 </a>
-<a class="choice companies" id="card-companies" href="/briefprep-business.html">
+<a class="choice companies" id="card-companies" href="/business/">
 <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span>
 <h2 data-i18n="cTitle">חברות וארגונים</h2>
 <p data-i18n="cText">קליטת עובדים והדרכות חובה כאתר ממותג שעובדים באמת פותחים ומסיימים.</p>
@@ -148,18 +148,16 @@ footer{border-top:1px solid #e7dfd0;padding:24px 0 34px;text-align:center;color:
 <div class="chips">
 <a class="chip" href="/finance-elementary.html" data-i18n="exFin">חינוך פיננסי כיתות ג׳–ו׳</a>
 <a class="chip" href="/math6-practice.html" data-i18n="exMath">מתמטיקה כיתה ו׳</a>
-<a class="chip" href="/science4-animals.html" data-i18n="exSci">מדעים כיתה ד׳</a>
-<a class="chip" href="/tanach6.html" data-i18n="exTanach">תנ״ך כיתה ו׳</a>
-<a class="chip" href="/english6.html" data-i18n="exEng">אנגלית כיתה ו׳</a>
 <a class="chip" href="/math6-diagnostic.html" data-i18n="exDiag">משחק אבחון במתמטיקה</a>
+<a class="chip" href="/examples/" data-i18n="exAll">לכל הדוגמאות</a>
 </div>
 </section>
 </main>
-<footer><div class="wrap" data-i18n="footer">כל הזכויות שמורות ל־BriefPrep</div></footer>
+<style>.bpf{background:#14342b;color:#dcebe4;font-size:16px;line-height:1.6;padding:26px 0}.bpf .in{max-width:1120px;margin:0 auto;padding:0 20px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:center}.bpf a{color:#fff;text-decoration:none;padding:8px 0;min-height:44px;display:inline-flex;align-items:center}.bpf a:hover,.bpf a:focus-visible{text-decoration:underline}.bpf .c{flex-basis:100%;text-align:center;font-size:14px;color:#b9d2c7}</style><footer class="bpf"><nav class="in" aria-label="קישורי האתר"><a href="/" data-i18n="fH">דף הבית</a><a href="/teachers/" data-i18n="fT">מורים ובתי ספר</a><a href="/business/" id="fC" data-i18n="cTitle">חברות וארגונים</a><a href="/examples/" data-i18n="fE">דוגמאות</a><a href="/login/" data-i18n="fL">כניסה</a><a href="https://wa.me/972528721575" rel="noopener">WhatsApp</a><a href="tel:+972528721575" dir="ltr">052-8721575</a><span class="c" data-i18n="footer">כל הזכויות שמורות ל־BriefPrep</span></nav></footer>
 <script>
 var I18N={
-he:{title:"BriefPrep - אתרי לימוד ממותגים למורים ולחברות",login:"כניסה לחשבון",eyebrow:"אתרי לימוד ממותגים, מוכנים תוך 2 עד 3 ימים",h1:"החומר שלכם, כאתר לימוד בנייד",sub:"שולחים חומר לימוד או הדרכה כמו שהוא, ומקבלים אתר מיני ממותג עם הקראה, תרגול ומעקב אחרי מי למד ומה הובן. בלי להתקין כלום, מקישור אחד.",tTitle:"מורים ובתי ספר",tText:"כל חומר למבחן הופך לחוויית לימוד בטלפון של כל תלמיד, במיתוג שלכם.",t1:"הקראה, כרטיסיות, משחקי תרגול ומבחן עם משוב מיידי",t2:"לוח בקרה למורה: מי תרגל, כמה, ומה צריך חיזוק",t3:"אתם שולחים חומר, אנחנו בונים הכול",tCta:"לדף המורים",cTitle:"חברות וארגונים",cText:"קליטת עובדים והדרכות חובה כאתר ממותג שעובדים באמת פותחים ומסיימים.",c1:"עובד חדש מגיע מוכן, כבר מהיום הראשון",c2:"מעקב השלמה והבנה לכל עובד ולכל צוות",c3:"פיילוט חינם של 14 יום, בלי כרטיס אשראי",cCta:"לדף החברות",howTitle:"איך זה עובד",s1t:"שולחים חומר",s1p:"PDF, מצגת, צילומים או מסמך, כמו שהוא. לא צריך לכתוב שום דבר מחדש.",s2t:"אנחנו בונים אתר",s2p:"תוך 2 עד 3 ימים: פרקים קצרים, הקראה, תרגול ובדיקת הבנה, במיתוג שלכם.",s3t:"שולחים קישור ורואים תוצאות",s3p:"קישור אחד בוואטסאפ או במייל, ובלוח הבקרה רואים מי נכנס, תרגל והתקדם.",exTitle:"דוגמאות חיות",exText:"אתרים אמיתיים שכבר עובדים אצל תלמידים. היכנסו כאורח עם שם בלבד.",exFin:"חינוך פיננסי כיתות ג׳–ו׳",exMath:"מתמטיקה כיתה ו׳",exSci:"מדעים כיתה ד׳",exTanach:"תנ״ך כיתה ו׳",exEng:"אנגלית כיתה ו׳",exDiag:"משחק אבחון במתמטיקה",footer:"כל הזכויות שמורות ל־BriefPrep",companiesHref:"/briefprep-business.html",promoCap:"58 שניות: מה BriefPrep עושה"},
-en:{title:"BriefPrep - Branded learning mini-sites for teachers and companies",login:"Sign in",eyebrow:"Branded learning mini-sites, ready in 2 to 3 days",h1:"Your material, as a learning site on every phone",sub:"Send your learning or training material as it is, and get a branded mini-site with narration, practice and tracking of who learned and what landed. Nothing to install, one link.",tTitle:"Teachers and schools",tText:"Any exam material becomes a learning experience on every student's phone, under your brand.",t1:"Narration, flashcards, practice games and a quiz with instant feedback",t2:"Teacher dashboard: who practiced, how much, and what needs work",t3:"You send the material, we build everything",tCta:"For teachers",cTitle:"Companies and organizations",cText:"Onboarding and mandatory training as a branded site employees actually open and finish.",c1:"New hires arrive ready, from day one",c2:"Completion and comprehension tracking per employee and team",c3:"Free 14-day pilot, no credit card",cCta:"For companies",howTitle:"How it works",s1t:"Send your material",s1p:"A PDF, deck, photos or a document, as it is. No rewriting needed.",s2t:"We build the site",s2p:"Within 2 to 3 days: short chapters, narration, practice and comprehension checks, in your branding.",s3t:"Share one link, see results",s3p:"One link by WhatsApp or email, and the dashboard shows who entered, practiced and progressed.",exTitle:"Live examples",exText:"Real sites already in use by students. Enter as a guest with just a name.",exFin:"Financial education, grades 3-6",exMath:"Math, grade 6",exSci:"Science, grade 4",exTanach:"Tanach, grade 6",exEng:"English, grade 6",exDiag:"Math diagnostic game",footer:"All rights reserved to BriefPrep",companiesHref:"/briefprep-companies.html",promoCap:"58 seconds: what BriefPrep does"}
+he:{title:"BriefPrep - אתרי לימוד ממותגים למורים ולחברות",login:"כניסה לחשבון",eyebrow:"אתרי לימוד ממותגים, מוכנים תוך 2 עד 3 ימים",h1:"החומר שלכם, כאתר לימוד בנייד",sub:"שולחים חומר לימוד או הדרכה כמו שהוא, ומקבלים אתר מיני ממותג עם הקראה, תרגול ומעקב אחרי מי למד ומה הובן. בלי להתקין כלום, מקישור אחד.",tTitle:"מורים ובתי ספר",tText:"כל חומר למבחן הופך לחוויית לימוד בטלפון של כל תלמיד, במיתוג שלכם.",t1:"הקראה, כרטיסיות, משחקי תרגול ומבחן עם משוב מיידי",t2:"לוח בקרה למורה: מי תרגל, כמה, ומה צריך חיזוק",t3:"אתם שולחים חומר, אנחנו בונים הכול",tCta:"לדף המורים",cTitle:"חברות וארגונים",cText:"קליטת עובדים והדרכות חובה כאתר ממותג שעובדים באמת פותחים ומסיימים.",c1:"עובד חדש מגיע מוכן, כבר מהיום הראשון",c2:"מעקב השלמה והבנה לכל עובד ולכל צוות",c3:"פיילוט חינם של 14 יום, בלי כרטיס אשראי",cCta:"לדף החברות",howTitle:"איך זה עובד",s1t:"שולחים חומר",s1p:"PDF, מצגת, צילומים או מסמך, כמו שהוא. לא צריך לכתוב שום דבר מחדש.",s2t:"אנחנו בונים אתר",s2p:"תוך 2 עד 3 ימים: פרקים קצרים, הקראה, תרגול ובדיקת הבנה, במיתוג שלכם.",s3t:"שולחים קישור ורואים תוצאות",s3p:"קישור אחד בוואטסאפ או במייל, ובלוח הבקרה רואים מי נכנס, תרגל והתקדם.",exTitle:"דוגמאות חיות",exText:"אתרים אמיתיים שכבר עובדים אצל תלמידים. היכנסו כאורח עם שם בלבד.",exFin:"חינוך פיננסי כיתות ג׳–ו׳",exMath:"מתמטיקה כיתה ו׳",exSci:"מדעים כיתה ד׳",exTanach:"תנ״ך כיתה ו׳",exEng:"אנגלית כיתה ו׳",exDiag:"משחק אבחון במתמטיקה",fH:"דף הבית",fT:"מורים ובתי ספר",fE:"דוגמאות",fL:"כניסה",exAll:"לכל הדוגמאות",footer:"כל הזכויות שמורות ל־BriefPrep",companiesHref:"/business/",promoCap:"58 שניות: מה BriefPrep עושה"},
+en:{title:"BriefPrep - Branded learning mini-sites for teachers and companies",login:"Sign in",eyebrow:"Branded learning mini-sites, ready in 2 to 3 days",h1:"Your material, as a learning site on every phone",sub:"Send your learning or training material as it is, and get a branded mini-site with narration, practice and tracking of who learned and what landed. Nothing to install, one link.",tTitle:"Teachers and schools",tText:"Any exam material becomes a learning experience on every student's phone, under your brand.",t1:"Narration, flashcards, practice games and a quiz with instant feedback",t2:"Teacher dashboard: who practiced, how much, and what needs work",t3:"You send the material, we build everything",tCta:"For teachers (Hebrew)",cTitle:"Companies and organizations",cText:"Onboarding and mandatory training as a branded site employees actually open and finish.",c1:"New hires arrive ready, from day one",c2:"Completion and comprehension tracking per employee and team",c3:"Free 14-day pilot, no credit card",cCta:"For companies",howTitle:"How it works",s1t:"Send your material",s1p:"A PDF, deck, photos or a document, as it is. No rewriting needed.",s2t:"We build the site",s2p:"Within 2 to 3 days: short chapters, narration, practice and comprehension checks, in your branding.",s3t:"Share one link, see results",s3p:"One link by WhatsApp or email, and the dashboard shows who entered, practiced and progressed.",exTitle:"Live examples",exText:"Real sites already in use by students. Enter as a guest with just a name.",exFin:"Financial education, grades 3-6",exMath:"Math, grade 6",exSci:"Science, grade 4",exTanach:"Tanach, grade 6",exEng:"English, grade 6",exDiag:"Math diagnostic game",fH:"Home",fT:"Teachers (Hebrew)",fE:"Examples (Hebrew)",fL:"Sign in",exAll:"All examples (Hebrew)",footer:"All rights reserved to BriefPrep",companiesHref:"/en/business/",promoCap:"58 seconds: what BriefPrep does"}
 };
 function setLang(lang){
 var dict=I18N[lang]||I18N.he;
@@ -167,7 +165,7 @@ document.documentElement.lang=lang;
 document.documentElement.dir=lang==="he"?"rtl":"ltr";
 document.title=dict.title;
 document.querySelectorAll("[data-i18n]").forEach(function(el){var k=el.getAttribute("data-i18n");if(dict[k])el.textContent=dict[k];});
-document.getElementById("card-companies").href=dict.companiesHref;
+document.getElementById("card-companies").href=dict.companiesHref;document.getElementById("fC").href=dict.companiesHref;
 document.getElementById("lang-he").setAttribute("aria-pressed",lang==="he"?"true":"false");
 document.getElementById("lang-en").setAttribute("aria-pressed",lang==="en"?"true":"false");
 try{localStorage.setItem("bp-lang",lang);}catch(e){} if(promoLang!==lang){promoLang=lang;promoEnsure(function(){});}else{promoReset();}
@@ -200,5 +198,5 @@ var saved=null;try{saved=localStorage.getItem("bp-lang");}catch(e){}
 var initLang=param==="en"||param==="he"?param:(saved==="en"?"en":"he");setLang(initLang);
 })();
 </script>
-</body>
+<script src="/bp-config.js"></script><script src="/bp-measure.js"></script></body>
 </html>

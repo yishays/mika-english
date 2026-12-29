@@ -1,21 +1,22 @@
 # BriefPrep
 
-> BriefPrep builds branded, adaptive learning mini-sites from client material in 2-3 days, for teachers/schools and for company onboarding/training. An AI engine in the background adapts the material to each user, tracks their level, and surfaces insights on strengths and gaps for the teacher, parent or manager.
+> BriefPrep turns learning or training material a client already has (PDF, slides, photos, documents) into a short branded learning site that opens on any phone from one link, in 2 to 3 days. Two audiences: teachers and schools, and companies. Based in Israel. Sites in Hebrew and English.
+
+## What a site includes
+- Short chapters, narration, practice and a quiz with instant feedback
+- A dashboard: who entered, what they completed and how they scored
+- No app and no LMS to install
 
 ## Main pages
-- [Homepage (Hebrew/English)](https://briefprep.io/)
-- [Teachers and schools (Hebrew)](https://briefprep.io/briefprep-teachers.html)
-- [Companies (Hebrew)](https://briefprep.io/briefprep-business.html)
-- [Companies (English)](https://briefprep.io/briefprep-companies.html): free 14-day pilot, one topic/site, up to 50 learners.
+- [Home](https://briefprep.io/): Hebrew, with an English switch
+- [Teachers and schools](https://briefprep.io/teachers/): Hebrew
+- [Companies](https://briefprep.io/business/): Hebrew
+- [Companies in English](https://briefprep.io/en/business/)
+- [Examples](https://briefprep.io/examples/): live learning sites, Hebrew
 
-## Live examples
-- [Grade 6 maths](https://briefprep.io/math6-practice.html)
-- [Grade 3 maths](https://briefprep.io/math3-practice.html)
-- [Grade 4 science: animals](https://briefprep.io/science4-animals.html)
-- [Grade 6 Tanach](https://briefprep.io/tanach6.html)
-- [Grade 6 English exam review](https://briefprep.io/english6.html)
-- [Grade 6 maths diagnostic game](https://briefprep.io/math6-diagnostic.html)
+## Prices (December 2026)
+- Teachers: setup 650 ILS including a first course. Then 350 ILS a month for up to 3 courses, or 250 ILS per site plus 119 ILS a month for hosting.
+- Companies: free 14-day pilot, one topic, up to 50 learners, no credit card. Then 1,590 ILS per site for up to 50 learners. The English page lists 490 USD.
 
-## Notes
-- Teach-first, visual-first, narration, practice, worked solutions, progress tracking.
-- Student metrics go to teachers/parents/managers in a dashboard, not to young students.
+## Contact
+- WhatsApp and phone: +972-52-872-1575

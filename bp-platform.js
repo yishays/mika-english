@@ -572,3 +572,20 @@
 
   window.BP = BP;
 })();
+
+/* BriefPrep link strip at the bottom of the public example courses only (added 2026-12-29) */
+(function () {
+  var PAGES = ["finance-elementary.html", "math6-practice.html", "math6-diagnostic.html", "math3-practice.html", "science4-animals.html", "english6.html", "tanach6.html", "briefstyle-game.html"];
+  var page = location.pathname.split('/').pop();
+  if (page && page.indexOf('.') < 0) page += '.html';
+  if (location.pathname.split('/').length !== 2 || PAGES.indexOf(page) < 0) return;
+  function add() {
+    if (document.getElementById('bpStrip')) return;
+    var d = document.createElement('div');
+    d.id = 'bpStrip'; d.dir = 'rtl';
+    d.style.cssText = 'clear:both;box-sizing:border-box;width:100%;background:#14342b;color:#fff;text-align:center;padding:16px 16px 24px;font:600 16px/1.6 Assistant,Arial,sans-serif';
+    d.innerHTML = 'האתר נבנה ב־<a href="/" style="color:#fff">BriefPrep</a>. מורים? <a href="/teachers/" style="color:#fbbf23;display:inline-block;padding:10px 4px">כך מקבלים אתר כזה לכיתה</a>';
+    document.body.appendChild(d);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
+})();

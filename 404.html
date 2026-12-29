@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><title>העמוד לא נמצא | BriefPrep</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f7f3ea;--card:#fff;--ink:#1c2b26;--muted:#5b6b64;--green:#0c7a63;--green-dark:#095c4b;--green-soft:#e3f0ea;--green-border:#c4ddd2;--dark:#14342b;--amber:#fbbf23;--radius:10px}
+*{box-sizing:border-box}html,body{margin:0;padding:0;overflow-x:hidden}
+body{background:var(--cream);color:var(--ink);font-family:"Assistant",system-ui,sans-serif;font-size:18px;line-height:1.55}
+h1,h2,h3,.brand{font-family:"Rubik","Assistant",sans-serif;line-height:1.15;margin:0}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{padding:22px 0 6px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:800}
+.brand img{width:40px;height:40px;border-radius:9px;display:block}
+.top-actions{display:flex;align-items:center;gap:10px}
+.lang{display:flex;background:#fff;border:1px solid var(--green-border);border-radius:9px;overflow:hidden}
+.lang button{border:0;background:transparent;padding:8px 14px;font:inherit;font-weight:700;font-size:15px;color:var(--muted);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--green);color:#fff}
+.login{font-weight:700;font-size:15px;color:var(--green-dark);background:#fff;border:1px solid var(--green-border);border-radius:9px;padding:8px 14px}
+.hero{text-align:center;padding:52px 0 34px}
+.eyebrow{display:inline-block;background:var(--green-soft);color:var(--green-dark);font-weight:700;font-size:15px;border-radius:8px;padding:5px 14px;margin-bottom:18px}
+.hero h1{font-size:clamp(34px,5.2vw,58px);font-weight:800}
+.hero p{max-width:720px;margin:18px auto 0;color:var(--muted);font-size:clamp(18px,2.2vw,22px)}
+.choose{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:14px 0 8px}
+.choice{background:var(--card);border:1px solid #e7dfd0;border-top:6px solid var(--green);border-radius:var(--radius);padding:34px 32px 30px;display:flex;flex-direction:column;gap:14px;transition:transform .15s ease,box-shadow .15s ease}
+.choice:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(20,52,43,.12)}
+.choice.companies{border-top-color:var(--dark)}
+.icon{width:58px;height:58px;border-radius:10px;background:var(--green);display:flex;align-items:center;justify-content:center}
+.companies .icon{background:var(--dark)}
+.icon svg{width:32px;height:32px}
+.choice h2{font-size:30px;font-weight:800}
+.choice p{margin:0;color:var(--muted)}
+.choice ul{margin:2px 0 6px;padding:0;list-style:none;display:grid;gap:8px}
+.choice li{display:flex;gap:9px;align-items:flex-start;font-size:17px}
+.choice li::before{content:"";flex:0 0 auto;width:9px;height:9px;border-radius:3px;background:var(--amber);margin-top:9px}
+.cta{margin-top:auto;display:inline-flex;align-items:center;gap:9px;align-self:flex-start;background:var(--green);color:#fff;font-family:"Rubik",sans-serif;font-weight:700;font-size:18px;border-radius:9px;padding:13px 24px}
+.companies .cta{background:var(--dark)}
+.cta .arrow{font-size:20px;line-height:1}
+html[dir="rtl"] .cta .arrow{transform:scaleX(-1)}
+.how{padding:46px 0 6px;text-align:center}
+.how h2{font-size:30px;font-weight:800;margin-bottom:24px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;text-align:start}
+.step{background:#fff;border:1px solid #e7dfd0;border-radius:var(--radius);padding:24px}
+.step .num{width:36px;height:36px;border-radius:9px;background:var(--green-soft);color:var(--green-dark);font-family:"Rubik",sans-serif;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.step h3{font-size:20px;margin-bottom:6px}
+.step p{margin:0;color:var(--muted);font-size:16.5px}
+.examples{padding:42px 0 54px;text-align:center}
+.examples h2{font-size:24px;font-weight:800;margin-bottom:8px}
+.examples p{color:var(--muted);margin:0 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chip{background:#fff;border:1px solid var(--green-border);border-radius:9px;padding:10px 18px;font-weight:700;font-size:16px;color:var(--green-dark)}
+.chip:hover{background:var(--green-soft)}
+footer{border-top:1px solid #e7dfd0;padding:24px 0 34px;text-align:center;color:var(--muted);font-size:15px}
+.promo{max-width:860px;margin:6px auto 8px}
+.promo-frame{position:relative;background:#14342b;border:1px solid var(--green-border);border-radius:10px;overflow:hidden;box-shadow:0 14px 34px rgba(20,52,43,.14)}
+.promo video{display:block;width:100%;aspect-ratio:16/9;background:#14342b}
+.promo-play{position:absolute;inset:0;width:100%;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.promo-play span{width:76px;height:76px;border-radius:50%;background:var(--green);color:#fff;font-size:30px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.promo-cap{text-align:center;color:var(--muted);font-size:16px;margin:10px 0 0}
+@media (max-width:760px){body{font-size:17px}.hero{padding:36px 0 26px}.choose{grid-template-columns:1fr;gap:16px}.choice{padding:26px 22px}.cta{align-self:stretch;justify-content:center}.steps{grid-template-columns:1fr}.brand{font-size:23px}.login{display:none}}
+</style>
+</head><body><header><div class="wrap topbar"><a class="brand" href="/"><img src="/favicon.svg" alt=""><span>BriefPrep</span></a></div></header>
+<main class="wrap"><section class="hero"><h1>העמוד לא נמצא</h1><p>אולי הכתובת השתנתה. אפשר להמשיך מכאן:</p></section><div class="chips" style="padding-bottom:60px"><a class="chip" href="/teachers/">מורים ובתי ספר</a><a class="chip" href="/business/">חברות וארגונים</a><a class="chip" href="/examples/">דוגמאות</a><a class="chip" href="/login/">כניסה</a></div></main>
+<style>.bpf{background:#14342b;color:#dcebe4;font-size:16px;line-height:1.6;padding:26px 0}.bpf .in{max-width:1120px;margin:0 auto;padding:0 20px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:center}.bpf a{color:#fff;text-decoration:none;padding:8px 0;min-height:44px;display:inline-flex;align-items:center}.bpf a:hover,.bpf a:focus-visible{text-decoration:underline}.bpf .c{flex-basis:100%;text-align:center;font-size:14px;color:#b9d2c7}</style><footer class="bpf"><nav class="in" aria-label="קישורי האתר"><a href="/">דף הבית</a><a href="/teachers/">מורים ובתי ספר</a><a href="/business/">חברות וארגונים</a><a href="/examples/">דוגמאות</a><a href="/login/">כניסה</a><a href="https://wa.me/972528721575" rel="noopener">WhatsApp</a><a href="tel:+972528721575" dir="ltr">052-8721575</a><span class="c">כל הזכויות שמורות ל־BriefPrep</span></nav></footer></body></html>
