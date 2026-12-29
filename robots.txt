@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /mika-bat-mitzvah/
 
 Sitemap: https://briefprep.io/sitemap.xml
