@@ -39,7 +39,7 @@ button.ghost{background:#e8f7ef;color:#0c5c4a;border:1px solid #0c7a63}
 .card .e{font-size:3rem}.card b{display:block;font-size:1.1rem;color:#0c5c4a}
 .q{background:#f4fbf7;border-radius:8px;padding:16px;margin:14px 0}.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .opts button{background:#fff;color:#17301f;border:2px solid #bfe3d4;text-align:right}
-.opts button.right{background:#c8f2dc;border-color:#0c7a63}.opts button.wrong{background:#ffe0d6;border-color:#e07856}
+.opts button.right{background:#c8f2dc;border-color:#0c7a63}.opts button.wrong{background:#ffe0d6;border-color:#e07856}.opts button:disabled{cursor:default;opacity:.82}.opts button.wrong:disabled{opacity:.62}
 .sol{background:#fff7e8;border-radius:8px;padding:10px;margin-top:10px}
 #stop{position:fixed;bottom:16px;inset-inline-start:16px;z-index:9;background:#e07856}
 footer{text-align:center;padding:24px;opacity:.75}
@@ -225,7 +225,7 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
 <header class="home" id="home"><div class="brandbar"><div class="brand"><span class="paw" role="img" aria-label="מדעים"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet"><g fill="#fff"><ellipse cx="12" cy="15.5" rx="4.6" ry="3.6"/><ellipse cx="5.2" cy="10.5" rx="2" ry="2.7" transform="rotate(-18 5.2 10.5)"/><ellipse cx="9" cy="7.2" rx="2.1" ry="2.9" transform="rotate(-6 9 7.2)"/><ellipse cx="15" cy="7.2" rx="2.1" ry="2.9" transform="rotate(6 15 7.2)"/><ellipse cx="18.8" cy="10.5" rx="2" ry="2.7" transform="rotate(18 18.8 10.5)"/></g></svg></span>BriefPrep</div></div>
 <span class="chip">● מדעים · כיתה ד׳</span><h1>עולם בעלי החיים</h1><p class="sub">מה כל בעלי החיים צריכים כדי לחיות?</p>
 <div class="illus"><svg viewBox="0 0 720 420" role="img" aria-label="שועל בשדה"><rect width="720" height="420" fill="#dcead8"/><circle cx="540" cy="130" r="78" fill="#f2c879"/><circle cx="540" cy="130" r="98" fill="none" stroke="#f2c879" stroke-width="3" opacity=".6"/><path d="M0 300 Q180 210 360 285 T720 270 V420 H0Z" fill="#9dbb9d"/><path d="M0 350 Q220 285 430 340 T720 330 V420 H0Z" fill="#6f9a7d"/><path d="M120 120 q18-16 36 0 M180 95 q16-14 32 0" stroke="#52665a" stroke-width="4" fill="none" stroke-linecap="round"/><g><path d="M150 330 Q90 300 105 255 Q160 285 235 300 Q210 345 150 330Z" fill="#c95d2e"/><path d="M105 255 Q125 300 155 322 Q120 325 105 255Z" fill="#fff3e2"/><ellipse cx="360" cy="300" rx="145" ry="62" fill="#d96f35"/><path d="M455 235 L485 165 L520 225 L565 170 L575 250 Q560 320 490 325 Q440 300 455 235Z" fill="#d96f35"/><path d="M490 325 Q560 320 575 250 Q540 285 500 285Z" fill="#fff3e2"/><circle cx="535" cy="245" r="6" fill="#17301f"/><circle cx="572" cy="272" r="8" fill="#17301f"/><path d="M300 350 v35 M430 350 v35" stroke="#8a4a2b" stroke-width="18" stroke-linecap="round"/></g><path d="M90 380 q5-25 0-40 M640 385 q5-25 0-40" stroke="#e8d98a" stroke-width="4" fill="none"/></svg></div>
-<form class="guestcard" id="guestForm" novalidate><div id="guestHello" class="guesthello" hidden></div><label for="guestName">שם התלמיד/ה</label><div class="guestrow"><input id="guestName" placeholder="למשל: נועה כהן" autocomplete="name" required><button type="submit">שמירה והתחלה</button></div><p class="guestnote">כניסת אורח: רק שם, בלי אימייל ובלי סיסמה. השם נשמר במכשיר ומופיע למורה בדשבורד.</p><div class="guestmsg" id="guestMsg" role="alert"></div></form><div class="firstcard"><div class="k">— הנושא הראשון</div><h2>צורכי קיום</h2><p>הסבר קצר ואז שאלה אחת.</p><button class="bigbtn" type="button" onclick="startLearning()"><span>מתחילים ללמוד</span><span>←</span></button></div>
+<form class="guestcard" id="guestForm" novalidate><div id="guestHello" class="guesthello" hidden></div><label for="guestName">שם או כינוי של התלמיד/ה *</label><div class="guestrow"><input id="guestName" placeholder="למשל: נועה, או כינוי שבחרתם" autocomplete="name" required aria-required="true"><button type="submit">שמירה והתחלה</button></div><p class="guestnote">כניסת אורח: אפשר כינוי במקום שם מלא, בלי אימייל ובלי סיסמה. השם או הכינוי נשמר במכשיר ומופיע למורה בדשבורד כדי לזהות את ההתקדמות.</p><div class="guestmsg" id="guestMsg" role="alert"></div></form><div class="firstcard"><div class="k">— הנושא הראשון</div><h2>צורכי קיום</h2><p>הסבר קצר ואז שאלה אחת.</p><button class="bigbtn" type="button" onclick="startLearning()"><span>מתחילים ללמוד</span><span>←</span></button></div>
 <details class="alltopics"><summary>⌄ לכל הנושאים</summary><nav id="nav"></nav></details>
 <p class="noaccount">אורח עם שם בלבד, בלי אימייל</p></header>
 <main id="main"></main>
@@ -341,7 +341,46 @@ tech:[
 ['אורווה היא בית גידול ל:',['סוסים','פרות','תרנגולות','דגים'],0,'סוסים גרים באורווה.',1],
 ['מנהרה מתחת לכביש עוזרת לחיות:',['לעבור בבטחה','לשחות','לישון ביום','לאכול ביצים'],0,'מעבר חיות מונע דריסה.',3],
 ['חימום בלול בחורף שומר על:',['טמפרטורה מתאימה','צבע נוצות','נדידה','רבייה בלבד'],0,'חימום מספק טמפרטורה מתאימה.',2]]};
-const LS_ID='bp-science4-identity',LS_ATT='bp-science4-first-attempts',LS_RUN='bp-science4-focus-runs';
+const LS_ID='bp-science4-identity',LS_ATT='bp-science4-first-attempts',LS_RUN='bp-science4-focus-runs',LS_PROG='bp-science4-progress-v1';
+/* Core logic: answer order is shuffled once per device+question (stable across
+   reloads, so restored answers line up), while tracking/adaptive always report
+   the ORIGINAL option index. Practice answers/progress persist per student id
+   and restore on load; a first wrong practice answer gets a hint + one retry,
+   and only that first attempt is reported for measurement. Final = one try. */
+let shuffleSeed=0;try{shuffleSeed=parseInt(localStorage.getItem('bp-science4-shuffle-seed')||'0',10);if(!shuffleSeed){shuffleSeed=Math.floor(Math.random()*1e9)+1;localStorage.setItem('bp-science4-shuffle-seed',String(shuffleSeed))}}catch(e){shuffleSeed=1234567}
+let progressStore={};try{progressStore=JSON.parse(localStorage.getItem(LS_PROG)||'{}')||{}}catch(e){progressStore={}}
+function hashSeed(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0)%233279+1}
+function shuffledOpts(q,key){return seededShuffle(q[1].map((o,oi)=>({o,oi})),hashSeed(shuffleSeed+'|'+key))}
+function progKey(){return identity&&identity.name?('name:'+identity.name.trim().replace(/\s+/g,' ').toLowerCase()):studentKey()}
+function progAnswers(){const rec=progressStore[progKey()];return rec&&rec.answers?rec.answers:{}}
+function saveProgress(qid,rec){try{const id=progKey();if(!progressStore[id]||typeof progressStore[id]!=='object')progressStore[id]={answers:{}};if(!progressStore[id].answers)progressStore[id].answers={};progressStore[id].answers[qid]=rec;progressStore[id].updatedAt=Date.now();localStorage.setItem(LS_PROG,JSON.stringify(progressStore))}catch(e){}}
+function restoreProgress(){
+ const boxes=[...document.querySelectorAll('.q[data-qid]:not(.focus-q)')];if(!boxes.length)return;
+ const saved=progAnswers();finalDone=0;finalOk=0;
+ boxes.forEach(box=>{
+  const qid=box.dataset.qid,correct=+box.dataset.correct,isFinal=qid.startsWith('final-'),rec=saved[qid];
+  delete box.dataset.done;delete box.dataset.tries;delete box.dataset.firstChoice;delete box.dataset.ok;
+  const btns=[...box.querySelectorAll('.opts button')];
+  btns.forEach(b=>{b.disabled=false;b.classList.remove('right','wrong')});
+  const fb=box.querySelector('.fb'),fbt=box.querySelector('.fbt'),ghost=fb?fb.querySelector('button.ghost'):null,sol=box.querySelector('.sol');
+  if(fb)fb.hidden=true;if(fbt)fbt.textContent='';if(sol)sol.hidden=true;if(ghost)ghost.hidden=true;
+  if(!rec)return;
+  box.dataset.tries=rec.attempts||1;if(rec.firstChoice!=null)box.dataset.firstChoice=rec.firstChoice;
+  if(rec.done){
+   box.dataset.done='1';box.dataset.ok=rec.ok?'1':'0';
+   btns.forEach(b=>{b.disabled=true;if(+b.dataset.oi===correct)b.classList.add('right');else if(+b.dataset.oi===rec.choice)b.classList.add('wrong')});
+   if(fb)fb.hidden=false;if(ghost)ghost.hidden=false;
+   if(fbt)fbt.textContent=rec.ok?(rec.attempts>1?'🎉 יפה, בניסיון השני!':'🎉 נכון!'):'לא הפעם, וזה בסדר. קראו את ההסבר.';
+   if(isFinal){finalDone++;if(rec.ok)finalOk++}
+  }else if(rec.attempts===1){
+   btns.forEach(b=>{if(+b.dataset.oi===rec.firstChoice){b.disabled=true;b.classList.add('wrong')}});
+   if(fb)fb.hidden=false;if(fbt)fbt.textContent=rec.hint||'לא בדיוק. נסו שוב, יש עוד ניסיון אחד.';
+  }
+ });
+ const score=document.getElementById('score');
+ if(score)score.textContent=finalDone?('עניתם על '+finalDone+' מתוך 14 · נכון: '+finalOk):'';
+ updateProgress();
+}
 let identity=null;try{identity=JSON.parse(localStorage.getItem('bp-student-identity')||localStorage.getItem(LS_ID)||'null')}catch(e){}
 let firstAttempts={};try{firstAttempts=JSON.parse(localStorage.getItem(LS_ATT)||'{}')}catch(e){}
 ensureGuestIdentity();
@@ -358,7 +397,7 @@ function saveGuestIdentity(name){
  const same=!prev.name||prev.name.trim().toLowerCase()===name.toLowerCase();
  identity={name:name,id:same?prev.id:'guest-'+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4),type:'guest',email:null,updatedAt:Date.now()};
  try{localStorage.setItem(LS_ID,JSON.stringify(identity));localStorage.setItem('bp-student-identity',JSON.stringify(identity));localStorage.setItem('bp-science4-device',identity.id)}catch(e){}
- renderGuest();return identity;
+ renderGuest();if((prev.id!==identity.id||prev.name!==identity.name)&&typeof restoreProgress==='function')restoreProgress();return identity;
 }
 function renderGuest(){
  const input=document.getElementById('guestName'),hello=document.getElementById('guestHello');
@@ -372,7 +411,7 @@ function requireGuestName(){
  const typed=input?input.value.trim():'';
  if(typed&&(!identity.name||typed.toLowerCase()!==identity.name.toLowerCase()))saveGuestIdentity(typed);
  if(identity&&identity.name)return true;
- const m=document.getElementById('guestMsg');if(m){m.textContent='כתבו שם תלמיד/ה כדי להתחיל. בלי אימייל.';m.classList.add('on')}
+ const m=document.getElementById('guestMsg');if(m){m.textContent='כתבו שם או כינוי כדי להתחיל. אפשר כינוי במקום שם מלא, בלי אימייל.';m.classList.add('on')}
  const form=document.getElementById('guestForm');if(form)form.scrollIntoView({behavior:'smooth',block:'center'});
  if(input)setTimeout(()=>input.focus(),350);
  return false;
@@ -458,8 +497,7 @@ function buildFocus(){
  document.getElementById('focusScore').textContent='';
  document.getElementById('focusQs').innerHTML=picked.map((item,i)=>{
   const opts=item.q[1].map((o,oi)=>({o,oi}));const shuffled=seededShuffle(opts,seed+i*31+item.bankIdx);
-  const correctPos=shuffled.findIndex(z=>z.oi===item.q[2]);
-  return `<div class="q focus-q"><p><b>${i+1}.</b> ${item.q[0]}</p><div class="opts">${shuffled.map((z,pos)=>`<button onclick="answerFocus(this,'${item.topic}',${item.bankIdx},${pos},${correctPos})">${z.o}</button>`).join('')}</div><div class="fb" hidden><p class="fbt"></p><button class="ghost" onclick="this.nextElementSibling.hidden=false">חשפו הסבר</button><p class="sol" hidden>${item.q[3]}</p></div></div>`}).join('');
+  return `<div class="q focus-q"><p><b>${i+1}.</b> ${item.q[0]}</p><div class="opts">${shuffled.map(z=>`<button type="button" data-oi="${z.oi}" onclick="answerFocus(this,'${item.topic}',${item.bankIdx},${z.oi},${item.q[2]})">${z.o}</button>`).join('')}</div><div class="fb" hidden><p class="fbt"></p><button class="ghost" onclick="this.nextElementSibling.hidden=false">חשפו הסבר</button><p class="sol" hidden>${item.q[3]}</p></div></div>`}).join('');
  try{BP.track('adaptive_focus','focus','build',null,picked.length,{student:identity?identity.name:null,studentId:studentKey(),weak:weak.map(x=>x.topic.id),run})}catch(e){}
  updateAdaptive();
  updateProgress();
@@ -467,12 +505,25 @@ function buildFocus(){
 }
 function answerFocus(btn,topic,bankIdx,choice,correct){
  if(!requireGuestName())return;
- const box=btn.closest('.q');if(box.dataset.done)return;box.dataset.done='1';const ok=choice===correct;
+ const box=btn.closest('.q');if(box.dataset.done)return;const ok=choice===correct;
  const item=BANK[topic][bankIdx];const skill=SKILLS[topic][item[4]];
- [...box.querySelectorAll('.opts button')].forEach((b,i)=>{b.disabled=true;if(i===correct)b.classList.add('right');else if(i===choice)b.classList.add('wrong')});
- box.querySelector('.fb').hidden=false;box.querySelector('.fbt').textContent=ok?'🎉 נכון!':'לא הפעם, וזה בסדר. קראו את ההסבר.';
- const isFirst=recordAttempt('focus-'+topic+'-'+bankIdx,topic,skill,ok);
- saveAttemptDb('focus-'+topic+'-'+bankIdx,topic,skill,choice,ok,isFirst);try{BP.trackAnswer(topic,'focus-q'+(bankIdx+1),choice,ok,{topic,skill:skill[0],skillLabel:skill[1],first:isFirst,adaptive:true,student:identity?identity.name:null,studentId:studentKey()})}catch(e){}
+ const tries=(+box.dataset.tries||0)+1;box.dataset.tries=tries;
+ const fb=box.querySelector('.fb'),ghost=fb.querySelector('button.ghost');
+ if(!ok&&tries===1){
+  btn.disabled=true;btn.classList.add('wrong');box.dataset.firstChoice=choice;
+  fb.hidden=false;if(ghost)ghost.hidden=true;
+  box.querySelector('.fbt').textContent='לא בדיוק. רמז: חשבו על '+skill[1]+'. נסו שוב, יש עוד ניסיון אחד.';
+  const isFirst=recordAttempt('focus-'+topic+'-'+bankIdx,topic,skill,ok);
+  saveAttemptDb('focus-'+topic+'-'+bankIdx,topic,skill,choice,ok,isFirst);try{BP.trackAnswer(topic,'focus-q'+(bankIdx+1),choice,ok,{topic,skill:skill[0],skillLabel:skill[1],first:isFirst,adaptive:true,attempt:1,student:identity?identity.name:null,studentId:studentKey()})}catch(e){}
+  encourage(false);updateAdaptive();updateProgress();return;
+ }
+ box.dataset.done='1';box.dataset.ok=ok?'1':'0';
+ [...box.querySelectorAll('.opts button')].forEach(b=>{b.disabled=true;if(+b.dataset.oi===correct)b.classList.add('right');else if(+b.dataset.oi===choice)b.classList.add('wrong')});
+ fb.hidden=false;if(ghost)ghost.hidden=false;box.querySelector('.fbt').textContent=ok?(tries>1?'🎉 יפה, בניסיון השני!':'🎉 נכון!'):'לא הפעם, וזה בסדר. קראו את ההסבר.';
+ if(tries===1){
+  const isFirst=recordAttempt('focus-'+topic+'-'+bankIdx,topic,skill,ok);
+  saveAttemptDb('focus-'+topic+'-'+bankIdx,topic,skill,choice,ok,isFirst);try{BP.trackAnswer(topic,'focus-q'+(bankIdx+1),choice,ok,{topic,skill:skill[0],skillLabel:skill[1],first:isFirst,adaptive:true,attempt:1,student:identity?identity.name:null,studentId:studentKey()})}catch(e){}
+ }
  focusDone++;if(ok)focusOk++;encourage(ok);
  document.getElementById('focusScore').textContent=focusDone===focusTotal?'סיימתם! אפשר לנסות שאלות חדשות.':'';
  if(focusDone===focusTotal)showEncourage('🏁','סיימתם את התרגול האישי!','התרגול הבא יתאים את עצמו למה שכבר שלטתם בו ולמה שכדאי לחזק.');
@@ -490,18 +541,36 @@ function resetAdaptive(){startNewRound()}
 
 function qhtml(q,topic,idx,final){
  const sk=skillFor(topic,idx,final);
- return `<div class="q" data-topic="${sk.topic}" data-skill="${sk.skill[0]}"><p><b>${idx+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,i)=>`<button onclick="answer(this,'${topic}',${idx},${i},${q[2]},${final?1:0})">${o}</button>`).join('')}</div>
+ const qid=(final?'final-':topic+'-')+idx;
+ const opts=shuffledOpts(q,qid);
+ return `<div class="q" data-qid="${qid}" data-correct="${q[2]}" data-topic="${sk.topic}" data-skill="${sk.skill[0]}"><p><b>${idx+1}.</b> ${q[0]}</p><div class="opts">${opts.map(z=>`<button type="button" data-oi="${z.oi}" onclick="answer(this,'${topic}',${idx},${z.oi},${q[2]},${final?1:0})">${z.o}</button>`).join('')}</div>
  <div class="fb" hidden><p class="fbt"></p><button class="ghost" onclick="this.nextElementSibling.hidden=false">חשפו הסבר</button><p class="sol" hidden>${q[3]}</p></div></div>`}
 let finalOk=0,finalDone=0;
 function answer(btn,topic,idx,choice,correct,isFinal){
  if(!requireGuestName())return;
- const box=btn.closest('.q');if(box.dataset.done)return;box.dataset.done='1';const ok=choice===correct;
- [...box.querySelectorAll('.opts button')].forEach((b,i)=>{b.disabled=true;if(i===correct)b.classList.add('right');else if(i===choice)b.classList.add('wrong')});
- box.querySelector('.fb').hidden=false;
- box.querySelector('.fbt').textContent=ok?'🎉 נכון!':'לא הפעם, וזה בסדר. קראו את ההסבר.';
+ const box=btn.closest('.q');if(box.dataset.done)return;const ok=choice===correct;
  const sk=skillFor(topic,idx,isFinal);
- const isFirst=recordAttempt((isFinal?'final-':'practice-')+sk.topic+'-'+idx,sk.topic,sk.skill,ok);
- saveAttemptDb((isFinal?'final-':'practice-')+sk.topic+'-'+idx,sk.topic,sk.skill,choice,ok,isFirst);try{BP.trackAnswer(sk.topic,(isFinal?'final-q':'q')+(idx+1),choice,ok,{topic:sk.topic,skill:sk.skill[0],skillLabel:sk.skill[1],first:isFirst,final:!!isFinal,student:identity?identity.name:null,studentId:studentKey()})}catch(e){}
+ const qid=(isFinal?'final-':topic+'-')+idx;
+ const tries=(+box.dataset.tries||0)+1;box.dataset.tries=tries;
+ const fb=box.querySelector('.fb'),ghost=fb.querySelector('button.ghost');
+ if(!ok&&!isFinal&&tries===1){
+  btn.disabled=true;btn.classList.add('wrong');box.dataset.firstChoice=choice;
+  const hint='לא בדיוק. רמז: חשבו על '+sk.skill[1]+'. נסו שוב, יש עוד ניסיון אחד.';
+  fb.hidden=false;if(ghost)ghost.hidden=true;box.querySelector('.fbt').textContent=hint;
+  const isFirst=recordAttempt('practice-'+sk.topic+'-'+idx,sk.topic,sk.skill,ok);
+  saveAttemptDb('practice-'+sk.topic+'-'+idx,sk.topic,sk.skill,choice,ok,isFirst);try{BP.trackAnswer(sk.topic,'q'+(idx+1),choice,ok,{topic:sk.topic,skill:sk.skill[0],skillLabel:sk.skill[1],first:isFirst,final:false,attempt:1,student:identity?identity.name:null,studentId:studentKey()})}catch(e){}
+  saveProgress(qid,{choice:choice,firstChoice:choice,ok:false,firstOk:false,attempts:1,done:false,hint:hint,at:Date.now()});
+  updateAdaptive();encourage(false);updateProgress();return;
+ }
+ box.dataset.done='1';box.dataset.ok=ok?'1':'0';
+ [...box.querySelectorAll('.opts button')].forEach(b=>{b.disabled=true;if(+b.dataset.oi===correct)b.classList.add('right');else if(+b.dataset.oi===choice)b.classList.add('wrong')});
+ fb.hidden=false;if(ghost)ghost.hidden=false;
+ box.querySelector('.fbt').textContent=ok?(tries>1?'🎉 יפה, בניסיון השני!':'🎉 נכון!'):'לא הפעם, וזה בסדר. קראו את ההסבר.';
+ if(tries===1){
+  const isFirst=recordAttempt((isFinal?'final-':'practice-')+sk.topic+'-'+idx,sk.topic,sk.skill,ok);
+  saveAttemptDb((isFinal?'final-':'practice-')+sk.topic+'-'+idx,sk.topic,sk.skill,choice,ok,isFirst);try{BP.trackAnswer(sk.topic,(isFinal?'final-q':'q')+(idx+1),choice,ok,{topic:sk.topic,skill:sk.skill[0],skillLabel:sk.skill[1],first:isFirst,final:!!isFinal,attempt:1,student:identity?identity.name:null,studentId:studentKey()})}catch(e){}
+ }
+ saveProgress(qid,{choice:choice,firstChoice:tries>1?+box.dataset.firstChoice:choice,ok:ok,firstOk:tries===1?ok:false,attempts:tries,done:true,at:Date.now()});
  updateAdaptive();encourage(ok);
  if(isFinal){finalDone++;if(ok)finalOk++;
   document.getElementById('score').textContent='עניתם על '+finalDone+' מתוך 14 · נכון: '+finalOk;
@@ -586,6 +655,7 @@ if('IntersectionObserver' in window){
  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const h=e.target.querySelector('h2');currentTopic=h?h.textContent.trim():'';updateProgress()}})},{rootMargin:'-35% 0px -55% 0px'});
  document.querySelectorAll('#main section,#final').forEach(sec=>io.observe(sec));
 }
+restoreProgress();
 updateAdaptive();
 updateProgress();
 
@@ -604,7 +674,7 @@ function ensureStudentNameField(){
   if(wrap)return;
   wrap=document.createElement('div');
   wrap.className='bp-field bp-student-name-field';
-  wrap.innerHTML='<label for="bpStudentName">שם התלמיד/ה *</label><input id="bpStudentName" name="student_name" placeholder="למשל: נועה כהן" autocomplete="name" required aria-required="true"><p class="bp-note" style="margin:6px 0 0;text-align:right">חובה לתיוג התלמיד/ה בדשבורד המורה.</p><div class="bp-err bp-student-name-err" role="alert" hidden style="margin-top:8px"></div>';
+  wrap.innerHTML='<label for="bpStudentName">שם או כינוי של התלמיד/ה *</label><input id="bpStudentName" name="student_name" placeholder="למשל: נועה, או כינוי שבחרתם" autocomplete="name" required aria-required="true"><p class="bp-note" style="margin:6px 0 0;text-align:right">חובה לתיוג בדשבורד המורה. אפשר כינוי במקום שם מלא.</p><div class="bp-err bp-student-name-err" role="alert" hidden style="margin-top:8px"></div>';
   const fields=[...card.querySelectorAll('.bp-field')];
   const emailField=fields.find(f=>f.querySelector('input[type="email"]')||/אימייל|שם משתמש/.test(f.textContent||''));
   const primary=card.querySelector('.bp-btn-primary');
@@ -638,7 +708,7 @@ function validateRegistrationStudentName(card){
  if(!name){
   if(input){
    const err=card.querySelector('.bp-student-name-err');
-   if(err){err.textContent='צריך שם תלמיד/ה לתיוג בדשבורד.';err.hidden=false}
+   if(err){err.textContent='צריך שם או כינוי לתיוג בדשבורד. אפשר כינוי במקום שם מלא.';err.hidden=false}
    input.setAttribute('aria-invalid','true');input.focus();
   }
   return false;
