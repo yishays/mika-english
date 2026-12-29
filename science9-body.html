@@ -39,7 +39,7 @@ button.ghost{background:#e8f7ef;color:#0c5c4a;border:1px solid #0c7a63}
 .card .e{font-size:3rem}.card b{display:block;font-size:1.1rem;color:#0c5c4a}
 .q{background:#f4fbf7;border-radius:8px;padding:16px;margin:14px 0}.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .opts button{background:#fff;color:#17301f;border:2px solid #bfe3d4;text-align:right}
-.opts button.right{background:#c8f2dc;border-color:#0c7a63}.opts button.wrong{background:#ffe0d6;border-color:#e07856}
+.opts button.right{background:#c8f2dc;border-color:#0c7a63}.opts button.wrong{background:#ffe0d6;border-color:#e07856}.opts button:disabled{cursor:default;opacity:.82}.opts button.wrong:disabled{opacity:.62}
 .sol{background:#fff7e8;border-radius:8px;padding:10px;margin-top:10px}
 #stop{position:fixed;bottom:16px;inset-inline-start:16px;z-index:9;background:#e07856}
 footer{text-align:center;padding:24px;opacity:.75}
@@ -225,7 +225,7 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
 <header class="home" id="home"><div class="brandbar"><div class="brand"><span class="paw" role="img" aria-label="מדעים"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet"><g fill="#fff"><ellipse cx="12" cy="15.5" rx="4.6" ry="3.6"/><ellipse cx="5.2" cy="10.5" rx="2" ry="2.7" transform="rotate(-18 5.2 10.5)"/><ellipse cx="9" cy="7.2" rx="2.1" ry="2.9" transform="rotate(-6 9 7.2)"/><ellipse cx="15" cy="7.2" rx="2.1" ry="2.9" transform="rotate(6 15 7.2)"/><ellipse cx="18.8" cy="10.5" rx="2" ry="2.7" transform="rotate(18 18.8 10.5)"/></g></svg></span>BriefPrep</div></div>
 <span class="chip">● מדעים · כיתה ט׳</span><h1>החומרים הבונים את הגוף החי</h1><p class="sub">חזרה למבחן: פחמימות, חלבונים, שומנים וחומרי תשמורת</p>
 <div class="illus"><svg viewBox="0 0 720 300" role="img" aria-label="מולקולות"><rect width="720" height="300" fill="#dcead8"/><g stroke="#0b5c46" stroke-width="5"><line x1="180" y1="150" x2="260" y2="90"/><line x1="180" y1="150" x2="260" y2="210"/><line x1="180" y1="150" x2="100" y2="90"/><line x1="460" y1="150" x2="540" y2="90"/><line x1="460" y1="150" x2="540" y2="210"/><line x1="460" y1="150" x2="380" y2="90"/><line x1="320" y1="150" x2="400" y2="150"/></g><g font-family="Rubik" font-weight="900" text-anchor="middle"><circle cx="180" cy="150" r="42" fill="#0b5c46"/><text x="180" y="162" fill="#fff" font-size="30">C</text><circle cx="460" cy="150" r="42" fill="#0b5c46"/><text x="460" y="162" fill="#fff" font-size="30">C</text><circle cx="320" cy="150" r="34" fill="#f2c879"/><text x="320" y="161" fill="#17301f" font-size="24">O</text><circle cx="260" cy="90" r="26" fill="#fff"/><text x="260" y="99" fill="#0b5c46" font-size="20">H</text><circle cx="260" cy="210" r="26" fill="#fff"/><text x="260" y="219" fill="#0b5c46" font-size="20">H</text><circle cx="100" cy="90" r="26" fill="#fff"/><text x="100" y="99" fill="#0b5c46" font-size="20">H</text><circle cx="540" cy="90" r="26" fill="#fff"/><text x="540" y="99" fill="#0b5c46" font-size="20">H</text><circle cx="540" cy="210" r="26" fill="#fff"/><text x="540" y="219" fill="#0b5c46" font-size="20">H</text><circle cx="380" cy="90" r="26" fill="#fff"/><text x="380" y="99" fill="#0b5c46" font-size="20">H</text></g></svg></div>
-<form class="guestcard" id="guestForm" novalidate><div id="guestHello" class="guesthello" hidden></div><label for="guestName">שם התלמיד/ה</label><div class="guestrow"><input id="guestName" placeholder="למשל: נועה כהן" autocomplete="name" required><button type="submit">שמירה והתחלה</button></div><p class="guestnote">כניסת אורח: רק שם, בלי אימייל ובלי סיסמה. השם נשמר במכשיר ומופיע למורה בדשבורד.</p><div class="guestmsg" id="guestMsg" role="alert"></div></form><div class="firstcard"><div class="k">— הנושא הראשון</div><h2>חומרים אורגניים ואי־אורגניים</h2><p>הסבר קצר ואז שאלה אחת.</p><button class="bigbtn" type="button" onclick="startLearning()"><span>מתחילים ללמוד</span><span>←</span></button></div>
+<form class="guestcard" id="guestForm" novalidate><div id="guestHello" class="guesthello" hidden></div><label for="guestName">שם או כינוי של התלמיד/ה *</label><div class="guestrow"><input id="guestName" placeholder="למשל: נועה, או כינוי שבחרתם" autocomplete="name" required aria-required="true"><button type="submit">שמירה והתחלה</button></div><p class="guestnote">כניסת אורח: אפשר כינוי במקום שם מלא, בלי אימייל ובלי סיסמה. השם או הכינוי נשמר במכשיר ומופיע למורה בדשבורד כדי לזהות את ההתקדמות.</p><div class="guestmsg" id="guestMsg" role="alert"></div></form><div class="firstcard"><div class="k">— הנושא הראשון</div><h2>חומרים אורגניים ואי־אורגניים</h2><p>הסבר קצר ואז שאלה אחת.</p><button class="bigbtn" type="button" onclick="startLearning()"><span>מתחילים ללמוד</span><span>←</span></button></div>
 <details class="alltopics" open ontoggle="this.querySelector('summary').textContent=this.open?'⌃ סגירת רשימת הנושאים':'⌄ לכל הנושאים'"><summary>⌃ סגירת רשימת הנושאים</summary><nav id="nav"></nav></details>
 <p class="noaccount">אורח עם שם בלבד, בלי אימייל</p></header>
 <main id="main"></main>
@@ -237,11 +237,56 @@ const DATA={"topics": [{"id": "organic", "icon": "🧬", "title": "חומרים 
 const TOPICS=DATA.topics,FINAL=DATA.final;
 try{BP.init({courseId:'science9-body',title:'מדעים כיתה ט׳ החומרים הבונים את הגוף החי',storageKey:'science9-body-v1',readGuestState:()=>null,hasProgress:s=>false,onReady:()=>{},onLogout:()=>{}})}catch(e){}
 let identity=null;try{identity=JSON.parse(localStorage.getItem('bp-student-identity')||'null')}catch(e){}
-function saveIdentity(name){identity={name:name,id:(identity&&identity.name===name&&identity.id)||('g-'+Math.random().toString(36).slice(2,10))};try{localStorage.setItem('bp-student-identity',JSON.stringify(identity))}catch(e){}try{BP.track('identity','student','identity',null,null,{student:name,studentId:identity.id,course:'science9-body'})}catch(e){}}
+/* Core logic: answer order is shuffled once per device+question (stable across
+   reloads, so restored answers line up), while tracking always reports the
+   ORIGINAL option index. Practice answers/progress persist per student id and
+   restore on load; a first wrong practice answer gets a hint + one retry, and
+   only that first attempt is reported for measurement. Final = one try.
+   No adaptive/focus set on this site, so retry applies to topic practice only. */
+const LS_PROG='bp-science9-progress-v1';
+let shuffleSeed=0;try{shuffleSeed=parseInt(localStorage.getItem('bp-science9-shuffle-seed')||'0',10);if(!shuffleSeed){shuffleSeed=Math.floor(Math.random()*1e9)+1;localStorage.setItem('bp-science9-shuffle-seed',String(shuffleSeed))}}catch(e){shuffleSeed=7654321}
+let progressStore={};try{progressStore=JSON.parse(localStorage.getItem(LS_PROG)||'{}')||{}}catch(e){progressStore={}}
+function seededShuffle(arr,seed){const a=arr.slice();let x=seed||1;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor((x/233280)*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function hashSeed(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0)%233279+1}
+function shuffledOpts(q,key){return seededShuffle(q[1].map((o,oi)=>({o:o,oi:oi})),hashSeed(shuffleSeed+'|'+key))}
+function progKey(){return identity&&identity.name?('name:'+identity.name.trim().replace(/\s+/g,' ').toLowerCase()):(identity&&identity.id)}
+function progAnswers(){const rec=progressStore[progKey()];return rec&&rec.answers?rec.answers:{}}
+function saveProgress(qid,rec){const id=progKey();if(!id)return;try{if(!progressStore[id]||typeof progressStore[id]!=='object')progressStore[id]={answers:{}};if(!progressStore[id].answers)progressStore[id].answers={};progressStore[id].answers[qid]=rec;progressStore[id].updatedAt=Date.now();localStorage.setItem(LS_PROG,JSON.stringify(progressStore))}catch(e){}}
+function qForBox(box){const idx=+box.dataset.idx;if(box.dataset.final==='1')return FINAL[idx];const t=TOPICS.find(x=>x.id===box.dataset.topic);return t?t.qs[idx]:null}
+function updateFinalScore(announce){
+ const boxes=[...document.querySelectorAll('#fq .q')];if(!boxes.length)return;
+ const done=boxes.filter(x=>x.dataset.done).length,okc=boxes.filter(x=>x.dataset.done&&x.dataset.ok==='1').length;
+ const el=document.getElementById('score');
+ if(done===boxes.length){el.textContent='התוצאה: '+okc+' מתוך '+boxes.length;if(announce){try{BP.track('test_done','final','final',null,okc,{})}catch(e){}}}
+ else el.textContent=done?('עניתם על '+done+' מתוך '+boxes.length):'';
+}
+function restoreProgress(){
+ const boxes=[...document.querySelectorAll('.q[data-qid]')];if(!boxes.length)return;
+ const saved=progAnswers();answered=0;correct=0;streak=0;
+ boxes.forEach(box=>{
+  const qid=box.dataset.qid,q=qForBox(box),rec=saved[qid];
+  delete box.dataset.done;delete box.dataset.tries;delete box.dataset.firstChoice;delete box.dataset.ok;
+  const btns=[...box.querySelectorAll('.opts button')];
+  btns.forEach(b=>{b.disabled=false;b.classList.remove('right','wrong')});
+  const fb=box.querySelector('.fb');if(fb){fb.hidden=true;fb.innerHTML=''}
+  if(!rec||!q)return;
+  box.dataset.tries=rec.attempts||1;if(rec.firstChoice!=null)box.dataset.firstChoice=rec.firstChoice;
+  if(rec.done){
+   box.dataset.done='1';box.dataset.ok=rec.ok?'1':'0';answered++;if(rec.ok)correct++;
+   btns.forEach(b=>{b.disabled=true;if(+b.dataset.i===q[2])b.classList.add('right');else if(+b.dataset.i===rec.choice)b.classList.add('wrong')});
+   if(fb){fb.hidden=false;fb.innerHTML='<div class="sol">'+(rec.ok?(rec.attempts>1?'✅ יפה, בניסיון השני! ':'✅ נכון. '):'❌ לא בדיוק. ')+q[3]+'</div>'}
+  }else if(rec.attempts===1){
+   btns.forEach(b=>{if(+b.dataset.i===rec.firstChoice){b.disabled=true;b.classList.add('wrong')}});
+   if(fb){fb.hidden=false;fb.innerHTML='<div class="sol">'+(rec.hint||'לא בדיוק. נסו שוב, יש עוד ניסיון אחד.')+'</div>'}
+  }
+ });
+ updProgress();updateFinalScore(false);
+}
+function saveIdentity(name){const prevId=identity&&identity.id,prevName=identity&&identity.name;identity={name:name,id:(identity&&identity.name===name&&identity.id)||('g-'+Math.random().toString(36).slice(2,10))};try{localStorage.setItem('bp-student-identity',JSON.stringify(identity))}catch(e){}try{BP.track('identity','student','identity',null,null,{student:name,studentId:identity.id,course:'science9-body'})}catch(e){}if((prevId!==identity.id||prevName!==identity.name)&&typeof restoreProgress==='function')restoreProgress()}
 const gf=document.getElementById('guestForm'),gn=document.getElementById('guestName'),gm=document.getElementById('guestMsg'),gh=document.getElementById('guestHello');
 if(identity&&identity.name){gn.value=identity.name;gh.hidden=false;gh.textContent='שלום '+identity.name+', אפשר להמשיך ללמוד.'}
-gf.addEventListener('submit',e=>{e.preventDefault();const n=gn.value.trim();if(!n){gm.textContent='צריך למלא שם תלמיד/ה כדי להתחיל.';gm.classList.add('on');gn.focus();return}gm.classList.remove('on');saveIdentity(n);gh.hidden=false;gh.textContent='שלום '+n+', אפשר להמשיך ללמוד.';startLearning()});
-function requireName(){if(identity&&identity.name)return true;gm.textContent='קודם מלאו שם תלמיד/ה למעלה.';gm.classList.add('on');gn.scrollIntoView({behavior:'smooth',block:'center'});gn.focus();return false}
+gf.addEventListener('submit',e=>{e.preventDefault();const n=gn.value.trim();if(!n){gm.textContent='צריך למלא שם או כינוי כדי להתחיל. אפשר כינוי במקום שם מלא.';gm.classList.add('on');gn.focus();return}gm.classList.remove('on');saveIdentity(n);gh.hidden=false;gh.textContent='שלום '+n+', אפשר להמשיך ללמוד.';startLearning()});
+function requireName(){const typed=gn.value.trim();if(typed&&(!identity||!identity.name||typed.toLowerCase()!==identity.name.toLowerCase())){saveIdentity(typed);gh.hidden=false;gh.textContent='שלום '+typed+', אפשר להמשיך ללמוד.'}if(identity&&identity.name)return true;gm.textContent='קודם מלאו שם או כינוי למעלה. אפשר כינוי במקום שם מלא.';gm.classList.add('on');gn.scrollIntoView({behavior:'smooth',block:'center'});gn.focus();return false}
 function startLearning(){if(!requireName())return;document.getElementById(TOPICS[0].id).scrollIntoView({behavior:'smooth'})}
 let answered=0,correct=0,streak=0;const totalQ=TOPICS.reduce((a,t)=>a+t.qs.length,0)+FINAL.length;
 function updProgress(){const p=Math.round(answered/totalQ*100);document.getElementById('plabel').textContent='התקדמות '+p+'%';document.querySelector('.pfill').style.width=p+'%';document.getElementById('pcount').textContent=answered+'/'+totalQ+' שאלות';document.getElementById('progress').setAttribute('aria-valuenow',p)}
@@ -250,12 +295,32 @@ let audio=null,curBtn=null;const audioLoading={};
 function stopAudio(){if(audio)audio.pause();audio=null;document.getElementById('stop').hidden=true;if(curBtn)curBtn.textContent='🎧 הקשיבו להסבר המלא';curBtn=null}
 function loadAudioData(i){const key='SCI9_AUDIO_'+(i+1);if(window[key])return Promise.resolve(window[key]);if(audioLoading[i])return audioLoading[i];audioLoading[i]=new Promise((res,rej)=>{const s=document.createElement('script');s.src='sci9f-audio-'+(i+1)+'.js?v=6';s.onload=()=>window[key]?res(window[key]):rej(0);s.onerror=()=>{delete audioLoading[i];s.remove();rej(0)};document.head.appendChild(s)});return audioLoading[i]}
 async function toggleAudio(i,btn){if(curBtn===btn&&audio){stopAudio();return}stopAudio();curBtn=btn;btn.textContent='טוען הקראה...';try{const src=await loadAudioData(i);audio=new Audio(src);audio.onended=stopAudio;await audio.play();btn.textContent='⏹ עצירת הקראה';document.getElementById('stop').hidden=false}catch(e){btn.textContent='🎧 הקשיבו להסבר המלא';curBtn=null}}
-function qHtml(q,topic,idx,final){return '<div class="q" data-topic="'+topic+'" data-idx="'+idx+'" data-final="'+(final?1:0)+'"><p><b>'+q[0]+'</b></p><div class="opts">'+q[1].map((o,i)=>'<button type="button" data-i="'+i+'">'+o+'</button>').join('')+'</div><div class="fb" hidden></div></div>'}
-function bindQ(root,qs,topic,final){root.querySelectorAll('.q').forEach((el,qi)=>{const q=qs[qi];el.querySelectorAll('.opts button').forEach(btn=>btn.onclick=()=>{if(el.dataset.done)return;if(!requireName())return;el.dataset.done=1;const i=+btn.dataset.i,ok=i===q[2];btn.classList.add(ok?'right':'wrong');el.querySelectorAll('.opts button')[q[2]].classList.add('right');const fb=el.querySelector('.fb');fb.hidden=false;fb.innerHTML='<div class="sol">'+(ok?'✅ נכון. ':'❌ לא בדיוק. ')+q[3]+'</div>';answered++;if(ok){correct++;streak++;if(streak>=3&&streak%3===0)encourage()}else streak=0;updProgress();try{BP.trackAnswer(topic,(final?'final-q':'q')+(qi+1),i,ok,{topic:topic,final:!!final,student:identity?identity.name:null,studentId:identity?identity.id:null})}catch(e){}if(final){const done=root.querySelectorAll('.q[data-done]').length;if(done===qs.length){const okc=[...root.querySelectorAll('.q')].filter(x=>x.querySelector('.right')&&x.querySelector('.opts button.right')&&!x.querySelector('.wrong')).length;document.getElementById('score').textContent='התוצאה: '+okc+' מתוך '+qs.length;try{BP.track('test_done','final','final',null,okc,{})}catch(e){}}}})})}
+function qHtml(q,topic,idx,final){const qid=(final?'final-':topic+'-')+idx;const opts=shuffledOpts(q,qid);return '<div class="q" data-qid="'+qid+'" data-topic="'+topic+'" data-idx="'+idx+'" data-final="'+(final?1:0)+'"><p><b>'+q[0]+'</b></p><div class="opts">'+opts.map(z=>'<button type="button" data-i="'+z.oi+'">'+z.o+'</button>').join('')+'</div><div class="fb" hidden></div></div>'}
+function bindQ(root,qs,topic,final){root.querySelectorAll('.q').forEach((el,qi)=>{const q=qs[qi];el.querySelectorAll('.opts button').forEach(btn=>btn.onclick=()=>{
+ if(el.dataset.done)return;if(!requireName())return;
+ const i=+btn.dataset.i,ok=i===q[2],qid=el.dataset.qid,fb=el.querySelector('.fb');
+ const tries=(+el.dataset.tries||0)+1;el.dataset.tries=tries;
+ if(!ok&&!final&&tries===1){
+  btn.disabled=true;btn.classList.add('wrong');el.dataset.firstChoice=i;
+  const t=TOPICS.find(x=>x.id===topic);
+  const hint='לא בדיוק. רמז: חשבו על '+(t?t.title:'הנושא')+'. נסו שוב, יש עוד ניסיון אחד.';
+  fb.hidden=false;fb.innerHTML='<div class="sol">'+hint+'</div>';streak=0;
+  try{BP.trackAnswer(topic,'q'+(qi+1),i,ok,{topic:topic,final:false,attempt:1,student:identity?identity.name:null,studentId:identity?identity.id:null})}catch(e){}
+  saveProgress(qid,{choice:i,firstChoice:i,ok:false,firstOk:false,attempts:1,done:false,hint:hint,at:Date.now()});
+  return;
+ }
+ el.dataset.done='1';el.dataset.ok=ok?'1':'0';
+ el.querySelectorAll('.opts button').forEach(b=>{b.disabled=true;if(+b.dataset.i===q[2])b.classList.add('right');else if(+b.dataset.i===i)b.classList.add('wrong')});
+ fb.hidden=false;fb.innerHTML='<div class="sol">'+(ok?(tries>1?'✅ יפה, בניסיון השני! ':'✅ נכון. '):'❌ לא בדיוק. ')+q[3]+'</div>';
+ answered++;if(ok){correct++;streak++;if(streak>=3&&streak%3===0)encourage()}else streak=0;updProgress();
+ if(tries===1){try{BP.trackAnswer(topic,(final?'final-q':'q')+(qi+1),i,ok,{topic:topic,final:!!final,attempt:1,student:identity?identity.name:null,studentId:identity?identity.id:null})}catch(e){}}
+ saveProgress(qid,{choice:i,firstChoice:tries>1?+el.dataset.firstChoice:i,ok:ok,firstOk:tries===1?ok:false,attempts:tries,done:true,at:Date.now()});
+ if(final)updateFinalScore(true);
+})})}
 const nav=document.getElementById('nav');nav.innerHTML=TOPICS.map(t=>'<a href="#'+t.id+'">'+t.icon+' '+t.title+'</a>').join('')+'<a href="#final">🏆 מבחן מסכם</a>';
 const main=document.getElementById('main');
 main.innerHTML=TOPICS.map((t,i)=>'<section id="'+t.id+'"><div class="lesson-top"><span>נושא '+(i+1)+' מתוך '+TOPICS.length+'</span><a href="#home">למעלה ↑</a></div><div class="segments">'+TOPICS.map((_,j)=>'<i class="'+(j<=i?'on':'')+'"></i>').join('')+'</div><h2>'+t.icon+' '+t.title+'</h2><p class="tsub">'+t.sub+'</p><button type="button" class="ghost" onclick="toggleAudio('+i+',this)">🎧 הקשיבו להסבר המלא</button><div class="carousel">'+t.cards.map(c=>'<div class="card"><div class="e">'+c[0]+'</div><b>'+c[1]+'</b><p>'+c[2]+'</p></div>').join('')+'</div><div class="teach"><h3>הסבר מלא</h3><div class="teach-body">'+t.teach.map(p=>'<p>'+p+'</p>').join('')+'</div><button type="button" class="ghost teach-toggle" onclick="this.parentElement.classList.toggle(\'expanded\');this.textContent=this.parentElement.classList.contains(\'expanded\')?\'הציגו פחות\':\'קראו עוד\'">קראו עוד</button></div><h3>תרגול</h3><div class="qs"></div></section>').join('');
 TOPICS.forEach(t=>{const root=document.querySelector('#'+t.id+' .qs');root.innerHTML=t.qs.map((q,i)=>qHtml(q,t.id,i,false)).join('');bindQ(root,t.qs,t.id,false)});
 const fq=document.getElementById('fq');fq.innerHTML=FINAL.map((q,i)=>qHtml(q,'final',i,true)).join('');bindQ(fq,FINAL,'final',true);
-updProgress();
+restoreProgress();
 </script></body></html>
