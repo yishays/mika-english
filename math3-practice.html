@@ -91,6 +91,19 @@ input,select,textarea{accent-color:var(--subject)}
 <link rel="alternate" hreflang="he" href="https://briefprep.io/math3-practice.html">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "מתמטיקה כיתה ג׳", "description": "למידה ותרגול במתמטיקה לכיתה ג׳.", "url": "https://briefprep.io/math3-practice.html", "inLanguage": "he", "publisher": {"@type": "Organization", "name": "BriefPrep", "url": "https://briefprep.io/", "logo": "https://briefprep.io/favicon.svg"}}</script>
 <!-- /BriefPrep SEO -->
+<style>
+.guestcard{background:#fffdf7;border:1px solid #e5dcc8;border-top:4px solid var(--subject,#1d7a43);border-radius:10px;padding:18px;margin:16px 0;box-shadow:0 4px 18px rgba(20,83,45,.10)}
+.guestcard label{display:block;font-weight:900;margin-bottom:8px}
+.guestrow{display:flex;gap:10px;flex-wrap:wrap}
+.guestrow input{flex:1 1 220px;min-width:0;padding:14px;border:1.5px solid #b9d4c0;border-radius:8px;font:inherit;background:#fff}
+.guestrow button{background:var(--subject,#1d7a43);color:#fff;border:none;font:inherit;font-weight:800;border-radius:8px;padding:14px 22px;cursor:pointer}
+.guestnote{font-size:14px;color:#4a6353;margin-top:8px}
+.guesthello{font-weight:800;font-size:17px}
+.guesthello button{background:none;border:none;color:var(--subject,#1d7a43);font:inherit;font-weight:800;text-decoration:underline;cursor:pointer;padding:0}
+.guestmsg{display:none;margin-top:10px;background:#fff3e0;border:1.5px solid #e08a1e;border-radius:8px;padding:10px 12px;font-weight:700}
+.guestmsg.on{display:block}
+.feedback.hint{display:block;background:#fff8e6;border:1.5px solid #f6c453}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -99,6 +112,7 @@ input,select,textarea{accent-color:var(--subject)}
 <p>הכנה למבחן מחצית א׳. שמונה נושאים, הסבר קצר, דוגמה פתורה ותרגול עם משוב מיידי.<br>בסוף מחכה מבחן מסכם מכל הנושאים.</p>
 <span class="badge">בהצלחה!</span>
 </header>
+<form class="guestcard" id="guestForm" novalidate><div id="guestHello" class="guesthello" hidden></div><label for="guestName">שם התלמיד/ה</label><div class="guestrow"><input id="guestName" placeholder="למשל: נועה כהן" autocomplete="name" required><button type="submit">שמירה והתחלה</button></div><p class="guestnote">כניסת אורח: רק שם, בלי אימייל ובלי סיסמה. השם נשמר במכשיר ומופיע למורה בדשבורד. ההתקדמות והתשובות נשמרות במכשיר הזה.</p><div class="guestmsg" id="guestMsg" role="alert"></div></form>
 <nav id="nav"></nav>
 <main id="main"></main>
 <section class="final" id="final">
@@ -107,7 +121,7 @@ input,select,textarea{accent-color:var(--subject)}
 <div id="final-qs"></div>
 <div class="scorebar" id="final-score">עניתם על 0 מתוך 16 שאלות</div>
 <div class="bigscore" id="bigscore"></div>
-<button class="restart" onclick="location.reload()">מתחילים מחדש</button>
+<button class="restart" onclick="restartAll()">מתחילים מחדש</button>
 </section>
 <footer>אתר תרגול בחשבון וגאומטריה לכיתה ג׳ · אפשר לתרגל מהנייד או מהמחשב, בכל מקום<br>כל הזכויות שמורות ל־BriefPrep</footer>
 </div>
@@ -121,45 +135,96 @@ function stopAudio(){if(currentAudio)currentAudio.pause();if(currentBtn)currentB
 function toggleAudio(btn,i){if(currentAudio&&currentBtn===btn&&!currentAudio.paused){currentAudio.pause();btn.textContent='▶ הקשיבו להסבר';document.getElementById('stopAudioBtn').style.display='none';return}if(currentAudio){currentAudio.pause();if(currentBtn)currentBtn.textContent='▶ הקשיבו להסבר'}currentAudio=new Audio(math3Audio[i]);currentBtn=btn;btn.textContent='⏸ עצרו את ההסבר';document.getElementById('stopAudioBtn').style.display='block';currentAudio.onended=()=>{btn.textContent='▶ הקשיבו להסבר';document.getElementById('stopAudioBtn').style.display='none'};currentAudio.play()}
 const topics=[{"title": "ייצוג מספרים בתחום הרבבה", "explain": "מספר בתחום הרבבה הוא מספר עד 10,000. קוראים אותו לפי מקומות הספרות: אלפים, מאות, עשרות ויחידות. למשל 4,372 הוא ארבעת אלפים שלוש מאות שבעים ושתיים. אפשר לפרק אותו: 4,000 ועוד 300 ועוד 70 ועוד 2.", "example": "דוגמה: 5,208 = 5,000 + 200 + 0 + 8. במילים: חמשת אלפים מאתיים ושמונה.", "qs": [{"q": "איך קוראים את המספר 3,456?", "o": ["שלושת אלפים ארבע מאות חמישים ושש", "שלוש מאות ארבעים וחמש", "שלושים וארבע אלף", "שלושת אלפים חמש מאות"], "a": 0, "e": "3 אלפים, 4 מאות, 5 עשרות ו־6 יחידות: שלושת אלפים ארבע מאות חמישים ושש."}, {"q": "מה הפירוק של 7,309?", "o": ["7,000 + 300 + 9", "7,000 + 30 + 9", "700 + 300 + 9", "7,000 + 300 + 90"], "a": 0, "e": "7 אלפים, 3 מאות, 0 עשרות ו־9 יחידות."}, {"q": "איזה מספר הוא ששת אלפים ארבעים וחמש?", "o": ["6,450", "6,045", "6,405", "645"], "a": 1, "e": "6 אלפים, 0 מאות, 4 עשרות ו־5 יחידות: 6,045."}, {"q": "כמה ספרות יש במספר 10,000?", "o": ["4", "5", "3", "6"], "a": 1, "e": "הספרות הן 1 וארבעה אפסים, סך הכול חמש ספרות."}, {"q": "איזה מספר שווה ל־2,000 + 500 + 30 + 4?", "o": ["2,534", "2,354", "2,543", "25,34"], "a": 0, "e": "מחברים לפי מקומות: 2,534."}, {"q": "בכיתה יש 1,248 ספרים. איך קוראים את המספר?", "o": ["אלף מאתיים ארבעים ושמונה", "מאה עשרים וארבע", "אלף ארבע מאות", "שנים עשר אלף"], "a": 0, "e": "1 אלף, 2 מאות, 4 עשרות ו־8 יחידות."}]}, {"title": "ערך הספרה", "explain": "הערך של ספרה תלוי במקום שלה במספר. הספרה 5 יכולה להיות 5 יחידות, 50 עשרות, 500 מאות או 5,000 אלפים. כששואלים מה ערך הספרה, בודקים באיזה מקום היא עומדת.", "example": "דוגמה: במספר 4,582 הספרה 5 במקום המאות, ולכן ערכה 500.", "qs": [{"q": "מה ערך הספרה 7 במספר 7,314?", "o": ["7", "70", "700", "7,000"], "a": 3, "e": "ה־7 במקום האלפים, ערכה 7,000."}, {"q": "מה ערך הספרה 3 במספר 2,835?", "o": ["3", "30", "300", "3,000"], "a": 1, "e": "ה־3 במקום העשרות, ערכה 30."}, {"q": "באיזה מספר ערך הספרה 6 הוא 600?", "o": ["6,120", "1,620", "1,260", "1,206"], "a": 1, "e": "ב־1,620 הספרה 6 במקום המאות."}, {"q": "מה ערך הספרה 0 במספר 5,094?", "o": ["0", "90", "900", "אין לה מקום"], "a": 0, "e": "האפס שומר על המקום, וערכו אפס."}, {"q": "במספר 9,999, מה ערך הספרה השמאלית ביותר?", "o": ["9", "90", "900", "9,000"], "a": 3, "e": "הספרה השמאלית במקום האלפים."}, {"q": "לדנה יש 3,472 מדבקות. מה ערך הספרה 4?", "o": ["4", "40", "400", "4,000"], "a": 2, "e": "ה־4 במקום המאות, ערכה 400."}]}, {"title": "השוואת מספרים", "explain": "כדי להשוות מספרים, קודם סופרים ספרות. מספר עם יותר ספרות הוא גדול יותר. אם מספר הספרות שווה, משווים משמאל לימין, ספרה אחרי ספרה, עד שמוצאים הבדל. הסימנים הם גדול מ־, קטן מ־ ושווה ל־.", "example": "דוגמה: 4,582 גדול מ־4,528, כי במאות שניהם 5, ובעשרות 8 גדול מ־2.", "qs": [{"q": "איזה סימן מתאים: 3,456 ___ 3,465", "o": ["גדול מ־ >", "קטן מ־ <", "שווה =", "אי אפשר לדעת"], "a": 1, "e": "בעשרות 5 קטן מ־6, לכן 3,456 קטן מ־3,465."}, {"q": "איזה מספר הוא הגדול ביותר?", "o": ["9,099", "9,909", "9,990", "9,900"], "a": 2, "e": "משווים משמאל: 9,990 הוא הגדול ביותר."}, {"q": "איזה סימן מתאים: 7,000 ___ 6,999", "o": ["גדול מ־ >", "קטן מ־ <", "שווה =", "קטן או שווה"], "a": 0, "e": "7,000 גדול מ־6,999 באחד."}, {"q": "סדרו מהקטן לגדול: 2,340, 2,304, 2,430", "o": ["2,304, 2,340, 2,430", "2,340, 2,304, 2,430", "2,430, 2,340, 2,304", "2,304, 2,430, 2,340"], "a": 0, "e": "בודקים עשרות ויחידות בכל מספר."}, {"q": "לרון 5,678 נקודות ולמיה 5,687. למי יותר?", "o": ["לרון", "למיה", "שווה", "אי אפשר לדעת"], "a": 1, "e": "בעשרות של מיה 8, של רון 7, לכן למיה יותר."}, {"q": "איזה מספר נמצא בין 4,500 ל־4,600?", "o": ["4,450", "4,550", "4,650", "5,500"], "a": 1, "e": "4,550 גדול מ־4,500 וקטן מ־4,600."}]}, {"title": "ישר המספרים", "explain": "על ישר המספרים המספרים גדלים ככל שמתקדמים ימינה. בין שני מספרים מסומנים יש מקום למספרים נוספים. כדי למצוא מספר חסר, בודקים בכמה קופצים בכל צעד.", "example": "דוגמה: 100, 200, חסר, 400. הקפיצה היא 100, ולכן החסר הוא 300.", "qs": [{"q": "מה המספר החסר: 0, 100, 200, ___, 400", "o": ["250", "300", "500", "200"], "a": 1, "e": "קופצים ב־100 בכל פעם."}, {"q": "מה המספר החסר: 1,000, 2,000, ___, 4,000", "o": ["2,500", "3,000", "5,000", "3,500"], "a": 1, "e": "קופצים ב־1,000 בכל פעם."}, {"q": "איזה מספר קרוב יותר ל־500?", "o": ["420", "480", "560", "400"], "a": 1, "e": "480 מרוחק 20 מ־500, הכי קרוב."}, {"q": "מה המספר החסר: 350, 400, 450, ___", "o": ["460", "500", "550", "475"], "a": 1, "e": "קופצים ב־50 בכל פעם."}, {"q": "על הישר, איזה מספר נמצא בין 700 ל־800?", "o": ["650", "750", "850", "700"], "a": 1, "e": "750 בין 700 ל־800."}, {"q": "מה המספר החסר: 2,500, 3,000, 3,500, ___", "o": ["3,600", "4,000", "4,500", "3,550"], "a": 1, "e": "קופצים ב־500 בכל פעם."}]}, {"title": "חיבור וחיסור ללא המרה", "explain": "בחיבור וחיסור ללא המרה, מחברים או מחסרים כל מקום בנפרד: יחידות עם יחידות, עשרות עם עשרות, מאות עם מאות ואלפים עם אלפים. לא צריך להעביר עשרת או לפרוט.", "example": "דוגמה: 3,456 + 2,123. יחידות 6+3=9, עשרות 5+2=7, מאות 4+1=5, אלפים 3+2=5. התוצאה 5,579.", "qs": [{"q": "כמה זה 2,345 + 1,234?", "o": ["3,579", "3,569", "3,679", "2,579"], "a": 0, "e": "מחברים כל מקום בנפרד: 3,579."}, {"q": "כמה זה 5,678 − 2,345?", "o": ["3,333", "3,433", "3,323", "2,333"], "a": 0, "e": "מחסרים כל מקום בנפרד: 3,333."}, {"q": "כמה זה 4,206 + 3,591?", "o": ["7,797", "7,787", "7,897", "6,797"], "a": 0, "e": "4,206 ועוד 3,591 שווה 7,797."}, {"q": "כמה זה 8,765 − 4,321?", "o": ["4,444", "4,434", "4,454", "3,444"], "a": 0, "e": "8,765 פחות 4,321 שווה 4,444."}, {"q": "בספרייה 3,240 ספרים, הוסיפו 1,350. כמה עכשיו?", "o": ["4,590", "4,490", "4,690", "3,590"], "a": 0, "e": "3,240 ועוד 1,350 שווה 4,590."}, {"q": "היו 6,890 מדבקות, חילקו 2,460. כמה נשארו?", "o": ["4,430", "4,330", "4,530", "3,430"], "a": 0, "e": "6,890 פחות 2,460 שווה 4,430."}]}, {"title": "כפל וחילוק של כפולות", "explain": "כפל הוא חיבור חוזר של קבוצות שוות. חילוק הוא חלוקה לקבוצות שוות, והוא הפעולה ההפוכה לכפל. במבחן שולטים בכפולות של 1, 2, 3, 4, 5, 6 ו־10.", "example": "דוגמה: 4 קבוצות של 6 הם 4 × 6 = 24. לכן 24 ÷ 4 = 6 וגם 24 ÷ 6 = 4.", "qs": [{"q": "כמה זה 6 × 5?", "o": ["25", "30", "35", "11"], "a": 1, "e": "6 קבוצות של 5 שוות 30."}, {"q": "כמה זה 36 ÷ 6?", "o": ["5", "6", "7", "8"], "a": 1, "e": "6 × 6 = 36, לכן 36 ÷ 6 = 6."}, {"q": "כמה זה 4 × 10?", "o": ["14", "40", "44", "100"], "a": 1, "e": "4 עשרות הן 40."}, {"q": "כמה זה 28 ÷ 4?", "o": ["6", "7", "8", "9"], "a": 1, "e": "4 × 7 = 28."}, {"q": "בכל קופסה 5 עפרונות, יש 6 קופסאות. כמה עפרונות?", "o": ["11", "25", "30", "35"], "a": 2, "e": "6 × 5 = 30."}, {"q": "חילקו 30 סוכריות שווה ל־5 ילדים. כמה קיבל כל ילד?", "o": ["5", "6", "7", "25"], "a": 1, "e": "30 ÷ 5 = 6."}]}, {"title": "מצולעים, קודקודים וצלעות", "explain": "מצולע הוא צורה סגורה שמורכבת מקטעים ישרים. הצלעות הן הקטעים, והקודקודים הם הנקודות שבהן הצלעות נפגשות. שם המצולע לפי מספר הצלעות: משולש 3, מרובע 4, מחומש 5, משושה 6.", "example": "דוגמה: לריבוע יש 4 צלעות ו־4 קודקודים, ולכן הוא מרובע.", "qs": [{"q": "כמה צלעות יש למשולש?", "o": ["2", "3", "4", "5"], "a": 1, "e": "משולש, שלוש צלעות."}, {"q": "איך קוראים למצולע עם 5 צלעות?", "o": ["מרובע", "מחומש", "משושה", "משולש"], "a": 1, "e": "חמש צלעות, מחומש."}, {"q": "כמה קודקודים יש למלבן?", "o": ["3", "4", "5", "6"], "a": 1, "e": "למלבן 4 קודקודים ו־4 צלעות."}, {"q": "איזו צורה אינה מצולע?", "o": ["ריבוע", "משולש", "עיגול", "מחומש"], "a": 2, "e": "לעיגול אין צלעות ישרות, הוא אינו מצולע."}, {"q": "כמה צלעות יש למשושה?", "o": ["5", "6", "7", "8"], "a": 1, "e": "משושה, שש צלעות."}, {"q": "למצולע יש 4 צלעות. איך קוראים לו?", "o": ["משולש", "מרובע", "מחומש", "משושה"], "a": 1, "e": "ארבע צלעות, מרובע."}]}, {"title": "סוגי זוויות", "explain": "זווית נוצרת משני קטעים שנפגשים בקודקוד. זווית ישרה היא כמו פינה של ריבוע. זווית חדה קטנה מזווית ישרה, וזווית קהה גדולה מזווית ישרה. בודקים עם סרגל זווית או פינה של דף.", "example": "דוגמה: הפינה של המחברת היא זווית ישרה. פתיחה קטנה ממנה היא חדה, פתיחה גדולה ממנה היא קהה.", "qs": [{"q": "איזו זווית היא כמו פינה של ריבוע?", "o": ["חדה", "ישרה", "קהה", "עגולה"], "a": 1, "e": "פינת ריבוע היא זווית ישרה."}, {"q": "זווית קטנה מזווית ישרה נקראת?", "o": ["קהה", "חדה", "ישרה", "שטוחה"], "a": 1, "e": "קטנה מישרה, חדה."}, {"q": "זווית גדולה מזווית ישרה נקראת?", "o": ["חדה", "ישרה", "קהה", "קטנה"], "a": 2, "e": "גדולה מישרה, קהה."}, {"q": "במשולש ישר זווית, כמה זוויות ישרות יש?", "o": ["אחת", "שתיים", "שלוש", "אפס"], "a": 0, "e": "במשולש ישר זווית יש זווית ישרה אחת."}, {"q": "איזו זווית יש בפינה של דף?", "o": ["חדה", "ישרה", "קהה", "אין זווית"], "a": 1, "e": "פינת דף היא זווית ישרה."}, {"q": "השעון מראה 3:00. איזו זווית בין המחוגים?", "o": ["חדה", "ישרה", "קהה", "אפס"], "a": 1, "e": "בשעה 3 המחוגים יוצרים זווית ישרה."}]}];
 const finalQs=[{"q": "איך קוראים את המספר 3,456?", "o": ["שלושת אלפים ארבע מאות חמישים ושש", "שלוש מאות ארבעים וחמש", "שלושים וארבע אלף", "שלושת אלפים חמש מאות"], "a": 0, "e": "3 אלפים, 4 מאות, 5 עשרות ו־6 יחידות: שלושת אלפים ארבע מאות חמישים ושש."}, {"q": "כמה ספרות יש במספר 10,000?", "o": ["4", "5", "3", "6"], "a": 1, "e": "הספרות הן 1 וארבעה אפסים, סך הכול חמש ספרות."}, {"q": "מה ערך הספרה 7 במספר 7,314?", "o": ["7", "70", "700", "7,000"], "a": 3, "e": "ה־7 במקום האלפים, ערכה 7,000."}, {"q": "מה ערך הספרה 0 במספר 5,094?", "o": ["0", "90", "900", "אין לה מקום"], "a": 0, "e": "האפס שומר על המקום, וערכו אפס."}, {"q": "איזה סימן מתאים: 3,456 ___ 3,465", "o": ["גדול מ־ >", "קטן מ־ <", "שווה =", "אי אפשר לדעת"], "a": 1, "e": "בעשרות 5 קטן מ־6, לכן 3,456 קטן מ־3,465."}, {"q": "סדרו מהקטן לגדול: 2,340, 2,304, 2,430", "o": ["2,304, 2,340, 2,430", "2,340, 2,304, 2,430", "2,430, 2,340, 2,304", "2,304, 2,430, 2,340"], "a": 0, "e": "בודקים עשרות ויחידות בכל מספר."}, {"q": "מה המספר החסר: 0, 100, 200, ___, 400", "o": ["250", "300", "500", "200"], "a": 1, "e": "קופצים ב־100 בכל פעם."}, {"q": "מה המספר החסר: 350, 400, 450, ___", "o": ["460", "500", "550", "475"], "a": 1, "e": "קופצים ב־50 בכל פעם."}, {"q": "כמה זה 2,345 + 1,234?", "o": ["3,579", "3,569", "3,679", "2,579"], "a": 0, "e": "מחברים כל מקום בנפרד: 3,579."}, {"q": "כמה זה 8,765 − 4,321?", "o": ["4,444", "4,434", "4,454", "3,444"], "a": 0, "e": "8,765 פחות 4,321 שווה 4,444."}, {"q": "כמה זה 6 × 5?", "o": ["25", "30", "35", "11"], "a": 1, "e": "6 קבוצות של 5 שוות 30."}, {"q": "כמה זה 28 ÷ 4?", "o": ["6", "7", "8", "9"], "a": 1, "e": "4 × 7 = 28."}, {"q": "כמה צלעות יש למשולש?", "o": ["2", "3", "4", "5"], "a": 1, "e": "משולש, שלוש צלעות."}, {"q": "איזו צורה אינה מצולע?", "o": ["ריבוע", "משולש", "עיגול", "מחומש"], "a": 2, "e": "לעיגול אין צלעות ישרות, הוא אינו מצולע."}, {"q": "איזו זווית היא כמו פינה של ריבוע?", "o": ["חדה", "ישרה", "קהה", "עגולה"], "a": 1, "e": "פינת ריבוע היא זווית ישרה."}, {"q": "במשולש ישר זווית, כמה זוויות ישרות יש?", "o": ["אחת", "שתיים", "שלוש", "אפס"], "a": 0, "e": "במשולש ישר זווית יש זווית ישרה אחת."}];
-const nav=document.getElementById('nav'), main=document.getElementById('main');
-topics.forEach((t,i)=>{
-  const a=document.createElement('a');a.href='#topic'+i;a.innerHTML='<span style="unicode-bidi:isolate">'+(i+1)+'.</span> '+t.title;nav.appendChild(a);
-  const s=document.createElement('section');s.id='topic'+i;
-  s.innerHTML=`<h2><span class="num">${i+1}</span>${t.title}</h2><p class="explain">${t.explain}</p>${math3Audio[i]?'<button class="listen" onclick="toggleAudio(this,'+i+')">▶ הקשיבו להסבר</button>':''}<div class="example"><b>דוגמה:</b> ${t.example.replace(/^דוגמה: /,'')}</div><div class="qs"></div><div class="scorebar">עניתם על 0 מתוך ${t.qs.length} שאלות</div>`;
-  main.appendChild(s);
-  renderQs(s.querySelector('.qs'),t.qs,s.querySelector('.scorebar'),null,'topic'+(i+1));
-});
-function renderQs(container,qs,bar,onDone,section){
-  let answered=0,correct=0;
+// ===== BriefPrep core logic: stable shuffle, persisted answers, practice retry =====
+const COURSE_ID='math3-practice', STORAGE_KEY='math3-practice-v1';
+let identity=null;try{identity=JSON.parse(localStorage.getItem('bp-student-identity')||'null')}catch(e){}
+if(!identity||!identity.name){try{const bn=(localStorage.getItem('bp-guest-name')||'').trim();if(bn)identity={name:bn,id:(identity&&identity.id)||('g-'+Math.random().toString(36).slice(2,10))}}catch(e){}}
+function studentName(){return (identity&&identity.name)||(window.BP&&BP.mode==='user'&&BP.profile&&(BP.profile.display_name||BP.profile.username))||''}
+function saveIdentity(name){identity={name:name,id:(identity&&identity.name===name&&identity.id)||('g-'+Math.random().toString(36).slice(2,10))};try{localStorage.setItem('bp-student-identity',JSON.stringify(identity));localStorage.setItem('bp-guest-name',name)}catch(e){}try{if(window.BP){BP.guestName=name;BP.track('identity','student','identity',null,null,{student:name,studentId:identity.id,course:COURSE_ID})}}catch(e){}}
+const gf=document.getElementById('guestForm'),gn=document.getElementById('guestName'),gm=document.getElementById('guestMsg'),gh=document.getElementById('guestHello');
+function showKnown(){const n=studentName();if(!n)return;gn.value=n;gh.hidden=false;gh.innerHTML='שלום '+n.replace(/[<>&"]/g,'')+', אפשר להמשיך ללמוד. <button type="button" id="switchStudent">החלפת תלמיד/ה</button>';gf.querySelector('label').hidden=true;gf.querySelector('.guestrow').hidden=true;gf.querySelector('.guestnote').hidden=true;document.getElementById('switchStudent').onclick=()=>{identity=null;try{localStorage.removeItem('bp-student-identity');localStorage.removeItem('bp-guest-name')}catch(e){}gh.hidden=true;gf.querySelector('label').hidden=false;gf.querySelector('.guestrow').hidden=false;gf.querySelector('.guestnote').hidden=false;gn.value='';gn.focus()}}
+if(identity&&identity.name)showKnown();
+gf.addEventListener('submit',e=>{e.preventDefault();const n=gn.value.trim();if(!n){gm.textContent='צריך למלא שם תלמיד/ה כדי להתחיל.';gm.classList.add('on');gn.focus();return}gm.classList.remove('on');saveIdentity(n);showKnown()});
+function requireName(){if(studentName())return true;gm.textContent='קודם מלאו שם תלמיד/ה למעלה.';gm.classList.add('on');gf.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>gn.focus(),350);return false}
+function blankState(){return{v:2,orders:{},answers:{}}}
+function normState(s){const b=blankState();if(s&&typeof s==='object'){if(s.orders&&typeof s.orders==='object')b.orders=s.orders;if(s.answers&&typeof s.answers==='object')b.answers=s.answers}return b}
+function loadLocal(k){try{return normState(JSON.parse(localStorage.getItem(k)||'null'))}catch(e){return blankState()}}
+let state=loadLocal(STORAGE_KEY);
+function saveState(){try{localStorage.setItem(window.BP&&BP._opts?BP.storageKey():STORAGE_KEY,JSON.stringify(state))}catch(e){}try{if(window.BP&&BP.saveProgress)BP.saveProgress(state)}catch(e){}}
+function hasProgress(s){return!!s&&((s.answers&&Object.keys(s.answers).length>0)||(s.orders&&Object.keys(s.orders).length>0))}
+function shuffledIdx(n){const a=Array.from({length:n},(_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function orderFor(key,n){let o=state.orders[key];const ok=Array.isArray(o)&&o.length===n&&new Set(o).size===n&&o.every(x=>Number.isInteger(x)&&x>=0&&x<n);if(!ok){o=shuffledIdx(n);state.orders[key]=o;saveState()}return o}
+function recFor(key){let r=state.answers[key];if(!r||typeof r!=='object'){r={tried:[],done:false,correct:false,revealed:false};state.answers[key]=r}if(!Array.isArray(r.tried))r.tried=[];return r}
+function sectionCounts(section,qs){let done=0,correct=0;qs.forEach((_,qi)=>{const r=state.answers[section+'-q'+(qi+1)];if(r&&r.done){done++;if(r.correct)correct++}});return{done,correct}}
+function paintBar(bar,section,qs){const c=sectionCounts(section,qs);bar.textContent=c.done?('עניתם על '+c.done+' מתוך '+qs.length+' שאלות · נכונות: '+c.correct):('עניתם על 0 מתוך '+qs.length+' שאלות')}
+function paintQuestion(d,item,rec,isFinal){
+  const opts=d.querySelector('.opts'),fb=d.querySelector('.feedback');
+  [...opts.children].forEach(b=>{const oi=+b.dataset.oi;b.classList.remove('correct','wrong');b.disabled=false;
+    if(rec.done){b.disabled=true;if(oi===item.a)b.classList.add('correct');else if(rec.tried.includes(oi))b.classList.add('wrong')}
+    else if(rec.tried.includes(oi)){b.disabled=true;b.classList.add('wrong')}});
+  if(rec.done){
+    fb.className='feedback '+(rec.correct?'good':'bad');
+    fb.innerHTML=(rec.correct?'✓ נכון! ':'לא בדיוק. התשובה הנכונה מסומנת בירוק. ')+'<button type="button" class="solution-btn">חשפו את דרך הפתרון</button><div class="solution"'+(rec.revealed?' style="display:block"':'')+'>'+item.e+'</div>';
+    const sb=fb.querySelector('.solution-btn');if(rec.revealed)sb.style.display='none';
+    sb.onclick=()=>{rec.revealed=true;saveState();fb.querySelector('.solution').style.display='block';sb.style.display='none'};
+  }else if(rec.tried.length===1&&!isFinal){
+    fb.className='feedback hint';
+    fb.innerHTML='לא בדיוק. <b>רמז:</b> חזרו להסבר ולדוגמה של הנושא, בדקו כל שלב לאט, ונסו שוב. יש עוד ניסיון אחד.';
+  }else{fb.className='feedback';fb.innerHTML=''}
+}
+function updateFinal(trackDone){
+  const c=sectionCounts('final',finalQs),bar=document.getElementById('final-score'),big=document.getElementById('bigscore');
+  if(c.done===finalQs.length){const pct=Math.round(c.correct/finalQs.length*100);big.textContent='הציון שלכם: '+pct;bar.textContent='סיימתם! '+c.correct+' תשובות נכונות מתוך '+finalQs.length;
+    if(trackDone){try{if(window.BP&&BP.track)BP.track('test_done','final','final',null,pct,{correct:c.correct,total:finalQs.length,student:studentName()||null})}catch(e){}}}
+  else{big.textContent='';paintBar(bar,'final',finalQs)}
+}
+function renderQs(container,qs,bar,section,isFinal){
+  container.innerHTML='';
   qs.forEach((item,qi)=>{
+    const key=section+'-q'+(qi+1),rec=recFor(key),order=orderFor(key,item.o.length);
     const d=document.createElement('div');d.className='q';
-    d.innerHTML=`<div class="qt">שאלה ${qi+1}. ${item.q}</div><div class="opts"></div><div class="feedback"></div>`;
-    const opts=d.querySelector('.opts'), fb=d.querySelector('.feedback');
-    item.o.forEach((opt,oi)=>{
-      const b=document.createElement('button');b.innerHTML='<span class="expr" dir="ltr">'+opt+'</span>';
+    d.innerHTML='<div class="qt">שאלה '+(qi+1)+'. '+item.q+'</div><div class="opts"></div><div class="feedback" aria-live="polite"></div>';
+    const opts=d.querySelector('.opts');
+    order.forEach(oi=>{
+      const b=document.createElement('button');b.type='button';b.dataset.oi=oi;b.innerHTML=item.o[oi];
       b.onclick=()=>{
-        [...opts.children].forEach(x=>x.disabled=true);
-        answered++;
-        if(oi===item.a){correct++;b.classList.add('correct');fb.className='feedback good';fb.innerHTML='✓ נכון! <button class="solution-btn" onclick="this.nextElementSibling.style.display=\'block\';this.style.display=\'none\'">חשפו את דרך הפתרון</button><div class="solution">'+item.e+'</div>';}
-        else{b.classList.add('wrong');opts.children[item.a].classList.add('correct');fb.className='feedback bad';fb.innerHTML='לא בדיוק. התשובה הנכונה מסומנת בירוק. <button class="solution-btn" onclick="this.nextElementSibling.style.display=\'block\';this.style.display=\'none\'">חשפו את דרך הפתרון</button><div class="solution">'+item.e+'</div>';}
-        try{if(window.BP&&BP.trackAnswer)BP.trackAnswer(section||'final','q'+(qi+1),oi,oi===item.a,{topic:section||'final'})}catch(e){}
-        bar.textContent=`עניתם על ${answered} מתוך ${qs.length} שאלות · נכונות: ${correct}`;
-        if(onDone)onDone(answered,correct,qs.length);
+        if(!requireName())return;
+        if(rec.done||rec.tried.includes(oi))return;
+        const wasFinalDone=isFinal&&sectionCounts('final',finalQs).done===finalQs.length;
+        rec.tried.push(oi);
+        const ok=oi===item.a,attempt=rec.tried.length;
+        if(ok||isFinal||attempt>=2){rec.done=true;rec.correct=ok}
+        saveState();
+        try{if(window.BP&&BP.trackAnswer)BP.trackAnswer(section,'q'+(qi+1),oi,ok,{topic:section,attempt:attempt,first:attempt===1,final:!!isFinal,student:studentName()||null})}catch(e){}
+        paintQuestion(d,item,rec,isFinal);paintBar(bar,section,qs);
+        if(isFinal)updateFinal(!wasFinalDone&&sectionCounts('final',finalQs).done===finalQs.length);
       };
       opts.appendChild(b);
     });
     container.appendChild(d);
+    paintQuestion(d,item,rec,isFinal);
   });
+  paintBar(bar,section,qs);
 }
-renderQs(document.getElementById('final-qs'),finalQs,document.getElementById('final-score'),(answered,correct,total)=>{
-  if(answered===total){
-    const pct=Math.round(correct/total*100);
-    document.getElementById('bigscore').textContent='הציון שלכם: '+pct;
-    try{if(window.BP&&BP.track)BP.track('test_done','final','final',null,pct,{correct:correct,total:total})}catch(e){}
-    document.getElementById('final-score').textContent=`סיימתם! ${correct} תשובות נכונות מתוך ${total}`;
-  }
-});
-try{if(window.BP&&BP.init)BP.init({courseId:'math3-practice',title:'חשבון וגאומטריה לכיתה ג׳',storageKey:'math3-practice-v1',readGuestState:()=>null,hasProgress:s=>false,onReady:()=>{},onLogout:()=>{}})}catch(e){}
+function restartAll(){state=blankState();saveState();renderAll();document.getElementById('final').scrollIntoView({behavior:'smooth'})}
+
+const nav=document.getElementById('nav'), main=document.getElementById('main');
+function renderAll(){
+  nav.innerHTML='';main.innerHTML='';
+  topics.forEach((t,i)=>{
+    const a=document.createElement('a');a.href='#topic'+i;a.innerHTML='<span style="unicode-bidi:isolate">'+(i+1)+'.</span> '+t.title;nav.appendChild(a);
+    const s=document.createElement('section');s.id='topic'+i;
+  s.innerHTML=`<h2><span class="num">${i+1}</span>${t.title}</h2><p class="explain">${t.explain}</p>${math3Audio[i]?'<button class="listen" onclick="toggleAudio(this,'+i+')">▶ הקשיבו להסבר</button>':''}<div class="example"><b>דוגמה:</b> ${t.example.replace(/^דוגמה: /,'')}</div><div class="qs"></div><div class="scorebar">עניתם על 0 מתוך ${t.qs.length} שאלות</div>`;
+    main.appendChild(s);
+    renderQs(s.querySelector('.qs'),t.qs,s.querySelector('.scorebar'),'topic'+(i+1),false);
+  });
+  renderQs(document.getElementById('final-qs'),finalQs,document.getElementById('final-score'),'final',true);
+  updateFinal(false);
+}
+renderAll();
+try{if(window.BP&&BP.init)BP.init({courseId:COURSE_ID,title:'חשבון וגאומטריה לכיתה ג׳',storageKey:STORAGE_KEY,readGuestState:()=>loadLocal(STORAGE_KEY),hasProgress:hasProgress,
+  onReady:({mode,state:serverState,serverOk})=>{if(mode==='user'){state=normState(serverOk?serverState:(serverState||loadLocal(BP.storageKey())));showKnown();renderAll()}},
+  onLogout:()=>{state=loadLocal(STORAGE_KEY);renderAll()}})}catch(e){}
 </script>
 <button id="stopAudioBtn" onclick="stopAudio()" style="display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:99;background:#c0392b;color:#fff;border:none;font-family:inherit;font-size:17px;font-weight:700;border-radius:999px;padding:12px 26px;box-shadow:0 6px 20px rgba(0,0,0,.3);cursor:pointer">⏸ עצרו את ההסבר</button>
 </body>
