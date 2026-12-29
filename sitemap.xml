@@ -1,14 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://briefprep.io/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://briefprep.io/briefprep-teachers.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://briefprep.io/briefprep-business.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://briefprep.io/briefprep-companies.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://briefprep.io/tanach6.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://briefprep.io/science4-animals.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://briefprep.io/math6-practice.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://briefprep.io/math3-practice.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://briefprep.io/math6-diagnostic.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://briefprep.io/briefstyle-game.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://briefprep.io/english6.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://briefprep.io/</loc><lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://briefprep.io/teachers/</loc><lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://briefprep.io/business/</loc><lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://briefprep.io/business/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://briefprep.io/en/business/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://briefprep.io/en/business/"/>
+  </url>
+  <url>
+    <loc>https://briefprep.io/en/business/</loc><lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://briefprep.io/business/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://briefprep.io/en/business/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://briefprep.io/en/business/"/>
+  </url>
+  <url>
+    <loc>https://briefprep.io/examples/</loc><lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://briefprep.io/finance-elementary.html</loc>
+  </url>
+  <url>
+    <loc>https://briefprep.io/math6-practice.html</loc>
+  </url>
+  <url>
+    <loc>https://briefprep.io/math6-diagnostic.html</loc>
+  </url>
+  <url>
+    <loc>https://briefprep.io/math3-practice.html</loc>
+  </url>
+  <url>
+    <loc>https://briefprep.io/science4-animals.html</loc>
+  </url>
+  <url>
+    <loc>https://briefprep.io/english6.html</loc>
+  </url>
+  <url>
+    <loc>https://briefprep.io/briefstyle-game.html</loc>
+  </url>
 </urlset>

@@ -1,21 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /admin.html
-Disallow: /adaptive-dashboard.html
-Disallow: /briefprep-mockup-screens.html
-Disallow: /permitio-demo.html
-Disallow: /permitio-newdesign-preview.html
-Disallow: /preview-home.html
-
-User-agent: GPTBot
-Allow: /
-User-agent: ChatGPT-User
-Allow: /
-User-agent: ClaudeBot
-Allow: /
-User-agent: PerplexityBot
-Allow: /
-User-agent: Google-Extended
-Allow: /
+Disallow: /mika-bat-mitzvah/
 
 Sitemap: https://briefprep.io/sitemap.xml
