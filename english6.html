@@ -1171,6 +1171,20 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
 <link rel="alternate" hreflang="he" href="https://briefprep.io/english6.html">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "אנגלית כיתה ו׳ - חזרה למבחן", "description": "חזרה למבחן באנגלית לכיתה ו׳, יחידה 1.", "url": "https://briefprep.io/english6.html", "inLanguage": "he", "publisher": {"@type": "Organization", "name": "BriefPrep", "url": "https://briefprep.io/", "logo": "https://briefprep.io/favicon.svg"}}</script>
 <!-- /BriefPrep SEO -->
+<style>
+.guestcard{background:#fffdf7;border:1px solid var(--subject-border,#e5dcc8);border-top:4px solid var(--subject,#c2207f);border-radius:10px;padding:18px;box-shadow:0 4px 18px rgba(194,32,127,.10)}
+.guestcard label{display:block;font-weight:900;margin-bottom:8px}
+.guestrow{display:flex;gap:10px;flex-wrap:wrap}
+.guestrow input{flex:1 1 220px;min-width:0;padding:13px;border:1.5px solid var(--subject-border,#e5dcc8);border-radius:8px;font:inherit;background:#fff}
+.guestrow button{background:var(--subject,#c2207f);color:#fff;border:none;font:inherit;font-weight:800;border-radius:8px;padding:13px 22px;cursor:pointer}
+.guestnote{font-size:.9rem;opacity:.75;margin-top:8px}
+.guesthello{font-weight:800;font-size:1.05rem}
+.guesthello button{background:none;border:none;color:var(--subject,#c2207f);font:inherit;font-weight:800;text-decoration:underline;cursor:pointer;padding:0}
+.guestmsg{display:none;margin-top:10px;background:#fff3e0;border:1.5px solid #e08a1e;border-radius:8px;padding:10px 12px;font-weight:700}
+.guestmsg.on{display:block}
+.chip:disabled{cursor:default;opacity:.75}
+.chip.is-correct:disabled,.chip.is-wrong:disabled{opacity:1}
+</style>
 </head>
 <body>
   <div class="page-grid">
@@ -1240,6 +1254,7 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
       </div>
     </header>
 
+<form class="guestcard" id="guestForm" novalidate><div id="guestHello" class="guesthello" hidden></div><label for="guestName">שם התלמיד/ה</label><div class="guestrow"><input id="guestName" placeholder="למשל: נועה כהן" autocomplete="name" required><button type="submit">שמירה והתחלה</button></div><p class="guestnote">כניסת אורח: רק שם, בלי אימייל ובלי סיסמה. השם נשמר במכשיר ומופיע למורה בדשבורד. ההתקדמות והתשובות נשמרות במכשיר הזה.</p><div class="guestmsg" id="guestMsg" role="alert"></div></form>
     <!-- Progress & Audio Controls -->
     <section aria-label="מעקב התקדמות והגדרות שמע" class="section-block" style="gap: var(--space-md);">
       <div class="progress-grid">
@@ -1621,7 +1636,7 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
         <div class="lab-panel" style="margin-top: var(--space-lg);">
           <div class="chip-row" style="justify-content: space-between;">
             <strong>חידון משמעות והקשר דינמי (התאמת מילה לפירוש/הקשר):</strong>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="generateDynamicVocabQuiz()">שאלה חדשה מאוצר המילים</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="generateDynamicVocabQuiz(null,true)">שאלה חדשה מאוצר המילים</button>
           </div>
           <div id="dynamic-vocab-box"></div>
         </div>
@@ -2280,7 +2295,13 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
         s2: `She is `,
         s3: `She has `,
         s4: `Every week, she `
-      }
+      },
+      orders: {},
+      attempts: {},
+      extra: {},
+      dynVocab: null,
+      gameRun: null,
+      fcOrder: null
     };
 
     const DEFAULT_STATE = JSON.parse(JSON.stringify(appState));
@@ -2292,6 +2313,80 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
     }
     function trackEvent(type, section, itemId, correct, score, detail) {
       if (window.BP) BP.track(type, section, itemId, correct, score, detail);
+    }
+
+    // ===== BriefPrep core logic: required name, stable shuffle, attempts =====
+    let identity = null;
+    try { identity = JSON.parse(localStorage.getItem(`bp-student-identity`) || `null`); } catch (e) {}
+    if (!identity || !identity.name) {
+      try { const bn = (localStorage.getItem(`bp-guest-name`) || ``).trim();
+        if (bn) identity = { name: bn, id: (identity && identity.id) || (`g-` + Math.random().toString(36).slice(2, 10)) }; } catch (e) {}
+    }
+    function studentName() {
+      return (identity && identity.name) ||
+        (window.BP && BP.mode === `user` && BP.profile && (BP.profile.display_name || BP.profile.username)) || ``;
+    }
+    function saveIdentity(name) {
+      identity = { name, id: (identity && identity.name === name && identity.id) || (`g-` + Math.random().toString(36).slice(2, 10)) };
+      try { localStorage.setItem(`bp-student-identity`, JSON.stringify(identity)); localStorage.setItem(`bp-guest-name`, name); } catch (e) {}
+      try { if (window.BP) { BP.guestName = name; BP.track(`identity`, `student`, `identity`, null, null, { student: name, studentId: identity.id, course: COURSE_ID }); } } catch (e) {}
+    }
+    const gf = document.getElementById(`guestForm`), gn = document.getElementById(`guestName`),
+          gm = document.getElementById(`guestMsg`), gh = document.getElementById(`guestHello`);
+    function showKnown() {
+      const n = studentName(); if (!n || !gf) return;
+      gn.value = n; gh.hidden = false;
+      gh.innerHTML = `שלום ${n.replace(/[<>&"]/g, ``)}, אפשר להמשיך ללמוד. <button type="button" id="switchStudent">החלפת תלמיד/ה</button>`;
+      gf.querySelector(`label`).hidden = true; gf.querySelector(`.guestrow`).hidden = true; gf.querySelector(`.guestnote`).hidden = true;
+      document.getElementById(`switchStudent`).onclick = () => {
+        identity = null;
+        try { localStorage.removeItem(`bp-student-identity`); localStorage.removeItem(`bp-guest-name`); } catch (e) {}
+        gh.hidden = true; gf.querySelector(`label`).hidden = false;
+        gf.querySelector(`.guestrow`).hidden = false; gf.querySelector(`.guestnote`).hidden = false;
+        gn.value = ``; gn.focus();
+      };
+    }
+    if (identity && identity.name) showKnown();
+    if (gf) gf.addEventListener(`submit`, e => {
+      e.preventDefault(); const n = gn.value.trim();
+      if (!n) { gm.textContent = `צריך למלא שם תלמיד/ה כדי להתחיל.`; gm.classList.add(`on`); gn.focus(); return; }
+      gm.classList.remove(`on`); saveIdentity(n); showKnown();
+    });
+    function requireName() {
+      if (studentName()) return true;
+      if (gm) { gm.textContent = `קודם מלאו שם תלמיד/ה למעלה.`; gm.classList.add(`on`); }
+      if (gf) gf.scrollIntoView({ behavior: `smooth`, block: `center` });
+      setTimeout(() => gn && gn.focus(), 350);
+      return false;
+    }
+    // Stable shuffled order per question, persisted with progress. oi = ORIGINAL index.
+    function orderedOptions(key, options) {
+      if (!appState.orders) appState.orders = {};
+      let order = appState.orders[key];
+      const valid = Array.isArray(order) && order.length === options.length &&
+        new Set(order).size === options.length && order.every(x => Number.isInteger(x) && x >= 0 && x < options.length);
+      if (!valid) {
+        order = shuffle(options.map((_, i) => i));
+        appState.orders[key] = order;
+        saveState();
+      }
+      return order.map(oi => ({ opt: options[oi], oi }));
+    }
+    function attemptState(key) {
+      if (!appState.attempts) appState.attempts = {};
+      let r = appState.attempts[key];
+      if (!r || typeof r !== `object`) { r = { tried: [], done: false, correct: false }; appState.attempts[key] = r; }
+      if (!Array.isArray(r.tried)) r.tried = [];
+      return r;
+    }
+    // Practice: first wrong = hint + second try; second answer (or correct) finishes.
+    function registerAttempt(key, triedVal, ok) {
+      const r = attemptState(key);
+      if (r.done || r.tried.includes(triedVal)) return null;
+      r.tried.push(triedVal);
+      const attempt = r.tried.length;
+      if (ok || attempt >= 2) { r.done = true; r.correct = !!ok; }
+      return { rec: r, attempt, first: attempt === 1, done: r.done };
     }
 
     let fcOrder = VOCAB_WORDS.map((_, i) => i);
@@ -2490,10 +2585,12 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
     const STORAGE_KEY = `mika-english-unit1-v2`;
     let saveTimer = null;
     function saveState() {
+      // Local copy immediately, so a quick reload/close never loses the last answer;
+      // only the server progress sync is debounced.
+      const key = window.BP && BP._opts ? BP.storageKey() : STORAGE_KEY;
+      try { localStorage.setItem(key, JSON.stringify(appState)); } catch (e) {}
       clearTimeout(saveTimer);
       saveTimer = setTimeout(() => {
-        const key = window.BP ? BP.storageKey() : STORAGE_KEY;
-        try { localStorage.setItem(key, JSON.stringify(appState)); } catch (e) {}
         if (window.BP) BP.saveProgress(appState);
       }, 150);
     }
@@ -2694,32 +2791,40 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
       container.innerHTML = scoreHtml + list.map((item, idx) => {
         const userVal = appState.grammarAnswers[item.id] || ``;
         const status = evalAnswer(item.accepted, userVal);
+        const rec = attemptState(`grammar:${item.id}`);
         const showFb = isChecked || !!appState.itemChecked[item.id];
         let controlHtml = ``;
 
         if (item.type === `choice`) {
-          controlHtml = `<div class="chip-row">${item.options.map(opt => {
+          controlHtml = `<div class="chip-row">${orderedOptions(`grammar:${item.id}`, item.options).map(({opt, oi}) => {
             const pressed = normalizeText(userVal) === normalizeText(opt);
+            const isRightOpt = evalAnswer(item.accepted, opt) === `correct`;
             let cls = `chip`;
-            if (showFb && pressed) cls += status === `correct` ? ` is-correct` : ` is-wrong`;
-            return `<button type="button" class="${cls}" aria-pressed="${pressed}" onclick="setGrammarChoice('${key}','${item.id}',\`${opt}\`)"><bdi dir="ltr">${opt}</bdi></button>`;
+            if (rec.done && isRightOpt) cls += ` is-correct`;
+            else if (rec.tried.includes(oi)) cls += ` is-wrong`;
+            else if (showFb && pressed) cls += status === `correct` ? ` is-correct` : ` is-wrong`;
+            const dis = rec.done || rec.tried.includes(oi) ? ` disabled` : ``;
+            return `<button type="button" class="${cls}" data-oi="${oi}" aria-pressed="${pressed}"${dis} onclick="setGrammarChoice('${key}','${item.id}',\`${opt}\`,${oi})"><bdi dir="ltr">${opt}</bdi></button>`;
           }).join(``)}</div>`;
         } else {
           let inputCls = `input-pill en-block`;
           if (showFb && status !== `empty`) inputCls += status === `correct` ? ` is-correct` : (status === `almost` ? ` is-almost` : ` is-wrong`);
+          const dis = rec.done ? ` disabled` : ``;
           controlHtml = `<div class="field-group answer-field">
             <label for="inp-${item.id}" class="field-label">התשובה שלך (באנגלית)</label>
             <div class="input-with-btn">
-              <input type="text" id="inp-${item.id}" class="${inputCls}" value="${escapeAttr(userVal)}" dir="ltr" lang="en" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="done"
+              <input type="text" id="inp-${item.id}" class="${inputCls}" value="${escapeAttr(userVal)}" dir="ltr" lang="en" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="done"${dis}
                 oninput="setGrammarText('${item.id}', this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();checkGrammarItem('${key}','${item.id}');}">
-              <button type="button" class="btn btn-primary btn-sm" onclick="checkGrammarItem('${key}','${item.id}')">בדיקה</button>
+              <button type="button" class="btn btn-primary btn-sm"${dis} onclick="checkGrammarItem('${key}','${item.id}')">בדיקה</button>
             </div>
           </div>`;
         }
 
-        const feedbackHtml = showFb ? feedbackBadge(status, item.explain) : ``;
-        const canHear = isRevealed || (showFb && status === `correct`);
-        const revealHtml = isRevealed
+        let feedbackHtml = showFb ? feedbackBadge(status, item.explain) : ``;
+        if (showFb && !rec.done && rec.tried.length === 1 && status === `wrong`)
+          feedbackHtml += ` <span class="quiz-feedback is-wrong">יש עוד ניסיון אחד.</span>`;
+        const canHear = isRevealed || rec.done || (showFb && status === `correct`);
+        const revealHtml = (isRevealed || (rec.done && status === `wrong`))
           ? `<div class="answer-reveal-box"><strong>תשובה:</strong> <bdi dir="ltr">${item.displayAnswer}</bdi> · <span class="muted">${item.explain}</span></div>`
           : ``;
         const hearBtn = canHear
@@ -2740,13 +2845,18 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
       renderExtraGrammar(key);
     }
 
-    function setGrammarChoice(key, qid, val) {
+    function setGrammarChoice(key, qid, val, oi) {
+      if (!requireName()) return;
       if (!appState.itemChecked) appState.itemChecked = {};
+      const item = GRAMMAR_QUESTIONS[key].find(q => q.id === qid);
+      if (!item) return;
+      const ok = evalAnswer(item.accepted, val) === `correct`;
+      const reg = registerAttempt(`grammar:${qid}`, oi, ok);
+      if (!reg) return;
       appState.grammarAnswers[qid] = val;
       appState.itemChecked[qid] = true;
-      const item = GRAMMAR_QUESTIONS[key].find(q => q.id === qid);
-      playFeedbackTone(item && evalAnswer(item.accepted, val) === `correct`);
-      if (item) trackAnswer(`grammar_${key}`, qid, val, evalAnswer(item.accepted, val) === `correct`, { prompt: item.prompt });
+      playFeedbackTone(ok);
+      trackAnswer(`grammar_${key}`, qid, oi, ok, { prompt: item.prompt, answer_text: val, attempt: reg.attempt, first: reg.first, student: studentName() || null });
       renderGrammarSection(key);
       updateProgressStats();
       saveState();
@@ -2769,35 +2879,50 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
     }
 
     function checkGrammarItem(key, qid) {
+      if (!requireName()) return;
       if (!appState.itemChecked) appState.itemChecked = {};
       const inp = document.getElementById(`inp-${qid}`);
       if (inp) appState.grammarAnswers[qid] = inp.value;
-      appState.itemChecked[qid] = true;
       const item = GRAMMAR_QUESTIONS[key].find(q => q.id === qid);
       const st = item ? evalAnswer(item.accepted, appState.grammarAnswers[qid]) : `empty`;
+      appState.itemChecked[qid] = true;
+      if (item && st !== `empty`) {
+        const ok = st === `correct` || st === `almost`;
+        const reg = registerAttempt(`grammar:${qid}`, normalizeText(appState.grammarAnswers[qid]), ok);
+        if (reg) trackAnswer(`grammar_${key}`, qid, appState.grammarAnswers[qid], st === `correct`,
+          { prompt: item.prompt, attempt: reg.attempt, first: reg.first, student: studentName() || null });
+      }
       playFeedbackTone(st === `correct`);
-      if (item && st !== `empty`) trackAnswer(`grammar_${key}`, qid, appState.grammarAnswers[qid], st === `correct`, { prompt: item.prompt });
       renderGrammarSection(key);
       updateProgressStats();
       saveState();
     }
 
     function checkGrammarSection(key) {
+      if (!requireName()) return;
+      if (!appState.itemChecked) appState.itemChecked = {};
       GRAMMAR_QUESTIONS[key].forEach(item => {
         const inp = document.getElementById(`inp-${item.id}`);
-        if (inp) appState.grammarAnswers[item.id] = inp.value;
+        if (inp && !attemptState(`grammar:${item.id}`).done) appState.grammarAnswers[item.id] = inp.value;
       });
       appState.grammarChecked[key] = true;
-      renderGrammarSection(key);
       const list = GRAMMAR_QUESTIONS[key];
       const allRight = list.every(item => evalAnswer(item.accepted, appState.grammarAnswers[item.id]) === `correct`);
       playFeedbackTone(allRight);
       list.forEach(item => {
-        const st = evalAnswer(item.accepted, appState.grammarAnswers[item.id]);
-        if (st !== `empty`) trackAnswer(`grammar_${key}`, item.id, appState.grammarAnswers[item.id], st === `correct`, { prompt: item.prompt });
+        const val = appState.grammarAnswers[item.id];
+        const st = evalAnswer(item.accepted, val);
+        if (st === `empty`) return;
+        appState.itemChecked[item.id] = true;
+        const ok = st === `correct` || st === `almost`;
+        const triedVal = item.type === `choice` ? item.options.findIndex(o => normalizeText(o) === normalizeText(val)) : normalizeText(val);
+        const reg = registerAttempt(`grammar:${item.id}`, triedVal, ok);
+        if (reg) trackAnswer(`grammar_${key}`, item.id, item.type === `choice` ? triedVal : val, st === `correct`,
+          { prompt: item.prompt, answer_text: val, attempt: reg.attempt, first: reg.first, student: studentName() || null });
       });
       trackEvent(`section_check`, `grammar_${key}`, null, null,
         list.filter(item => evalAnswer(item.accepted, appState.grammarAnswers[item.id]) === `correct`).length, { total: list.length });
+      renderGrammarSection(key);
       updateProgressStats();
       saveState();
       const box = document.getElementById(`quiz-${key}-list`);
@@ -2810,15 +2935,24 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
       saveState();
     }
 
-    function renderExtraGrammar(key, chosenOpt) {
+    function extraState(key) {
+      if (!appState.extra) appState.extra = {};
+      let ex = appState.extra[key];
+      if (!ex || typeof ex !== `object`) { ex = { idx: currentExtra[key] || 0, tried: [], done: false, correct: false, chosenOi: null }; appState.extra[key] = ex; }
+      if (!Array.isArray(ex.tried)) ex.tried = [];
+      return ex;
+    }
+    function renderExtraGrammar(key) {
       const box = document.getElementById(`extra-${key}-box`);
       if (!box) return;
       const pool = EXTRA_GRAMMAR_POOL[key];
-      const item = pool[currentExtra[key] % pool.length];
+      const ex = extraState(key);
+      const item = pool[ex.idx % pool.length];
       let feedback = ``;
-      if (chosenOpt) {
-        const ok = chosenOpt === item.ans;
-        feedback = `<span class="quiz-feedback ${ok ? `is-correct` : `is-wrong`}">${ok ? `מצוין!` : `נסו שוב  · `} ${item.exp}</span>`;
+      if (ex.tried.length) {
+        if (ex.correct) feedback = `<span class="quiz-feedback is-correct">מצוין! ${item.exp}</span>`;
+        else if (!ex.done) feedback = `<span class="quiz-feedback is-wrong">לא בדיוק. רמז: ${item.exp} יש עוד ניסיון אחד.</span>`;
+        else feedback = `<span class="quiz-feedback is-wrong">התשובה הנכונה: <bdi dir="ltr">${item.ans}</bdi> · ${item.exp}</span>`;
       }
       box.innerHTML = `
         <div class="chip-row" style="justify-content: space-between;">
@@ -2827,27 +2961,42 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
         </div>
         <div class="quiz-prompt-en">${item.q}</div>
         <div class="chip-row">
-          ${item.opts.map(opt => {
+          ${orderedOptions(`extra:${key}:${ex.idx % pool.length}`, item.opts).map(({opt, oi}) => {
             let cls = `chip`;
-            if (chosenOpt === opt) cls += opt === item.ans ? ` is-correct` : ` is-wrong`;
-            return `<button type="button" class="${cls}" onclick="answerExtraGrammar('${key}', \`${opt}\`)"><bdi dir="ltr">${opt}</bdi></button>`;
+            if (ex.done && opt === item.ans) cls += ` is-correct`;
+            else if (ex.tried.includes(oi)) cls += ` is-wrong`;
+            const dis = ex.done || ex.tried.includes(oi) ? ` disabled` : ``;
+            return `<button type="button" class="${cls}" data-oi="${oi}"${dis} onclick="answerExtraGrammar('${key}', \`${opt}\`, ${oi})"><bdi dir="ltr">${opt}</bdi></button>`;
           }).join(``)}
         </div>
         ${feedback}
       `;
     }
 
-    function answerExtraGrammar(key, opt) {
+    function answerExtraGrammar(key, opt, oi) {
+      if (!requireName()) return;
       const pool = EXTRA_GRAMMAR_POOL[key];
-      const item = pool[currentExtra[key] % pool.length];
-      playFeedbackTone(opt === item.ans);
-      trackAnswer(`extra_${key}`, item.q, opt, opt === item.ans, { prompt: item.q });
-      renderExtraGrammar(key, opt);
+      const ex = extraState(key);
+      const item = pool[ex.idx % pool.length];
+      if (ex.done || ex.tried.includes(oi)) return;
+      ex.tried.push(oi);
+      const ok = opt === item.ans;
+      const attempt = ex.tried.length;
+      if (ok || attempt >= 2) { ex.done = true; ex.correct = ok; }
+      ex.chosenOi = oi;
+      playFeedbackTone(ok);
+      trackAnswer(`extra_${key}`, item.q, oi, ok, { prompt: item.q, answer_text: opt, attempt, first: attempt === 1, student: studentName() || null });
+      renderExtraGrammar(key);
+      saveState();
     }
 
     function nextExtraGrammar(key) {
-      currentExtra[key] = (currentExtra[key] + 1) % EXTRA_GRAMMAR_POOL[key].length;
+      const ex = extraState(key);
+      ex.idx = (ex.idx + 1) % EXTRA_GRAMMAR_POOL[key].length;
+      ex.tried = []; ex.done = false; ex.correct = false; ex.chosenOi = null;
+      currentExtra[key] = ex.idx;
       renderExtraGrammar(key);
+      saveState();
     }
 
     // =========================================================================
@@ -2908,7 +3057,15 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
 
     function syncFlashcardOrder() {
       const filtered = getFilteredVocab();
-      fcOrder = filtered.map(w => VOCAB_WORDS.findIndex(x => x.id === w.id));
+      const want = filtered.map(w => VOCAB_WORDS.findIndex(x => x.id === w.id));
+      const saved = appState.fcOrder;
+      if (Array.isArray(saved) && saved.length === want.length &&
+          saved.every(i => want.includes(i)) && new Set(saved).size === saved.length) {
+        fcOrder = saved.slice();
+      } else {
+        fcOrder = want;
+        appState.fcOrder = fcOrder.slice();
+      }
       if (appState.fcIndex >= fcOrder.length) appState.fcIndex = 0;
     }
 
@@ -2920,9 +3077,11 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
         fcOrder[i] = fcOrder[j];
         fcOrder[j] = tmp;
       }
+      appState.fcOrder = fcOrder.slice();
       appState.fcIndex = 0;
       appState.fcFlipped = false;
       renderFlashcard();
+      saveState();
     }
 
     function renderFlashcard() {
@@ -2954,6 +3113,7 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
     function flipFlashcard() {
       appState.fcFlipped = !appState.fcFlipped;
       renderFlashcard();
+      saveState();
     }
 
     function nextFlashcard() {
@@ -2987,6 +3147,7 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
     }
 
     function toggleWordKnown(wordId, forceVal) {
+      if (!requireName()) return;
       const idx = appState.knownWords.indexOf(wordId);
       const shouldAdd = typeof forceVal === `boolean` ? forceVal : idx === -1;
       if (shouldAdd && idx === -1) {
@@ -3044,21 +3205,26 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
       box.innerHTML = scoreHtml + CONTEXT_QUESTIONS.map((item, idx) => {
         const sel = appState.contextAnswers[item.id] || ``;
         const ok = sel === item.ans;
+        const rec = attemptState(`context:${item.id}`);
         const showFb = appState.contextChecked || !!appState.itemChecked[item.id];
-        const pills = item.opts.map(opt => {
+        const pills = orderedOptions(`context:${item.id}`, item.opts).map(({opt, oi}) => {
           const pressed = sel === opt;
           let cls = `chip`;
-          if (showFb && pressed) cls += ok ? ` is-correct` : ` is-wrong`;
-          return `<button type="button" class="${cls}" aria-pressed="${pressed}" onclick="setContextAnswer('${item.id}', \`${opt}\`)"><bdi dir="ltr">${opt}</bdi></button>`;
+          if (rec.done && opt === item.ans) cls += ` is-correct`;
+          else if (rec.tried.includes(oi)) cls += ` is-wrong`;
+          const dis = rec.done || rec.tried.includes(oi) ? ` disabled` : ``;
+          return `<button type="button" class="${cls}" data-oi="${oi}" aria-pressed="${pressed}"${dis} onclick="setContextAnswer('${item.id}', \`${opt}\`, ${oi})"><bdi dir="ltr">${opt}</bdi></button>`;
         }).join(``);
 
         const feedback = showFb
           ? (sel
               ? (ok ? `<span class="quiz-feedback is-correct">✓ נכון! ${item.explain}</span>`
-                    : `<span class="quiz-feedback is-wrong">✗ לא מתאים להקשר, נסי את האפשרות השנייה.</span>`)
+                    : rec.done
+                      ? `<span class="quiz-feedback is-wrong">✗ לא מתאים להקשר. ${item.explain}</span>`
+                      : `<span class="quiz-feedback is-wrong">✗ לא מתאים להקשר. רמז: ${item.explain} יש עוד ניסיון אחד.</span>`)
               : `<span class="quiz-feedback is-wrong">בחרי תשובה מהרשימה.</span>`)
           : ``;
-        const reveal = appState.contextRevealed
+        const reveal = (appState.contextRevealed || (rec.done && !ok))
           ? `<div class="answer-reveal-box"><strong>המשפט המלא:</strong> <bdi dir="ltr">${item.speak}</bdi> · <span class="muted">${item.explain}</span></div>`
           : ``;
 
@@ -3068,7 +3234,7 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
               <span class="muted" style="font-size: 0.78rem; display: block;">${item.part}</span>
               <span class="quiz-prompt-en">${idx + 1}. ${item.sentence}</span>
             </div>
-            ${(ok && showFb) || appState.contextRevealed ? `<button type="button" class="btn-audio btn-audio-mini" onclick="speakText(\`${item.speak}\`, this)">🔊 שמעי משפט</button>` : ``}
+            ${(ok && showFb) || appState.contextRevealed || rec.done ? `<button type="button" class="btn-audio btn-audio-mini" onclick="speakText(\`${item.speak}\`, this)">🔊 שמעי משפט</button>` : ``}
           </div>
           <div class="chip-row">${pills}</div>
           ${feedback}
@@ -3077,19 +3243,35 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
       }).join(``);
     }
 
-    function setContextAnswer(id, val) {
+    function setContextAnswer(id, val, oi) {
+      if (!requireName()) return;
       if (!appState.itemChecked) appState.itemChecked = {};
+      const item = CONTEXT_QUESTIONS.find(c => c.id === id);
+      if (!item) return;
+      const ok = item.ans === val;
+      const reg = registerAttempt(`context:${id}`, oi, ok);
+      if (!reg) return;
       appState.contextAnswers[id] = val;
       appState.itemChecked[id] = true;
-      const item = CONTEXT_QUESTIONS.find(c => c.id === id);
-      playFeedbackTone(item && item.ans === val);
-      if (item) trackAnswer(`context`, id, val, item.ans === val, { prompt: item.sentence });
+      playFeedbackTone(ok);
+      trackAnswer(`context`, id, oi, ok, { prompt: item.sentence, answer_text: val, attempt: reg.attempt, first: reg.first, student: studentName() || null });
       renderContextQuiz();
       saveState();
     }
 
     function checkAllContext() {
+      if (!requireName()) return;
+      if (!appState.itemChecked) appState.itemChecked = {};
       appState.contextChecked = true;
+      CONTEXT_QUESTIONS.forEach(item => {
+        const val = appState.contextAnswers[item.id];
+        if (!val) return;
+        appState.itemChecked[item.id] = true;
+        const oi = item.opts.indexOf(val);
+        const reg = registerAttempt(`context:${item.id}`, oi, val === item.ans);
+        if (reg) trackAnswer(`context`, item.id, oi, val === item.ans,
+          { prompt: item.sentence, answer_text: val, attempt: reg.attempt, first: reg.first, student: studentName() || null });
+      });
       renderContextQuiz();
       const allRight = CONTEXT_QUESTIONS.every(c => appState.contextAnswers[c.id] === c.ans);
       playFeedbackTone(allRight);
@@ -3102,51 +3284,67 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
       saveState();
     }
 
-    function generateDynamicVocabQuiz(chosenId) {
+    function generateDynamicVocabQuiz(chosenId, forceNew) {
       const box = document.getElementById(`dynamic-vocab-box`);
       if (!box) return;
-      if (!currentDynVocab || !chosenId) {
+      if (forceNew || !appState.dynVocab || !appState.dynVocab.targetId) {
         const pool = VOCAB_WORDS;
         const target = pool[Math.floor(Math.random() * pool.length)];
-        const distractors = pool
-          .filter(w => w.id !== target.id)
-          .sort(() => Math.random() - 0.5)
-          .slice(0, 3);
-        const options = [target, ...distractors].sort(() => Math.random() - 0.5);
-        currentDynVocab = { target, options };
+        const distractors = shuffle(pool.filter(w => w.id !== target.id && w.he !== target.he)).slice(0, 3);
+        const base = [target, ...distractors];
+        const order = shuffle(base.map((_, i) => i));
+        appState.dynVocab = {
+          targetId: target.id,
+          options: order.map(oi => ({ id: base[oi].id, oi })),
+          tried: [], done: false, correct: false, chosenId: null
+        };
+        saveState();
       }
-
-      const { target, options } = currentDynVocab;
-      const feedback = chosenId
-        ? (chosenId === target.id
-            ? `<span class="quiz-feedback is-correct">כל הכבוד! <bdi dir="ltr">${target.en}</bdi> = ${target.he}</span>`
-            : `<span class="quiz-feedback is-wrong">לא בדיוק · הפירוש של <bdi dir="ltr">${target.en}</bdi> הוא "${target.he}"</span>`)
-        : ``;
-
+      const dv = appState.dynVocab;
+      const target = VOCAB_WORDS.find(w => w.id === dv.targetId);
+      if (!target) { appState.dynVocab = null; return generateDynamicVocabQuiz(null, true); }
+      currentDynVocab = { target, options: dv.options.map(o => VOCAB_WORDS.find(w => w.id === o.id)) };
+      let feedback = ``;
+      if (dv.tried.length) {
+        if (dv.correct) feedback = `<span class="quiz-feedback is-correct">כל הכבוד! <bdi dir="ltr">${target.en}</bdi> = ${target.he}</span>`;
+        else if (!dv.done) feedback = `<span class="quiz-feedback is-wrong">לא בדיוק. רמז: המילה מהחלק ${target.partName}. יש עוד ניסיון אחד.</span>`;
+        else feedback = `<span class="quiz-feedback is-wrong">לא בדיוק · הפירוש של <bdi dir="ltr">${target.en}</bdi> הוא "${target.he}"</span>`;
+      }
       box.innerHTML = `
         <div class="quiz-prompt-row" style="margin-bottom: var(--space-sm);">
           <div style="font-size: 1.25rem; font-weight: 900;">מה הפירוש של <bdi dir="ltr" style="color: var(--primary);">${target.en}</bdi>?</div>
           <button type="button" class="btn-audio btn-audio-mini" onclick="speakText(\`${target.en}\`, this)">השמע מילה</button>
         </div>
         <div class="chip-row">
-          ${options.map(opt => {
+          ${dv.options.map(o => {
+            const opt = VOCAB_WORDS.find(w => w.id === o.id);
             let cls = `chip`;
-            if (chosenId === opt.id) cls += opt.id === target.id ? ` is-correct` : ` is-wrong`;
-            return `<button type="button" class="${cls}" onclick="answerDynamicVocab('${opt.id}')">${opt.he}</button>`;
+            if (dv.done && o.id === target.id) cls += ` is-correct`;
+            else if (dv.tried.includes(o.oi)) cls += ` is-wrong`;
+            const dis = dv.done || dv.tried.includes(o.oi) ? ` disabled` : ``;
+            return `<button type="button" class="${cls}" data-oi="${o.oi}"${dis} onclick="answerDynamicVocab('${o.id}', ${o.oi})">${opt.he}</button>`;
           }).join(``)}
         </div>
         <div style="margin-top: var(--space-sm);">${feedback}</div>
       `;
     }
 
-    function answerDynamicVocab(chosenId) {
-      const ok = currentDynVocab && chosenId === currentDynVocab.target.id;
+    function answerDynamicVocab(chosenId, oi) {
+      if (!requireName()) return;
+      const dv = appState.dynVocab;
+      if (!dv || dv.done || dv.tried.includes(oi)) return;
+      const target = VOCAB_WORDS.find(w => w.id === dv.targetId);
+      const chosen = VOCAB_WORDS.find(w => w.id === chosenId);
+      const ok = chosenId === dv.targetId;
+      dv.tried.push(oi);
+      dv.chosenId = chosenId;
+      const attempt = dv.tried.length;
+      if (ok || attempt >= 2) { dv.done = true; dv.correct = ok; }
       playFeedbackTone(ok);
-      if (currentDynVocab) {
-        const chosen = VOCAB_WORDS.find(w => w.id === chosenId);
-        trackAnswer(`vocab_quiz`, currentDynVocab.target.en, chosen ? chosen.he : chosenId, !!ok, { prompt: currentDynVocab.target.en });
-      }
+      trackAnswer(`vocab_quiz`, target.en, oi, ok,
+        { prompt: target.en, answer_text: chosen ? chosen.he : chosenId, attempt, first: attempt === 1, student: studentName() || null });
       generateDynamicVocabQuiz(chosenId);
+      saveState();
     }
 
     // =========================================================================
@@ -3185,29 +3383,36 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
       box.innerHTML = scoreHtml + READING_QUESTIONS.map((item, idx) => {
         const val = appState.readingAnswers[item.id] || ``;
         const status = evalAnswer(item.accepted, val);
+        const rec = attemptState(`reading:${item.id}`);
         const showFb = appState.readingChecked || !!appState.itemChecked[item.id];
         let ctrl = ``;
         if (item.type === `choice`) {
-          ctrl = `<div class="chip-row">${item.options.map(opt => {
+          ctrl = `<div class="chip-row">${orderedOptions(`reading:${item.id}`, item.options).map(({opt, oi}) => {
             const pressed = val === opt;
+            const isRightOpt = evalAnswer(item.accepted, opt) === `correct`;
             let cls = `chip`;
-            if (showFb && pressed) cls += status === `correct` ? ` is-correct` : ` is-wrong`;
-            return `<button type="button" class="${cls}" aria-pressed="${pressed}" onclick="setReadingAnswer('${item.id}', \`${opt}\`)"><bdi dir="ltr">${opt}</bdi></button>`;
+            if (rec.done && isRightOpt) cls += ` is-correct`;
+            else if (rec.tried.includes(oi)) cls += ` is-wrong`;
+            const dis = rec.done || rec.tried.includes(oi) ? ` disabled` : ``;
+            return `<button type="button" class="${cls}" data-oi="${oi}" aria-pressed="${pressed}"${dis} onclick="setReadingAnswer('${item.id}', \`${opt}\`, ${oi})"><bdi dir="ltr">${opt}</bdi></button>`;
           }).join(``)}</div>`;
         } else {
           let cls = `input-pill en-block`;
           if (showFb && status !== `empty`) cls += status === `correct` ? ` is-correct` : (status === `almost` ? ` is-almost` : ` is-wrong`);
+          const dis = rec.done ? ` disabled` : ``;
           ctrl = `<div class="field-group answer-field">
             <label for="read-inp-${item.id}" class="field-label">התשובה שלך מהטקסט (באנגלית)</label>
             <div class="input-with-btn">
-              <input type="text" id="read-inp-${item.id}" class="${cls}" value="${escapeAttr(val)}" dir="ltr" lang="en" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="done"
+              <input type="text" id="read-inp-${item.id}" class="${cls}" value="${escapeAttr(val)}" dir="ltr" lang="en" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="done"${dis}
                 oninput="setReadingText('${item.id}', this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();checkReadingItem('${item.id}');}">
-              <button type="button" class="btn btn-primary btn-sm" onclick="checkReadingItem('${item.id}')">בדיקה</button>
+              <button type="button" class="btn btn-primary btn-sm"${dis} onclick="checkReadingItem('${item.id}')">בדיקה</button>
             </div>
           </div>`;
         }
-        const fb = showFb ? feedbackBadge(status, ``, `מצוין!`, `בדקי שוב בטקסט.`) : ``;
-        const rev = appState.readingRevealed
+        let fb = showFb ? feedbackBadge(status, ``, `מצוין!`, `בדקי שוב בטקסט.`) : ``;
+        if (showFb && !rec.done && rec.tried.length === 1 && status === `wrong`)
+          fb += ` <span class="quiz-feedback is-wrong">רמז: חפשי את התשובה במשפטים על Noa והדודה. יש עוד ניסיון אחד.</span>`;
+        const rev = (appState.readingRevealed || (rec.done && status === `wrong`))
           ? `<div class="answer-reveal-box"><strong>תשובה לדוגמה:</strong> <bdi dir="ltr">${item.displayAnswer}</bdi></div>`
           : ``;
 
@@ -3223,13 +3428,18 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
       }).join(``);
     }
 
-    function setReadingAnswer(id, val) {
+    function setReadingAnswer(id, val, oi) {
+      if (!requireName()) return;
       if (!appState.itemChecked) appState.itemChecked = {};
+      const item = READING_QUESTIONS.find(q => q.id === id);
+      if (!item) return;
+      const ok = evalAnswer(item.accepted, val) === `correct`;
+      const reg = registerAttempt(`reading:${id}`, oi, ok);
+      if (!reg) return;
       appState.readingAnswers[id] = val;
       appState.itemChecked[id] = true;
-      const item = READING_QUESTIONS.find(q => q.id === id);
-      playFeedbackTone(item && evalAnswer(item.accepted, val) === `correct`);
-      if (item) trackAnswer(`reading`, id, val, evalAnswer(item.accepted, val) === `correct`, { prompt: item.prompt });
+      playFeedbackTone(ok);
+      trackAnswer(`reading`, id, oi, ok, { prompt: item.prompt, answer_text: val, attempt: reg.attempt, first: reg.first, student: studentName() || null });
       renderReadingQuestions();
       updateProgressStats();
       saveState();
@@ -3243,32 +3453,47 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
     }
 
     function checkReadingItem(id) {
+      if (!requireName()) return;
       if (!appState.itemChecked) appState.itemChecked = {};
       const inp = document.getElementById(`read-inp-${id}`);
       if (inp) appState.readingAnswers[id] = inp.value;
-      appState.itemChecked[id] = true;
       const item = READING_QUESTIONS.find(q => q.id === id);
       const rst = item ? evalAnswer(item.accepted, appState.readingAnswers[id]) : `empty`;
+      appState.itemChecked[id] = true;
+      if (item && rst !== `empty`) {
+        const ok = rst === `correct` || rst === `almost`;
+        const reg = registerAttempt(`reading:${id}`, normalizeText(appState.readingAnswers[id]), ok);
+        if (reg) trackAnswer(`reading`, id, appState.readingAnswers[id], rst === `correct`,
+          { prompt: item.prompt, attempt: reg.attempt, first: reg.first, student: studentName() || null });
+      }
       playFeedbackTone(rst === `correct`);
-      if (item && rst !== `empty`) trackAnswer(`reading`, id, appState.readingAnswers[id], rst === `correct`, { prompt: item.prompt });
       renderReadingQuestions();
       updateProgressStats();
       saveState();
     }
 
     function checkReading() {
+      if (!requireName()) return;
+      if (!appState.itemChecked) appState.itemChecked = {};
       READING_QUESTIONS.forEach(item => {
         const inp = document.getElementById(`read-inp-${item.id}`);
-        if (inp) appState.readingAnswers[item.id] = inp.value;
+        if (inp && !attemptState(`reading:${item.id}`).done) appState.readingAnswers[item.id] = inp.value;
       });
       appState.readingChecked = true;
-      renderReadingQuestions();
       const allRight = READING_QUESTIONS.every(item => evalAnswer(item.accepted, appState.readingAnswers[item.id]) === `correct`);
       playFeedbackTone(allRight);
       READING_QUESTIONS.forEach(item => {
-        const st = evalAnswer(item.accepted, appState.readingAnswers[item.id]);
-        if (st !== `empty`) trackAnswer(`reading`, item.id, appState.readingAnswers[item.id], st === `correct`, { prompt: item.prompt });
+        const val = appState.readingAnswers[item.id];
+        const st = evalAnswer(item.accepted, val);
+        if (st === `empty`) return;
+        appState.itemChecked[item.id] = true;
+        const ok = st === `correct` || st === `almost`;
+        const triedVal = item.type === `choice` ? item.options.findIndex(o => o === val) : normalizeText(val);
+        const reg = registerAttempt(`reading:${item.id}`, triedVal, ok);
+        if (reg) trackAnswer(`reading`, item.id, item.type === `choice` ? triedVal : val, st === `correct`,
+          { prompt: item.prompt, answer_text: val, attempt: reg.attempt, first: reg.first, student: studentName() || null });
       });
+      renderReadingQuestions();
       updateProgressStats();
       saveState();
     }
@@ -3302,16 +3527,19 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
       box.innerHTML = scoreHtml + LISTENING_QUESTIONS.map((item, idx) => {
         const val = appState.listeningAnswers[item.id] || ``;
         const ok = val === item.ans;
+        const rec = attemptState(`listening:${item.id}`);
         const showFb = appState.listeningChecked || !!appState.itemChecked[item.id];
-        const pills = item.options.map(opt => {
+        const pills = orderedOptions(`listening:${item.id}`, item.options).map(({opt, oi}) => {
           const pressed = val === opt;
           let cls = `chip`;
-          if (showFb && pressed) cls += ok ? ` is-correct` : ` is-wrong`;
-          return `<button type="button" class="${cls}" aria-pressed="${pressed}" onclick="setListeningAnswer('${item.id}', \`${opt}\`)"><bdi dir="ltr">${opt}</bdi></button>`;
+          if (rec.done && opt === item.ans) cls += ` is-correct`;
+          else if (rec.tried.includes(oi)) cls += ` is-wrong`;
+          const dis = rec.done || rec.tried.includes(oi) ? ` disabled` : ``;
+          return `<button type="button" class="${cls}" data-oi="${oi}" aria-pressed="${pressed}"${dis} onclick="setListeningAnswer('${item.id}', \`${opt}\`, ${oi})"><bdi dir="ltr">${opt}</bdi></button>`;
         }).join(``);
         const fb = showFb
           ? (val
-              ? `<span class="quiz-feedback ${ok ? `is-correct` : `is-wrong`}">${ok ? `✓ נכון מאוד!` : `✗ האזיני שוב ונסי לתקן.`}</span>`
+              ? `<span class="quiz-feedback ${ok ? `is-correct` : `is-wrong`}">${ok ? `✓ נכון מאוד!` : rec.done ? `✗ התשובה הנכונה מסומנת בירוק.` : `✗ האזיני שוב ונסי לתקן. יש עוד ניסיון אחד.`}</span>`
               : `<span class="quiz-feedback is-wrong">בחרי תשובה.</span>`)
           : ``;
         return `<div class="quiz-item">
@@ -3325,20 +3553,36 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
       }).join(``);
     }
 
-    function setListeningAnswer(id, val) {
+    function setListeningAnswer(id, val, oi) {
+      if (!requireName()) return;
       if (!appState.itemChecked) appState.itemChecked = {};
+      const q = LISTENING_QUESTIONS.find(x => x.id === id);
+      if (!q) return;
+      const ok = q.ans === val;
+      const reg = registerAttempt(`listening:${id}`, oi, ok);
+      if (!reg) return;
       appState.listeningAnswers[id] = val;
       appState.itemChecked[id] = true;
-      const q = LISTENING_QUESTIONS.find(x => x.id === id);
-      playFeedbackTone(q && q.ans === val);
-      if (q) trackAnswer(`listening`, id, val, q.ans === val, { prompt: q.prompt });
+      playFeedbackTone(ok);
+      trackAnswer(`listening`, id, oi, ok, { prompt: q.prompt, answer_text: val, attempt: reg.attempt, first: reg.first, student: studentName() || null });
       renderListeningQuestions();
       updateProgressStats();
       saveState();
     }
 
     function checkListening() {
+      if (!requireName()) return;
+      if (!appState.itemChecked) appState.itemChecked = {};
       appState.listeningChecked = true;
+      LISTENING_QUESTIONS.forEach(item => {
+        const val = appState.listeningAnswers[item.id];
+        if (!val) return;
+        appState.itemChecked[item.id] = true;
+        const oi = item.options.indexOf(val);
+        const reg = registerAttempt(`listening:${item.id}`, oi, val === item.ans);
+        if (reg) trackAnswer(`listening`, item.id, oi, val === item.ans,
+          { prompt: item.prompt, answer_text: val, attempt: reg.attempt, first: reg.first, student: studentName() || null });
+      });
       renderListeningQuestions();
       const allRight = LISTENING_QUESTIONS.every(item => appState.listeningAnswers[item.id] === item.ans);
       playFeedbackTone(allRight);
@@ -3467,31 +3711,10 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
       }
       btn.dataset.armed = `false`;
       btn.textContent = `איפוס התקדמות`;
-      appState = {
-        speechRate: 1.0,
-        beMode: `pos`,
-        bePronoun: `I`,
-        grammarAnswers: {},
-        grammarChecked: {},
-        grammarRevealed: { be: false, have: false, ps: false },
-        vocabFilterPart: `all`,
-        vocabSearch: ``,
-        hideMeanings: false,
-        onlyUnlearned: false,
-        knownWords: [],
-        reviewWords: [],
-        fcIndex: 0,
-        fcFlipped: false,
-        contextAnswers: {},
-        contextChecked: false,
-        contextRevealed: false,
-        readingAnswers: {},
-        readingChecked: false,
-        readingRevealed: false,
-        listeningAnswers: {},
-        listeningChecked: false,
-        writing: { s1: `This is `, s2: `She is `, s3: `She has `, s4: `Every week, she ` }
-      };
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      currentExtra = { be: 0, have: 0, ps: 0 };
+      currentDynVocab = null;
+      game = null;
       restoreUI();
       saveState();
     }
@@ -3554,10 +3777,12 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
       const others = VOCAB_WORDS.filter(w => w.id !== word.id && w.he !== word.he);
       const samePart = others.filter(w => w.part === word.part);
       const distract = pick(samePart.length >= 3 ? samePart : others, 3);
+      const base = [word.he, ...distract.map(d => d.he)];
+      const order = shuffle(base.map((_, i) => i));
       return {
         kind: `vocab`, big: word.en, speakFirst: word.en,
         promptHe: `מה הפירוש של המילה?`,
-        options: shuffle([word.he, ...distract.map(d => d.he)]), answer: word.he,
+        options: order.map(i => base[i]), optionIdx: order, answer: word.he,
         after: null, explain: `${word.en} = ${word.he}`, ltrOptions: false
       };
     }
@@ -3565,27 +3790,32 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
     function qListen(word) {
       const others = VOCAB_WORDS.filter(w => w.id !== word.id && !/…|\(/.test(w.en));
       const distract = pick(others, 3);
+      const base = [word.en, ...distract.map(d => d.en)];
+      const order = shuffle(base.map((_, i) => i));
       return {
         kind: `listen`, big: `🎧`, speakFirst: word.en,
         promptHe: `הקשיבי: איזו מילה שמעת?`,
-        options: shuffle([word.en, ...distract.map(d => d.en)]), answer: word.en,
+        options: order.map(i => base[i]), optionIdx: order, answer: word.en,
         after: null, explain: `${word.en} = ${word.he}`, ltrOptions: true
       };
     }
 
     function qGrammar(item) {
       const [sentence, ans, wrong] = item;
+      const base = [ans, ...wrong];
+      const order = shuffle(base.map((_, i) => i));
       return {
         kind: `grammar`, sentence, promptHe: `בחרי את המילה שחסרה:`,
-        options: shuffle([ans, ...wrong]), answer: ans,
+        options: order.map(i => base[i]), optionIdx: order, answer: ans,
         after: gameFull(sentence, ans), explain: grammarExplain(ans, sentence), ltrOptions: true
       };
     }
 
     function qContext(c) {
+      const order = shuffle(c.opts.map((_, i) => i));
       return {
         kind: `context`, sentence: c.s, promptHe: `איזו מילה מתאימה למשפט?`,
-        options: shuffle(c.opts), answer: c.ans,
+        options: order.map(i => c.opts[i]), optionIdx: order, answer: c.ans,
         after: c.speak || gameFull(c.s, c.ans), explain: c.he, ltrOptions: true
       };
     }
@@ -3634,6 +3864,7 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
 
       box.innerHTML = GAME_STATIONS.map((s, i) => {
         const locked = i + 1 > g.unlocked;
+        const resumable = appState.gameRun && appState.gameRun.stationId === s.id && !locked;
         const stars = g.stars[s.id] || 0;
         const best = g.best[s.id];
         const starsHtml = [1, 2, 3].map(n => `<span class="${n <= stars ? `on` : ``}">★</span>`).join(``);
@@ -3642,7 +3873,7 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
           <span class="station-body">
             <span class="station-city">תחנה ${i + 1} · ${s.city}</span>
             <span class="station-title">${s.title}</span>
-            <span class="station-desc">${locked ? `פותחים אחרי שעוברים את התחנה הקודמת` : s.desc}</span>
+            <span class="station-desc">${locked ? `פותחים אחרי שעוברים את התחנה הקודמת` : resumable ? s.desc + ` · ממשיכים מהמקום שעצרת` : s.desc}</span>
           </span>
           <span class="station-side">
             <span class="station-stars">${starsHtml}</span>
@@ -3653,22 +3884,52 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
     }
 
     // ----- Running a round -----
+    function persistGame() {
+      if (!game) return;
+      appState.gameRun = {
+        stationId: game.station.id, qs: game.qs, i: game.i, hearts: game.hearts,
+        score: game.score, streak: game.streak, bestStreak: game.bestStreak,
+        correct: game.correct, mistakes: game.mistakes, answered: game.answered,
+        chosenIdx: game.chosenIdx == null ? null : game.chosenIdx
+      };
+      saveState();
+    }
     function startGame(stationId) {
+      if (!requireName()) return;
       stopAllSpeech();
       const st = GAME_STATIONS.find(s => s.id === stationId);
-      game = {
-        station: st, qs: buildRound(stationId), i: 0, hearts: 3, score: 0, streak: 0, bestStreak: 0,
-        correct: 0, mistakes: [], answered: false, timer: null, timeLeft: 0
-      };
+      const saved = (appState.gameRun && appState.gameRun.stationId === stationId &&
+        Array.isArray(appState.gameRun.qs) && appState.gameRun.qs.length) ? appState.gameRun : null;
+      if (saved) {
+        game = {
+          station: st, qs: saved.qs, i: saved.i, hearts: saved.hearts, score: saved.score,
+          streak: saved.streak || 0, bestStreak: saved.bestStreak || 0, correct: saved.correct || 0,
+          mistakes: saved.mistakes || [], answered: false, timer: null, timeLeft: 0, chosenIdx: null
+        };
+        // A question answered before leaving counts; resume at the next one.
+        if (saved.answered) game.i += 1;
+        if (game.hearts <= 0 || game.i >= game.qs.length) {
+          appState.gameRun = null; game = null;
+          return startGame(stationId);
+        }
+      } else {
+        game = {
+          station: st, qs: buildRound(stationId), i: 0, hearts: 3, score: 0, streak: 0, bestStreak: 0,
+          correct: 0, mistakes: [], answered: false, timer: null, timeLeft: 0, chosenIdx: null
+        };
+      }
       const ov = document.getElementById(`game-overlay`);
       ov.hidden = false;
       document.body.classList.add(`game-open`);
+      persistGame();
       renderGameQuestion();
     }
 
     function exitGame() {
       clearInterval(game && game.timer);
+      clearTimeout(game && game.autoNext);
       stopAllSpeech();
+      persistGame();
       game = null;
       document.getElementById(`game-overlay`).hidden = true;
       document.body.classList.remove(`game-open`);
@@ -3747,8 +4008,11 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
       const q = g.qs[g.i];
       const chosen = idx >= 0 ? q.options[idx] : null;
       const ok = chosen === q.answer;
+      g.chosenIdx = idx;
+      const originalIndex = idx >= 0 && Array.isArray(q.optionIdx) ? q.optionIdx[idx] : null;
       trackEvent(`answer`, `game_${g.station.id}`, q.sentence || (q.kind === `vocab` ? q.big : q.answer), ok, null,
-        { kind: q.kind, prompt: q.sentence || q.big || q.promptHe, answer: chosen, correct_answer: q.answer, timeout: idx < 0 });
+        { kind: q.kind, prompt: q.sentence || q.big || q.promptHe, answer: chosen, original_index: originalIndex,
+          display_index: idx, correct_answer: q.answer, timeout: idx < 0, student: studentName() || null });
       const btns = document.querySelectorAll(`.g-opt`);
       btns.forEach(b => {
         b.disabled = true;
@@ -3784,6 +4048,7 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
           <div class="g-fb-explain">💡 ${q.explain}</div>`;
       }
       renderGameHeader();
+      persistGame();
       if (q.after) speakText(q.after, null);
       else if (!ok && q.kind === `listen`) speakText(q.answer, null);
 
@@ -3808,12 +4073,16 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
       clearTimeout(g.autoNext);
       if (g.hearts <= 0 || g.i >= g.qs.length - 1) { finishGame(); return; }
       g.i += 1;
+      g.answered = false;
+      g.chosenIdx = null;
+      persistGame();
       renderGameQuestion();
     }
 
     function finishGame() {
       const g = game;
       clearInterval(g.timer);
+      appState.gameRun = null;
       const passed = g.hearts > 0;
       const stars = passed ? g.hearts : 0;
       const gs = gameState();
@@ -3911,6 +4180,7 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
         return;
       }
       appState.game = {};
+      appState.gameRun = null;
       saveState();
       renderGameMap();
       btn.dataset.armed = `false`;
@@ -3977,6 +4247,10 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
     function applyState(saved) {
       appState = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), saved || {});
       if (!appState.itemChecked) appState.itemChecked = {};
+      if (!appState.orders) appState.orders = {};
+      if (!appState.attempts) appState.attempts = {};
+      if (!appState.extra) appState.extra = {};
+      showKnown();
       restoreUI();
     }
 
@@ -3984,7 +4258,8 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
       if (!st) return false;
       const n = o => Object.keys(o || {}).length;
       return (st.knownWords || []).length > 0 || n(st.grammarAnswers) > 0 || n(st.contextAnswers) > 0 ||
-        n(st.readingAnswers) > 0 || n(st.listeningAnswers) > 0 || (st.game && n(st.game.stars) > 0);
+        n(st.readingAnswers) > 0 || n(st.listeningAnswers) > 0 || (st.game && n(st.game.stars) > 0) ||
+        n(st.attempts) > 0 || n(st.orders) > 0 || !!st.gameRun || !!st.dynVocab;
     }
 
     function watchSections() {
