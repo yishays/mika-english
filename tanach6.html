@@ -272,13 +272,26 @@ html body .bp-title,html body .bp-sub,html body .bp-note{max-width:100%!importan
 <link rel="alternate" hreflang="he" href="https://briefprep.io/tanach6.html">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "תנ״ך כיתה ו׳ - יהושע", "description": "למידה ותרגול בתנ״ך לכיתה ו׳, ספר יהושע.", "url": "https://briefprep.io/tanach6.html", "inLanguage": "he", "publisher": {"@type": "Organization", "name": "BriefPrep", "url": "https://briefprep.io/", "logo": "https://briefprep.io/favicon.svg"}}</script>
 <!-- /BriefPrep SEO -->
+<style>
+.guestcard{max-width:1120px;margin:14px auto 0;width:calc(100% - 28px);background:#fffdf7;border:1px solid var(--subject-border,#e3cdaa);border-top:4px solid var(--subject,#8a5a2b);border-radius:10px;padding:16px 18px;box-shadow:0 4px 18px rgba(107,66,28,.10)}
+.guestcard label{display:block;font-weight:900;margin-bottom:8px}
+.guestrow{display:flex;gap:10px;flex-wrap:wrap}
+.guestrow input{flex:1 1 220px;min-width:0;padding:13px;border:1.5px solid var(--subject-border,#e3cdaa);border-radius:8px;font:inherit;background:#fff}
+.guestrow button{background:var(--subject,#8a5a2b);color:#fff;border:none;font:inherit;font-weight:800;border-radius:8px;padding:13px 22px;cursor:pointer}
+.guestnote{font-size:.9rem;color:var(--ink-3);margin-top:8px}
+.guesthello{font-weight:800;font-size:1.05rem}
+.guesthello button{background:none;border:none;color:var(--subject-dark,#6b421c);font:inherit;font-weight:800;text-decoration:underline;cursor:pointer;padding:0}
+.guestmsg{display:none;margin-top:10px;background:#fff3e0;border:1.5px solid #e08a1e;border-radius:8px;padding:10px 12px;font-weight:700}
+.guestmsg.on{display:block}
+</style>
 </head>
 <body>
   <header class="top">
     <div class="top-in"><a class="brand" href="#home"><span class="b">📜</span><span>BriefPrep</span><span style="color:var(--subject-dark)">· תנ״ך כיתה ו׳</span></a></div>
     <nav class="tabs" id="tabs" aria-label="חלקי האתר"><a href="#home">🏠 בית</a><a href="#c1">פרק א׳</a><a href="#c2">פרק ב׳</a><a href="#c3">פרק ג׳</a><a href="#c6">פרק ו׳</a><a href="#words">🔤 מילים</a><a href="#game">🎺 משחק</a><a href="#test">📝 מבחן</a><a href="#parents">📋 להורים</a></nav>
   </header>
-  <main id="app"></main>
+  <form class="guestcard" id="guestForm" novalidate><div id="guestHello" class="guesthello" hidden></div><label for="guestName">שם התלמיד/ה</label><div class="guestrow"><input id="guestName" placeholder="למשל: נועה כהן" autocomplete="name" required><button type="submit">שמירה והתחלה</button></div><p class="guestnote">כניסת אורח: רק שם, בלי אימייל ובלי סיסמה. השם נשמר במכשיר ומופיע למורה בדשבורד. ההתקדמות והתשובות נשמרות במכשיר הזה.</p><div class="guestmsg" id="guestMsg" role="alert"></div></form>
+<main id="app"></main>
   <div id="pop" class="hidden" role="status"></div>
   <dialog id="dlg" aria-label="פסוק"><div id="dlg-b"></div><form method="dialog"><button class="btn btn-p" id="dlg-x">סגירה</button></form></dialog>
   <script>// תוכן: יהושע א, ב, ג, ו. מילה = [פרק, פסוק, הביטוי ללא ניקוד, פירוש]
@@ -388,12 +401,22 @@ function say(c, v, p) { const r = at(c, v, p); return toks(c, v).slice(r[0], r[1
 const WID = T.W.map((w, i) => ({ i, c: String(w[0]), v: w[1], p: w[2], m: w[3], d: say(w[0], w[1], w[2]) }));
 
 // ---------- state ----------
-const blank = () => ({ best: {}, know: {}, test: 0, tests: 0 });
+const blank = () => ({ best: {}, know: {}, test: 0, tests: 0, answers: {}, run: null, gameRun: null, orderRun: null, fc: null });
 let S = blank();
-const readLocal = k => { try { return Object.assign(blank(), JSON.parse(localStorage.getItem(k) || 'null') || {}); } catch (e) { return blank(); } };
+const readLocal = k => { try { const s = Object.assign(blank(), JSON.parse(localStorage.getItem(k) || 'null') || {}); s.best=s.best||{}; s.know=s.know||{}; s.answers=s.answers||{}; return s; } catch (e) { return blank(); } };
 function save() { try { localStorage.setItem(window.BP && BP.storageKey ? BP.storageKey() : KEY, JSON.stringify(S)); } catch (e) {} try { if (window.BP && BP.saveProgress) BP.saveProgress(S); } catch (e) {} }
 const track = (...a) => { try { if (window.BP) BP.track(...a); } catch (e) {} };
 const answer = (...a) => { try { if (window.BP) BP.trackAnswer(...a); } catch (e) {} };
+// ===== BriefPrep core logic: required student name =====
+let identity=null;try{identity=JSON.parse(localStorage.getItem('bp-student-identity')||'null')}catch(e){}
+if(!identity||!identity.name){try{const bn=(localStorage.getItem('bp-guest-name')||'').trim();if(bn)identity={name:bn,id:(identity&&identity.id)||('g-'+Math.random().toString(36).slice(2,10))}}catch(e){}}
+function studentName(){return (identity&&identity.name)||(window.BP&&BP.mode==='user'&&BP.profile&&(BP.profile.display_name||BP.profile.username))||''}
+function saveIdentity(name){identity={name:name,id:(identity&&identity.name===name&&identity.id)||('g-'+Math.random().toString(36).slice(2,10))};try{localStorage.setItem('bp-student-identity',JSON.stringify(identity));localStorage.setItem('bp-guest-name',name)}catch(e){}try{if(window.BP){BP.guestName=name;BP.track('identity','student','identity',null,null,{student:name,studentId:identity.id,course:COURSE_ID})}}catch(e){}}
+const gf=document.getElementById('guestForm'),gn=document.getElementById('guestName'),gm=document.getElementById('guestMsg'),gh=document.getElementById('guestHello');
+function showKnown(){const n=studentName();if(!n)return;gn.value=n;gh.hidden=false;gh.innerHTML='שלום '+n.replace(/[<>&"]/g,'')+', אפשר להמשיך ללמוד. <button type="button" id="switchStudent">החלפת תלמיד/ה</button>';gf.querySelector('label').hidden=true;gf.querySelector('.guestrow').hidden=true;gf.querySelector('.guestnote').hidden=true;document.getElementById('switchStudent').onclick=()=>{identity=null;try{localStorage.removeItem('bp-student-identity');localStorage.removeItem('bp-guest-name')}catch(e){}gh.hidden=true;gf.querySelector('label').hidden=false;gf.querySelector('.guestrow').hidden=false;gf.querySelector('.guestnote').hidden=false;gn.value='';gn.focus()}}
+if(identity&&identity.name)showKnown();
+gf.addEventListener('submit',e=>{e.preventDefault();const n=gn.value.trim();if(!n){gm.textContent='צריך למלא שם תלמיד/ה כדי להתחיל.';gm.classList.add('on');gn.focus();return}gm.classList.remove('on');saveIdentity(n);showKnown()});
+function requireName(){if(studentName())return true;gm.textContent='קודם מלאו שם תלמיד/ה למעלה.';gm.classList.add('on');gf.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>gn.focus(),350);return false}
 function tone(ok) { try { const C = window.AudioContext || window.webkitAudioContext, x = tone.x || (tone.x = new C()), o = x.createOscillator(), g = x.createGain(); o.connect(g); g.connect(x.destination); o.frequency.value = ok ? 880 : 220; g.gain.setValueAtTime(.1, x.currentTime); g.gain.exponentialRampToValueAtTime(.001, x.currentTime + .25); o.start(); o.stop(x.currentTime + .26); } catch (e) {} }
 function confetti() { const c = document.createElement('div'); c.className = 'confetti'; const k = ['#1D4E89', '#C2611C', '#0D9488', '#FACC15']; for (let i = 0; i < 50; i++) { const s = document.createElement('i'); s.style.cssText = `left:${Math.random() * 100}%;background:${k[i % 4]};animation-delay:${Math.random() * .5}s`; c.appendChild(s); } document.body.appendChild(c); setTimeout(() => c.remove(), 2400); }
 const stars = p => { const n = p >= 90 ? 3 : p >= 70 ? 2 : p > 0 ? 1 : 0; return `<span class="stars" role="img" aria-label="${n} כוכבים מתוך 3">${'★'.repeat(n)}<i>${'★'.repeat(3 - n)}</i></span>`; };
@@ -423,7 +446,7 @@ document.addEventListener('click', e => {
 const refBtn = (c, v) => `<button type="button" class="ref" data-ref="${c}-${v}">📖 ${ref(c, v)}</button>`;
 
 // ---------- question makers ----------
-const optsQ = (sec, id, q, right, wrong, why, c, v) => ({ sec, id, q, opts: shuffle([right, ...wrong]), right, why, c, v });
+const optsQ = (sec, id, q, right, wrong, why, c, v) => ({ sec, id, q, opts: shuffle([right, ...wrong].map((t, oi) => ({ t, oi }))), right, why, c, v });
 const mkQ = q => optsQ('ch' + q[0], 'q' + T.Q.indexOf(q), q[2], q[3], q[4], q[5], q[0], q[1]);
 const mkW = w => { const o = shuffle(WID.filter(x => x.i !== w.i && x.m !== w.m)).sort((a, b) => (b.c === w.c) - (a.c === w.c)); const near = ['נמגו', 'וימס לבבנו', 'ותצפנו', 'ותטמנם', 'אל תערץ', 'ואל תחת', 'לא יתיצב', 'לא ארפך'];
   return optsQ('words', 'w' + w.i, `מה פירוש <b class="pas">${w.d}</b>?`, w.m, shuffle(o.filter(x => !(near.includes(w.p) && near.includes(x.p))).slice(0, 9)).slice(0, 3).map(x => x.m), `${w.d}: ${w.m}.`, +w.c, w.v); };
@@ -438,20 +461,49 @@ CHS.forEach(c => { SETS['w' + c] = ['מילים מפרק ' + CN[c], '🔤', () =
 const setCard = k => `<a href="#p/${k}"><b>${SETS[k][1]} ${SETS[k][0]}</b><span>${stars(S.best[k] || 0)} ${S.best[k] ? 'השיא: ' + S.best[k] + '%' : 'עוד לא תרגלת'}</span></a>`;
 const chPct = c => Math.round(((S.best['q' + c] || 0) + (S.best['w' + c] || 0)) / 2);
 
-// one question; next(ok) is called when the learner moves on
-function ask(box, it, next, label) {
-  box.innerHTML = `<div class="q">${it.q}</div><div class="opts one">${it.opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o}</button>`).join('')}</div><div aria-live="polite" class="fbx"></div>`;
-  $$('.opt', box).forEach(b => b.onclick = () => {
-    const val = it.opts[b.dataset.i], ok = val === it.right; tone(ok); answer(it.sec, it.id, val, ok, { prompt: it.q.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(), correct_answer: it.right });
-    $$('.opt', box).forEach(x => { x.disabled = true; if (it.opts[x.dataset.i] === it.right) x.classList.add('ok'); }); if (!ok) b.classList.add('no');
-    $('.fbx', box).innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}">${ok ? '✔ נכון!' : '✘ לא מדויק.'} ${it.why} ${refBtn(it.c, it.v)}</div><div class="ans"><button type="button" class="btn btn-p nx">${label || 'הבא ⬅'}</button></div>`;
+// one question; next(ok) is called when the learner moves on.
+// Practice questions: first wrong answer gets a hint and a second try.
+// Tracking always reports the ORIGINAL option index (right = 0), not display position.
+function ask(box, it, next, label, opt) {
+  opt = opt || {};
+  const tried = (opt.restore && Array.isArray(opt.restore.tried)) ? opt.restore.tried.slice() : [];
+  box.innerHTML = `<div class="q">${it.q}</div><div class="opts one">${it.opts.map(o => `<button type="button" class="opt" data-oi="${o.oi}">${o.t}</button>`).join('')}</div><div aria-live="polite" class="fbx"></div>`;
+  const btns = $$('.opt', box), fbx = $('.fbx', box);
+  const hintHtml = () => `<div class="fb mid">לא מדויק. <b>רמז:</b> חפשו ב${ref(it.c, it.v)} ונסו שוב. יש עוד ניסיון אחד. ${refBtn(it.c, it.v)}</div>`;
+  function paintDone(ok) {
+    btns.forEach(x => { x.disabled = true; if (+x.dataset.oi === 0) x.classList.add('ok'); else if (tried.includes(+x.dataset.oi)) x.classList.add('no'); });
+    fbx.innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}">${ok ? '✔ נכון!' : '✘ לא מדויק.'} ${it.why} ${refBtn(it.c, it.v)}</div><div class="ans"><button type="button" class="btn btn-p nx">${label || 'הבא ⬅'}</button></div>`;
     const n = $('.nx', box); n.onclick = () => next(ok); n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  if (opt.restore && opt.restore.done) { paintDone(!!opt.restore.correct); return; }
+  if (tried.length) { btns.forEach(x => { if (tried.includes(+x.dataset.oi)) { x.disabled = true; x.classList.add('no'); } }); fbx.innerHTML = hintHtml(); }
+  btns.forEach(b => b.onclick = () => {
+    if (!requireName()) return;
+    const oi = +b.dataset.oi; if (tried.includes(oi)) return;
+    const val = it.opts.find(o => o.oi === oi).t, ok = oi === 0, attempt = tried.length + 1;
+    tried.push(oi); tone(ok);
+    const done = ok || !opt.practice || attempt >= 2;
+    S.answers[it.sec + '|' + it.id] = { choice: oi, tried: tried.slice(), done, correct: ok, at: Date.now() }; save();
+    answer(it.sec, it.id, oi, ok, { prompt: it.q.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(), correct_answer: it.right, answer_text: val, attempt, first: attempt === 1, student: studentName() || null });
+    if (opt.onState) opt.onState({ tried: tried.slice(), done, correct: ok });
+    if (!done) { b.disabled = true; b.classList.add('no'); fbx.innerHTML = hintHtml(); return; }
+    paintDone(ok);
   });
 }
-function run(box, items, done) { let i = 0, good = 0; const miss = [];
-  (function step() { if (i >= items.length) return done(Math.round(100 * good / items.length), good, miss);
+function run(box, items, done, opt) {
+  opt = opt || {};
+  let i = opt.start ? opt.start.i : 0, good = opt.start ? opt.start.good : 0;
+  const miss = opt.start ? (opt.start.miss || []) : [];
+  let cur = opt.start ? opt.start.cur : null;
+  const persist = () => { if (opt.key) { S.run = { key: opt.key, items, i, good, miss, cur }; save(); } };
+  (function step() {
+    if (i >= items.length) { if (opt.key && S.run && S.run.key === opt.key) { S.run = null; save(); } return done(Math.round(100 * good / items.length), good, miss); }
+    persist();
     box.innerHTML = `<div class="ex"><div class="ex-top"><span>שאלה ${i + 1} מתוך ${items.length}</span><span>✔ ${good}</span></div><div class="bar"><i style="width:${100 * i / items.length}%"></i></div><div class="in"></div></div>`;
-    ask($('.in', box), items[i], ok => { if (ok) good++; else miss.push(items[i]); i++; step(); }); })(); }
+    ask($('.in', box), items[i], ok => { if (ok) good++; else miss.push(items[i]); i++; cur = null; persist(); step(); },
+      null, { practice: !!opt.practice, restore: cur, onState: st => { cur = st; persist(); } });
+  })();
+}
 const missList = m => m.length ? `<div class="sol"><b class="h">כדאי לחזור על:</b>${m.map(x => `<div class="ms">${x.q.replace(/<br>/g, ' ')}<br><b>${x.right}</b> ${refBtn(x.c, x.v)}</div>`).join('')}</div>` : '';
 
 // ---------- pages ----------
@@ -474,29 +526,45 @@ function chapter(c) {
 function words() {
   let f = 'all', i = 0, flip = false, list = [];
   const pick = () => { list = shuffle(WID.filter(w => f === 'all' || (f === 'new' ? !S.know[w.i] : w.c === f))); i = 0; flip = false; };
+  const saveFc = () => { S.fc = { f, i, flip, ids: list.map(w => w.i) }; save(); };
+  if (S.fc && Array.isArray(S.fc.ids) && S.fc.ids.length) { f = S.fc.f || 'all'; list = S.fc.ids.map(id => WID[id]).filter(Boolean); i = S.fc.i || 0; flip = !!S.fc.flip; }
   app.innerHTML = `${head('🔤', 'כרטיסיות מילים', 'חושבים על הפירוש, הופכים ובודקים.')}<div class="row chips">${[['all', 'הכול'], ...CHS.map(c => [c, 'פרק ' + CN[c]]), ['new', 'רק מה שלא ידעתי']].map(([k, t]) => `<button type="button" class="chip" data-f="${k}">${t}</button>`).join('')}</div><div id="fc"></div><p><a class="btn btn-s" href="#p/words">לתרגול פירושי מילים ⬅</a></p>${foot}`;
   function draw() { $$('.chip').forEach(b => { b.classList.toggle('on', b.dataset.f === f); b.setAttribute('aria-pressed', b.dataset.f === f); });
     if (!list.length) { $('#fc').innerHTML = '<div class="ex done-box"><p class="q">כל המילים כאן כבר מוכרות 🏆</p></div>'; return; }
     const w = list[i % list.length];
     $('#fc').innerHTML = `<button type="button" class="fcard ${flip ? 'back' : ''}"><span class="muted">${ref(w.c, w.v)}</span><b class="${flip ? '' : 'pas'}">${flip ? w.m : w.d}</b><span class="muted">${flip ? w.d : 'לחצו כדי להפוך'}</span></button><div class="row mid"><button type="button" class="btn btn-g" data-k="0">עוד לא יודע/ת</button><button type="button" class="btn btn-p" data-k="1">ידעתי ✔</button></div><p class="muted mid">${i % list.length + 1} מתוך ${list.length}</p>`;
-    $('.fcard').onclick = () => { flip = !flip; draw(); $('.fcard').focus(); };
-    $$('#fc [data-k]').forEach(b => b.onclick = () => { const ok = b.dataset.k === '1'; S.know[w.i] = ok; save(); track('card', 'words', 'w' + w.i, ok); flip = false; if (f === 'new' && ok) list.splice(i % list.length, 1); else i++; draw(); }); }
-  $$('.chip').forEach(b => b.onclick = () => { f = b.dataset.f; pick(); draw(); }); pick(); draw();
+    $('.fcard').onclick = () => { flip = !flip; saveFc(); draw(); $('.fcard').focus(); };
+    $$('#fc [data-k]').forEach(b => b.onclick = () => { if (!requireName()) return; const ok = b.dataset.k === '1'; S.know[w.i] = ok; track('card', 'words', 'w' + w.i, ok); flip = false; if (f === 'new' && ok) list.splice(i % list.length, 1); else i++; saveFc(); draw(); }); }
+  $$('.chip').forEach(b => b.onclick = () => { f = b.dataset.f; pick(); saveFc(); draw(); }); if (!list.length) { pick(); saveFc(); } draw();
 }
 function practice(k, c) {
   if (k === 'order') return order(c); if (!SETS[k]) return home();
-  const start = () => { app.innerHTML = `${head(SETS[k][1], SETS[k][0], k === 'find' ? 'כמו במבחן: מחפשים בתנ״ך פתוח, בלי פירושים.' : 'אחרי כל תשובה יש הסבר והפניה לפסוק.')}<div id="run"></div>${foot}`;
-    run($('#run'), shuffle(SETS[k][2]()).slice(0, 10), (p, g, m) => { S.best[k] = Math.max(S.best[k] || 0, p); save(); track('set_done', k, null, null, p); if (p >= 70) confetti(); const back = /^[qw]\d$/.test(k) ? '#c' + k[1] : '#home';
-      $('#run').innerHTML = `<div class="ex done-box"><div class="score">${p}%</div>${stars(p)}<p class="q">${praise(p)}</p>${missList(m)}<div class="ans"><button type="button" class="btn btn-p" id="again">סבב חדש</button><a class="btn btn-g" href="${back}">חזרה</a></div></div>`; $('#again').onclick = start; window.scrollTo(0, 0); }); }; start();
+  const start = forceNew => {
+    app.innerHTML = `${head(SETS[k][1], SETS[k][0], k === 'find' ? 'כמו במבחן: מחפשים בתנ״ך פתוח, בלי פירושים.' : 'אחרי כל תשובה יש הסבר והפניה לפסוק. טעות ראשונה מקבלת רמז וניסיון שני.')}<div id="run"></div>${foot}`;
+    const saved = (!forceNew && S.run && S.run.key === 'practice:' + k && Array.isArray(S.run.items) && S.run.items.length && S.run.i < S.run.items.length) ? S.run : null;
+    const items = saved ? saved.items : shuffle(SETS[k][2]()).slice(0, 10);
+    run($('#run'), items, (p, g, m) => { S.best[k] = Math.max(S.best[k] || 0, p); save(); track('set_done', k, null, null, p); if (p >= 70) confetti(); const back = /^[qw]\d$/.test(k) ? '#c' + k[1] : '#home';
+      $('#run').innerHTML = `<div class="ex done-box"><div class="score">${p}%</div>${stars(p)}<p class="q">${praise(p)}</p>${missList(m)}<div class="ans"><button type="button" class="btn btn-p" id="again">סבב חדש</button><a class="btn btn-g" href="${back}">חזרה</a></div></div>`; $('#again').onclick = () => start(true); window.scrollTo(0, 0); },
+      { key: 'practice:' + k, practice: true, start: saved ? { i: saved.i, good: saved.good, miss: saved.miss, cur: saved.cur } : null });
+  }; start(false);
 }
 function order(c0) {
-  const queue = c0 && T.ORD[c0] ? [c0] : shuffle(CHS); let n = 0, slips = 0, total = 0;
-  (function round() { const c = queue[n], right = T.ORD[c]; let k = 0;
-    app.innerHTML = `${head('🧩', 'מסדרים את הסיפור', `פרק ${CN[c]}: לחצו על האירועים לפי הסדר, מהראשון לאחרון.`)}<div class="ex"><ol class="done-l"></ol><div class="opts one">${shuffle(right).map(x => `<button type="button" class="opt">${x}</button>`).join('')}</div><div aria-live="polite" class="fbx"></div></div>${foot}`;
-    $$('.opt').forEach(b => b.onclick = () => { const ok = b.textContent === right[k]; tone(ok); total++;
-      if (!ok) { slips++; b.classList.add('no'); $('.fbx').innerHTML = '<div class="fb no">עוד לא. מה קרה לפני כן?</div>'; setTimeout(() => b.classList.remove('no'), 700); return; }
-      k++; $('.fbx').innerHTML = ''; const li = document.createElement('li'); li.textContent = b.textContent; $('.done-l').appendChild(li); b.remove();
-      if (k === right.length) { n++; const last = n >= queue.length; if (last) { const p = Math.round(100 * (total - slips) / total); S.best.order = Math.max(S.best.order || 0, p); save(); track('set_done', 'order', null, null, p); if (p >= 70) confetti(); }
+  let saved = (S.orderRun && Array.isArray(S.orderRun.queue) && S.orderRun.queue.length && S.orderRun.n < S.orderRun.queue.length) ? S.orderRun : null;
+  if (saved && c0 && T.ORD[c0] && !(saved.queue.length === 1 && saved.queue[0] === c0)) saved = null;
+  const queue = saved ? saved.queue : (c0 && T.ORD[c0] ? [c0] : shuffle(CHS));
+  let n = saved ? saved.n : 0, slips = saved ? saved.slips : 0, total = saved ? saved.total : 0;
+  const orders = saved && saved.orders ? saved.orders : {};
+  const persist = () => { S.orderRun = { queue, n, slips, total, k: curK, orders }; save(); };
+  let curK = saved ? (saved.k || 0) : 0;
+  (function round() { const c = queue[n], right = T.ORD[c]; let k = curK;
+    if (!orders[c] || orders[c].length !== right.length) orders[c] = shuffle(right.map((_, ix) => ix));
+    persist();
+    app.innerHTML = `${head('🧩', 'מסדרים את הסיפור', `פרק ${CN[c]}: לחצו על האירועים לפי הסדר, מהראשון לאחרון.`)}<div class="ex"><ol class="done-l">${right.slice(0, k).map(x => `<li>${x}</li>`).join('')}</ol><div class="opts one">${orders[c].filter(ix => ix >= k).map(ix => `<button type="button" class="opt" data-ix="${ix}">${right[ix]}</button>`).join('')}</div><div aria-live="polite" class="fbx"></div></div>${foot}`;
+    $$('.opt').forEach(b => b.onclick = () => { if (!requireName()) return; const ok = +b.dataset.ix === k; tone(ok); total++;
+      if (!ok) { slips++; curK = k; persist(); b.classList.add('no'); $('.fbx').innerHTML = '<div class="fb no">עוד לא. מה קרה לפני כן?</div>'; setTimeout(() => b.classList.remove('no'), 700); return; }
+      k++; curK = k; persist(); $('.fbx').innerHTML = ''; const li = document.createElement('li'); li.textContent = b.textContent; $('.done-l').appendChild(li); b.remove();
+      if (k === right.length) { n++; curK = 0; const last = n >= queue.length;
+        if (last) { const p = Math.round(100 * (total - slips) / total); S.best.order = Math.max(S.best.order || 0, p); S.orderRun = null; save(); track('set_done', 'order', null, null, p); if (p >= 70) confetti(); } else persist();
         $('.fbx').innerHTML = `<div class="fb ok">✔ זה הסדר הנכון!</div><div class="ans">${last ? '<a class="btn btn-p" href="#home">סיימתי</a>' : '<button type="button" class="btn btn-p" id="nx">לפרק הבא ⬅</button>'}</div>`; if (!last) $('#nx').onclick = () => { round(); window.scrollTo(0, 0); }; } }); })();
 }
 // ---------- Jericho game ----------
@@ -504,10 +572,14 @@ function cityW(laps, down) { let b = ''; for (let r = 0; r < 4; r++) for (let i 
   const w = down ? '' : '<rect x="150" y="82" width="16" height="20" rx="2" fill="#3B2A1A"/><path d="M158 100v22" stroke="#DC2626" stroke-width="3"/>';
   return `<svg class="city ${down ? 'down' : ''}" viewBox="0 0 400 190" role="img" aria-label="${down ? 'חומות יריחו נפלו' : `הקפה ${laps} מתוך 7`}"><ellipse cx="200" cy="140" rx="185" ry="40" fill="#EAD9B8"/><ellipse cx="200" cy="140" rx="165" ry="32" fill="none" stroke="#C9AE7C" stroke-width="3" stroke-dasharray="6 7"/><g fill="#B99B6B"><rect x="150" y="50" width="30" height="80"/><rect x="195" y="38" width="36" height="92"/><rect x="245" y="58" width="26" height="72"/></g><g fill="#D9A45B" stroke="#8A5A24" stroke-width="1.5">${b}</g>${w}<g class="ark" style="--a:${laps}"><text x="200" y="182" text-anchor="middle" font-size="24">🎺</text></g></svg>`; }
 function game() {
-  const pool = shuffle([...T.Q.map(q => () => mkQ(q)), ...shuffle(WID).slice(0, 14).map(w => () => mkW(w)), ...T.WHO.map(w => () => mkWho(w))]); let laps = 0, hearts = 3, n = 0;
+  const saved = (S.gameRun && Array.isArray(S.gameRun.items) && S.gameRun.items.length && S.gameRun.hearts > 0 && S.gameRun.laps < 7) ? S.gameRun : null;
+  const items = saved ? saved.items : shuffle([...T.Q.map(q => () => mkQ(q)), ...shuffle(WID).slice(0, 14).map(w => () => mkW(w)), ...T.WHO.map(w => () => mkWho(w))]).map(f => f());
+  let laps = saved ? saved.laps : 0, hearts = saved ? saved.hearts : 3, n = saved ? saved.n : 0, cur = saved ? saved.cur : null;
+  const persist = () => { S.gameRun = { items, laps, hearts, n, cur }; save(); };
   function frame() { app.innerHTML = `${head('🎺', 'חומות יריחו', 'כל תשובה נכונה היא הקפה. אחרי שבע הקפות החומה נופלת.')}<div class="ex"><div class="ex-top"><span>הקפה ${laps} מתוך 7</span><span role="img" aria-label="נשארו ${hearts} לבבות">${'❤️'.repeat(hearts)}${'🤍'.repeat(3 - hearts)}</span></div>${cityW(laps, laps >= 7)}<div class="in"></div></div>${foot}`; }
-  const end = win => { frame(); track('game_done', 'game', null, win, laps); if (win) { S.best.game = 100; save(); confetti(); } $('.in').innerHTML = `<div class="done-box"><p class="q">${win ? 'החומה נפלה! ענית נכון שבע פעמים 🏆' : 'נגמרו הלבבות. הגעת להקפה ' + laps + '.'}</p><div class="ans"><button type="button" class="btn btn-p" id="again">משחק חדש</button><a class="btn btn-g" href="#home">חזרה</a></div></div>`; $('#again').onclick = game; };
-  (function step() { frame(); ask($('.in'), pool[n++ % pool.length](), ok => { if (ok) laps++; else hearts--; if (laps >= 7) end(true); else if (!hearts) end(false); else step(); }, 'ממשיכים ⬅'); })();
+  const end = win => { S.gameRun = null; frame(); track('game_done', 'game', null, win, laps); if (win) { S.best.game = 100; confetti(); } save(); $('.in').innerHTML = `<div class="done-box"><p class="q">${win ? 'החומה נפלה! ענית נכון שבע פעמים 🏆' : 'נגמרו הלבבות. הגעת להקפה ' + laps + '.'}</p><div class="ans"><button type="button" class="btn btn-p" id="again">משחק חדש</button><a class="btn btn-g" href="#home">חזרה</a></div></div>`; $('#again').onclick = game; };
+  (function step() { persist(); frame(); ask($('.in'), items[n % items.length], ok => { if (ok) laps++; else hearts--; n++; cur = null; if (laps >= 7) end(true); else if (!hearts) end(false); else step(); }, 'ממשיכים ⬅',
+    { practice: false, restore: cur, onState: st => { cur = st; persist(); } }); })();
 }
 // ---------- sample test ----------
 function test() {
@@ -518,7 +590,10 @@ function test() {
 function testA() {
   const p = CHS.flatMap(c => shuffle(T.Q.filter(q => q[0] === +c)).slice(0, 2).map(mkQ)), w = CHS.map(c => mkW(shuffle(WID.filter(x => x.c === c))[0]));
   app.innerHTML = `${head('📝', 'מבחן לדוגמה, חלק א׳', 'הבנת הסיפור, פירושי מילים, דוברים ואיתור פסוקים.')}<div id="run"></div>${foot}`;
-  run($('#run'), [...p, ...w, ...shuffle(T.WHO).slice(0, 2).map(mkWho), ...shuffle(T.FIND).slice(0, 2).map(mkFind)], (pc, g, m) => { S.test = Math.max(S.test, pc); S.tests++; save(); track('test_done', 'test', null, null, pc); if (pc >= 70) confetti(); $('#run').innerHTML = `<div class="ex done-box"><div class="score">${pc}%</div>${stars(pc)}<p class="q">${praise(pc)}</p>${missList(m)}<div class="ans"><a class="btn btn-p" href="#test/b">לחלק ב׳ ⬅</a><a class="btn btn-g" href="#test">חזרה</a></div></div>`; window.scrollTo(0, 0); });
+  const saved = (S.run && S.run.key === 'test-a' && Array.isArray(S.run.items) && S.run.items.length && S.run.i < S.run.items.length) ? S.run : null;
+  const items = saved ? saved.items : [...p, ...w, ...shuffle(T.WHO).slice(0, 2).map(mkWho), ...shuffle(T.FIND).slice(0, 2).map(mkFind)];
+  run($('#run'), items, (pc, g, m) => { S.test = Math.max(S.test, pc); S.tests++; save(); track('test_done', 'test', null, null, pc); if (pc >= 70) confetti(); $('#run').innerHTML = `<div class="ex done-box"><div class="score">${pc}%</div>${stars(pc)}<p class="q">${praise(pc)}</p>${missList(m)}<div class="ans"><a class="btn btn-p" href="#test/b">לחלק ב׳ ⬅</a><a class="btn btn-g" href="#test">חזרה</a></div></div>`; window.scrollTo(0, 0); },
+    { key: 'test-a', practice: false, start: saved ? { i: saved.i, good: saved.good, miss: saved.miss, cur: saved.cur } : null });
 }
 function testB() {
   app.innerHTML = `${head('📝', 'מבחן לדוגמה, חלק ב׳', 'ספר יהושע, פרקים א, ב, ג, ו. סך הכול 100 נקודות. כותבים במחברת.')}<p class="noprint"><button type="button" class="btn btn-s" id="pr">🖨️ הדפסת השאלות</button></p>
@@ -538,8 +613,8 @@ function route() {
   window.scrollTo(0, 0); track('view', a + (b ? '/' + b : ''));
 }
 addEventListener('hashchange', route); S = readLocal(KEY); route();
-window.T6_APP = { initPlatform() { if (!window.BP || !BP.init) return; BP.init({ courseId: COURSE_ID, title: TITLE, storageKey: KEY, readGuestState: () => readLocal(KEY), hasProgress: s => !!s && (s.tests || Object.keys(s.best || {}).length || Object.keys(s.know || {}).length),
-  onReady: ({ mode, state, serverOk }) => { S = mode === 'user' ? Object.assign(blank(), (serverOk ? state : state || readLocal(BP.storageKey())) || {}) : readLocal(KEY); route(); }, onLogout: () => { S = readLocal(KEY); route(); } }); } };
+window.T6_APP = { initPlatform() { if (!window.BP || !BP.init) return; BP.init({ courseId: COURSE_ID, title: TITLE, storageKey: KEY, readGuestState: () => readLocal(KEY), hasProgress: s => !!s && (s.tests || Object.keys(s.best || {}).length || Object.keys(s.know || {}).length || Object.keys(s.answers || {}).length || s.run || s.gameRun || s.orderRun),
+  onReady: ({ mode, state, serverOk }) => { S = mode === 'user' ? Object.assign(blank(), (serverOk ? state : state || readLocal(BP.storageKey())) || {}) : readLocal(KEY); S.best=S.best||{}; S.know=S.know||{}; S.answers=S.answers||{}; showKnown(); route(); }, onLogout: () => { S = readLocal(KEY); route(); } }); } };
 })();
 </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
