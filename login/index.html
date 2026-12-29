@@ -44,7 +44,7 @@ h1{font-size:clamp(2.4rem,8vw,4.4rem);line-height:1.05;margin:.25em 0;color:#123
 .fox{font-size:6rem;line-height:1.1}
 .card{background:#fff;border:1px solid var(--subject-border);border-radius:10px;padding:24px;margin:16px 0;box-shadow:0 2px 10px #17301f10}
 .authcard{max-width:560px;margin-inline:auto}
-@media(min-width:641px){#login,#signup{max-width:560px;margin-inline:auto;text-align:center}#login .card,#signup .card{text-align:right}#login h1,#signup h1{font-size:clamp(2.6rem,5vw,3.6rem)}}.guestcard{border-top:4px solid var(--subject);box-shadow:0 4px 18px color-mix(in srgb,var(--subject) 12%,transparent)}
+@media(min-width:641px){#login,#signup,#reset{max-width:560px;margin-inline:auto;text-align:center}#login .card,#signup .card,#reset .card{text-align:right}#login h1,#signup h1,#reset h1{font-size:clamp(2.6rem,5vw,3.6rem)}}.guestcard{border-top:4px solid var(--subject);box-shadow:0 4px 18px color-mix(in srgb,var(--subject) 12%,transparent)}
 .btn{display:block;width:100%;background:var(--subject-dark);color:#fff;border:0;border-radius:8px;padding:17px;font-size:1.2rem;font-weight:900;cursor:pointer;margin-top:16px;text-align:center;text-decoration:none;font-family:Rubik,Assistant,sans-serif}
 .btn.light{background:#eef6ee;color:var(--subject-dark);border:1px solid var(--subject-border)}
 .btn[disabled]{opacity:.6;cursor:wait}
@@ -74,26 +74,28 @@ footer{text-align:center;padding:22px;opacity:.75}
 <input id="loginEmail" type="email" placeholder="name@example.com" autocomplete="username" required>
 <label for="loginPass">סיסמה</label>
 <input id="loginPass" type="password" placeholder="••••••••" autocomplete="current-password" required>
-<button class="btn" id="loginBtn" type="submit">כניסה לדשבורד</button>
+<button class="btn" id="loginBtn" type="submit">כניסה</button>
 <button class="btn light" type="button" onclick="show('signup')">עוד אין חשבון? הרשמה</button>
 <button class="linkbtn" type="button" id="resetBtn">שכחתי סיסמה</button>
 </form>
 </section>
 
 <section class="screen" id="signup">
-<h1>פותחים<br>כיתה בדקה</h1>
-<p class="sub">חומר שלכם הופך לאתר לימוד בנייד, עם מעקב.</p>
+<h1>פותחים<br>חשבון</h1>
+<p class="sub">למורים, להורים ולחברות.</p>
 <form class="card authcard" id="signupForm" novalidate>
 <div class="msg" id="signupMsg" role="alert"></div>
-<label for="signupName">שם מלא (מורה / הורה)</label>
-<input id="signupName" placeholder="השם שלך" autocomplete="name" required>
-<label for="signupStudentName">שם התלמיד/ה *</label>
-<input id="signupStudentName" name="student_name" placeholder="למשל: נועה כהן" autocomplete="name" required aria-required="true">
-<p class="note" style="text-align:right;margin:6px 0 0">חובה לתיוג התלמיד/ה בדשבורד המורה.</p>
-<label for="signupEmail">אימייל</label>
-<input id="signupEmail" type="email" placeholder="name@example.com" autocomplete="email" required>
 <label for="signupRole">אני</label>
 <select id="signupRole"><option value="teacher">מורה</option><option value="parent">הורה</option><option value="company">חברה</option></select>
+<label for="signupName">שם מלא</label>
+<input id="signupName" placeholder="השם שלך" autocomplete="name" required>
+<div id="signupStudentWrap" hidden>
+<label for="signupStudentName">שם פרטי או כינוי של הילד/ה *</label>
+<input id="signupStudentName" name="student_name" placeholder="למשל: נועה" autocomplete="off">
+<p class="note" style="text-align:right;margin:6px 0 0">כדי שתוכלו לזהות את ההתקדמות בדשבורד.</p>
+</div>
+<label for="signupEmail">אימייל</label>
+<input id="signupEmail" type="email" placeholder="name@example.com" autocomplete="email" required>
 <label for="signupPass">סיסמה</label>
 <input id="signupPass" type="password" placeholder="לפחות 6 תווים" autocomplete="new-password" minlength="6" required>
 <button class="btn" id="signupBtn" type="submit">יצירת חשבון</button>
@@ -101,50 +103,116 @@ footer{text-align:center;padding:22px;opacity:.75}
 </form>
 </section>
 
+<section class="screen" id="reset">
+<h1>סיסמה<br>חדשה</h1>
+<p class="sub">בוחרים סיסמה חדשה ונכנסים.</p>
+<form class="card authcard" id="resetForm" novalidate>
+<div class="msg" id="resetMsg" role="alert"></div>
+<label for="resetPass">סיסמה חדשה</label>
+<input id="resetPass" type="password" placeholder="לפחות 6 תווים" autocomplete="new-password" minlength="6" required>
+<label for="resetPass2">שוב, לאימות</label>
+<input id="resetPass2" type="password" autocomplete="new-password" minlength="6" required>
+<button class="btn" id="resetSave" type="submit">שמירה וכניסה</button>
+</form>
+</section>
+
 <section class="screen" id="home">
-<span class="chip">הכיתה שלי</span>
-<h1 id="homeTitle">שלום,<br>מה לומדים היום?</h1>
-<div class="grid">
-<div class="card"><span class="chip">מדעים · כיתה ד׳</span><h2>עולם בעלי החיים</h2><p>7 נושאים · קריינות · תרגול</p><a class="btn" href="/science4-animals.html">להמשיך</a></div>
-<div class="card"><span class="chip">דשבורד מורה</span><h2>מה קורה בכיתה?</h2><p>השתתפות, חזק וחלש, תובנות וירידה לתלמיד.</p><a class="btn" href="/adaptive-dashboard.html">לדשבורד</a></div>
-<div class="card"><span class="chip">מתמטיקה · כיתה ו׳</span><h2>אחוזים ושברים</h2><p>אבחון ותרגול אישי</p><button class="btn light" type="button" disabled>בקרוב</button></div>
-</div>
+<h1 id="homeTitle">שלום</h1>
+<p class="sub" id="homeSub"></p>
+<div class="grid" id="homeCards"></div>
 </section>
 
 
 <footer>כל הזכויות שמורות ל־BriefPrep</footer>
 </main>
 <script>
-let sb=null,currentUser=null;
-function client(){if(sb)return sb;if(!window.BP_CONFIG||!window.supabase)throw new Error('config');sb=window.supabase.createClient(BP_CONFIG.supabaseUrl,BP_CONFIG.supabaseAnonKey);return sb}
+let sb=null,currentUser=null,recovery=/type=recovery/.test(location.hash+location.search);
+function client(){if(sb)return sb;if(!window.BP_CONFIG||!window.supabase)throw new Error('config');sb=window.supabase.createClient(BP_CONFIG.supabaseUrl,BP_CONFIG.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'bp-auth'}});return sb}
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));window.scrollTo({top:0,behavior:'smooth'})}
 function msg(id,text,ok){const el=document.getElementById(id);el.textContent=text||'';el.className='msg'+(text?(ok?' ok':' err'):'')}
 function busy(id,on,label){const b=document.getElementById(id);b.disabled=on;if(label)b.textContent=label}
+const WA='https://wa.me/972528721575?text=';
+const HOMES={
+ teacher:{sub:'החשבון מוכן. עכשיו בונים את האתר הראשון.',cards:[
+  ['השלב הבא','שולחים חומר','דף עבודה, מצגת או צילום. האתר מוכן תוך 2 עד 3 ימים.','לשליחה בוואטסאפ',WA+encodeURIComponent('שלום, נרשמתי כמורה ב־BriefPrep ואני רוצה לשלוח חומר לאתר ראשון.')],
+  ['דוגמאות','איך זה נראה','אתרים שאפשר לפתוח ולנסות עכשיו.','לדוגמאות','/examples/'],
+  ['מחירים','כמה זה עולה','הקמה, מסלול חודשי ותשלום לפי אתר.','למחירים','/teachers/#price']]},
+ company:{sub:'החשבון מוכן. עכשיו מתחילים פיילוט.',cards:[
+  ['השלב הבא','שולחים מסמך אחד','נוהל או מצגת. מקבלים אתר הדרכה לניסיון, חינם ל־14 יום.','לשליחה בוואטסאפ',WA+encodeURIComponent('שלום, נרשמתי כחברה ב־BriefPrep ואני רוצה להתחיל פיילוט.')],
+  ['טופס','מעדיפים בכתב?','משאירים פרטים, ואנחנו חוזרים אליכם.','לטופס','/business/#contact'],
+  ['מחירים','אחרי הפיילוט','מה כלול וכמה זה עולה.','למחירים','/business/#price']]},
+ parent:{sub:'בוחרים קורס ומתחילים ללמוד.',cards:[
+  ['ללמוד','כל הקורסים','מתמטיקה, מדעים, אנגלית, תנ״ך וחינוך פיננסי.','לקורסים','/examples/']]},
+ admin:{sub:'לוחות הבקרה שלך.',cards:[
+  ['ניהול','לוח הבקרה','כל הקורסים: מי נכנס, כמה תרגל ומה צריך חיזוק.','ללוח הבקרה','/admin.html'],
+  ['מדעים · כיתה ד׳','מה קורה בכיתה?','תובנות מפורטות לקורס המדעים.','לתובנות','/adaptive-dashboard.html']]}
+};
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function displayName(){return (currentUser&&currentUser.user_metadata&&currentUser.user_metadata.full_name)||''}
+// The sign-up choice only picks which cards to show. Permissions come from profiles.role and from the database rules.
+async function homeKind(){
+ try{
+  const {data}=await client().from('profiles').select('role').eq('id',currentUser.id).maybeSingle();
+  if(data&&(data.role==='admin'||data.role==='super'))return 'admin';
+ }catch(e){}
+ const chosen=currentUser&&currentUser.user_metadata&&currentUser.user_metadata.role;
+ return ['teacher','company','parent'].includes(chosen)?chosen:'parent';
+}
+async function showHome(){
+ if(!currentUser)return show('login');
+ const h=HOMES[await homeKind()],name=displayName();
+ document.getElementById('homeTitle').textContent='שלום'+(name?', '+name:'');
+ document.getElementById('homeSub').textContent=h.sub;
+ document.getElementById('homeCards').innerHTML=h.cards.map((c,i)=>'<div class="card"><span class="chip">'+esc(c[0])+'</span><h2>'+esc(c[1])+'</h2><p>'+esc(c[2])+'</p><a class="btn'+(i?' light':'')+'" href="'+esc(c[4])+'">'+esc(c[3])+'</a></div>').join('');
+ show('home');
+}
 function renderNav(){
  const nav=document.getElementById('topNav');
- if(currentUser){
-  const name=(currentUser.user_metadata&&currentUser.user_metadata.full_name)||currentUser.email||'';
-  nav.innerHTML='<span class="userchip"></span><button type="button" onclick="show(\'home\')">הכיתה שלי</button><a href="/adaptive-dashboard.html">דשבורד</a><button type="button" id="logoutBtn">יציאה</button>';
-  nav.querySelector('.userchip').textContent=name;
+ if(currentUser&&!recovery){
+  nav.innerHTML='<span class="userchip"></span><button type="button" onclick="showHome()">האזור שלי</button><button type="button" id="logoutBtn">יציאה</button>';
+  nav.querySelector('.userchip').textContent=displayName()||currentUser.email||'';
   document.getElementById('logoutBtn').addEventListener('click',signOut);
-  document.getElementById('homeTitle').innerHTML='שלום'+(name?', '+name.replace(/[<>&"]/g,''):'')+',<br>מה לומדים היום?';
  }else{
   nav.innerHTML='<button type="button" onclick="show(\'login\')">כניסה לחשבון</button><button type="button" class="primary" onclick="show(\'signup\')">הרשמה</button>';
  }
 }
 async function signOut(){try{await client().auth.signOut()}catch(e){}currentUser=null;renderNav();show('login')}
 async function initAuth(){
+ const h=(location.hash||'').replace('#','');
+ const linkError=/error_code=|error=/.test(h);
  renderNav();
+ if(recovery)show('reset');else if(h==='signup')show('signup');
  try{
+  client().auth.onAuthStateChange((event,session)=>{
+   currentUser=session?session.user:null;
+   if(event==='PASSWORD_RECOVERY'){recovery=true;show('reset')}
+   renderNav();
+  });
   const {data}=await client().auth.getSession();
   currentUser=data&&data.session?data.session.user:null;
   renderNav();
-  if(currentUser)show('home');
-  client().auth.onAuthStateChange((_e,session)=>{currentUser=session?session.user:null;renderNav()});
- }catch(e){/* entry stays usable without account */}
- const h=(location.hash||'').replace('#','');
- if(['login','signup'].includes(h)&&!currentUser)show(h);
+  if(recovery){
+   if(!currentUser){recovery=false;renderNav();show('login');msg('loginMsg','הקישור לאיפוס כבר לא בתוקף. אפשר לבקש קישור חדש.')}
+   return;
+  }
+  if(linkError){show('login');msg('loginMsg','הקישור כבר לא בתוקף. אפשר לבקש קישור חדש.');return}
+  if(currentUser)await showHome();
+ }catch(e){/* the sign-in form stays usable */}
 }
+document.getElementById('resetForm').addEventListener('submit',async e=>{
+ e.preventDefault();msg('resetMsg','');
+ const p1=document.getElementById('resetPass').value,p2=document.getElementById('resetPass2').value;
+ if(p1.length<6)return msg('resetMsg','הסיסמה צריכה לפחות 6 תווים.');
+ if(p1!==p2)return msg('resetMsg','שתי הסיסמאות לא זהות.');
+ busy('resetSave',true,'שומר…');
+ try{
+  const {data,error}=await client().auth.updateUser({password:p1});
+  if(error)throw error;
+  if(data&&data.user)currentUser=data.user;
+  recovery=false;history.replaceState(null,'',location.pathname);renderNav();await showHome();
+ }catch(err){msg('resetMsg','הסיסמה לא נשמרה. אפשר לבקש קישור חדש במסך הכניסה.')}
+ busy('resetSave',false,'שמירה וכניסה');
+});
 document.getElementById('loginForm').addEventListener('submit',async e=>{
  e.preventDefault();msg('loginMsg','');
  const email=document.getElementById('loginEmail').value.trim(),password=document.getElementById('loginPass').value;
@@ -153,22 +221,31 @@ document.getElementById('loginForm').addEventListener('submit',async e=>{
  try{
   const {data,error}=await client().auth.signInWithPassword({email,password});
   if(error)throw error;
-  currentUser=data.user;renderNav();msg('loginMsg','מחוברים. מעבירים לדשבורד…',true);
-  location.href='/adaptive-dashboard.html';
- }catch(err){msg('loginMsg','ההתחברות לא הצליחה. בדקו אימייל וסיסמה ונסו שוב.');busy('loginBtn',false,'כניסה לדשבורד')}
+  currentUser=data.user;recovery=false;renderNav();await showHome();busy('loginBtn',false,'כניסה');
+ }catch(err){msg('loginMsg','ההתחברות לא הצליחה. בדקו אימייל וסיסמה ונסו שוב.');busy('loginBtn',false,'כניסה')}
 });
+function syncSignupRole(){
+ const parent=document.getElementById('signupRole').value==='parent',field=document.getElementById('signupStudentName');
+ document.getElementById('signupStudentWrap').hidden=!parent;
+ field.required=parent;
+ msg('signupMsg','');
+}
+document.getElementById('signupRole').addEventListener('change',syncSignupRole);
+syncSignupRole();
 document.getElementById('signupForm').addEventListener('submit',async e=>{
  e.preventDefault();msg('signupMsg','');
- const name=document.getElementById('signupName').value.trim(),studentName=document.getElementById('signupStudentName').value.trim().replace(/\s+/g,' '),email=document.getElementById('signupEmail').value.trim(),role=document.getElementById('signupRole').value,password=document.getElementById('signupPass').value;
- if(!studentName){msg('signupMsg','צריך שם תלמיד/ה לתיוג בדשבורד.');document.getElementById('signupStudentName').focus();return}
- if(!name||!email||password.length<6)return msg('signupMsg','צריך שם, שם תלמיד/ה, אימייל וסיסמה של לפחות 6 תווים.');
+ const name=document.getElementById('signupName').value.trim(),role=document.getElementById('signupRole').value,studentName=role==='parent'?document.getElementById('signupStudentName').value.trim().replace(/\s+/g,' '):'',email=document.getElementById('signupEmail').value.trim(),password=document.getElementById('signupPass').value;
+ if(role==='parent'&&!studentName){msg('signupMsg','כתבו שם פרטי או כינוי של הילד/ה.');document.getElementById('signupStudentName').focus();return}
+ if(!name||!email||password.length<6)return msg('signupMsg','צריך שם, אימייל וסיסמה של לפחות 6 תווים.');
  busy('signupBtn',true,'יוצר חשבון…');
  try{
-  const {data,error}=await client().auth.signUp({email,password,options:{data:{full_name:name,student_name:studentName,role:role},emailRedirectTo:location.origin+location.pathname}});
+  const {data,error}=await client().auth.signUp({email,password,options:{data:Object.assign({full_name:name,role:role},studentName?{student_name:studentName}:{}),emailRedirectTo:location.origin+location.pathname}});
   if(error)throw error;
-  saveGuestIdentity(studentName);
-  try{localStorage.setItem('bp-student-name-pending',studentName)}catch(e){}
-  if(data.session){currentUser=data.user;renderNav();show('home')}
+  if(studentName){
+   saveGuestIdentity(studentName);
+   try{localStorage.setItem('bp-student-name-pending',studentName)}catch(e){}
+  }
+  if(data.session){currentUser=data.user;renderNav();await showHome()}
   else msg('signupMsg','החשבון נוצר. שלחנו אימייל לאישור, אחרי האישור אפשר להתחבר כאן.',true);
  }catch(err){msg('signupMsg','ההרשמה לא הצליחה. אולי האימייל כבר רשום, נסו להתחבר.')}
  busy('signupBtn',false,'יצירת חשבון');
@@ -176,7 +253,7 @@ document.getElementById('signupForm').addEventListener('submit',async e=>{
 document.getElementById('resetBtn').addEventListener('click',async ()=>{
  const email=document.getElementById('loginEmail').value.trim();
  if(!email)return msg('loginMsg','כתבו קודם את האימייל, ואז לחצו שכחתי סיסמה.');
- try{const {error}=await client().auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname+'#login'});if(error)throw error;msg('loginMsg','שלחנו קישור לאיפוס סיסמה לאימייל.',true)}
+ try{const {error}=await client().auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/login/'});if(error)throw error;msg('loginMsg','שלחנו קישור לאיפוס סיסמה לאימייל.',true)}
  catch(e){msg('loginMsg','לא הצלחנו לשלוח קישור איפוס. בדקו את האימייל ונסו שוב.')}
 });
 
