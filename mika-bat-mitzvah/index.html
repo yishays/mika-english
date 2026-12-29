@@ -1,0 +1,28 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>בת המצווה של מיקה</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Assistant,Arial,sans-serif;background:#fff8f1;color:#4a2436}header{text-align:center;padding:28px 16px}h1{font-size:clamp(38px,8vw,72px);margin:8px;color:#c2185b}.pink{color:#e91e63}.hero{width:min(680px,94vw);border-radius:18px;box-shadow:0 12px 40px #0003}section{width:min(900px,94vw);margin:22px auto;background:#fff;border:1px solid #f8c8d8;border-radius:16px;padding:22px}input,textarea,select,button{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #e8a7bd;font:inherit}button{background:#e91e63;color:#fff;border:0;cursor:pointer;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{background:#fff0f5;border-radius:12px;padding:14px}.song{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #f3c4d3;padding:10px 0}.song button{width:auto}.count{font-size:22px;font-weight:700;text-align:center}img.gal{width:100%;border-radius:14px}.msg{min-height:22px;color:#0b7a55}footer{text-align:center;padding:24px}
+</style></head><body>
+<header><div class="pink">Save the Date</div><h1>מזל טוב למיקה</h1><h2>חוגגת בת מצווה ביום שישי, 9.4.2027</h2><img class="hero" id="hero" alt="מיקה בקיוטו"><p class="count" id="count"></p></header>
+<section><h2>קיר ברכות 💌</h2><div class="grid" id="blessings"></div><h3>כתבו ברכה</h3><input id="bname" placeholder="השם שלכם"><textarea id="btext" placeholder="הברכה למיקה"></textarea><button onclick="sendBlessing()">שליחה לאישור</button><p class="msg" id="bmsg"></p></section>
+<section><h2>בקשות שירים 🎵</h2><p>שיר שמקבל 3 לייקים נכנס לפלייליסט המסיבה.</p><div id="songs"></div><h3>הפלייליסט</h3><div id="playlist"></div><input id="sname" placeholder="השם שלכם"><input id="stitle" placeholder="שם השיר והמבצע"><button onclick="sendSong()">בקשת שיר</button><p class="msg" id="smsg"></p></section>
+<section><h2>גלריה 📸</h2><img class="gal" id="meal" alt="ארוחה יפנית"></section>
+<section><h2>אישור הגעה</h2><input id="rname" placeholder="שם"><select id="rstatus"><option value="coming">מגיעים</option><option value="maybe">אולי</option><option value="not">לא מגיעים</option></select><input id="rcount" type="number" min="1" value="1"><button onclick="sendRsvp()">שליחה</button><p class="msg" id="rmsg"></p></section>
+<footer>מחכים לחגוג איתכם 💗</footer>
+<script src="img-kyoto.js"></script><script src="img-meal.js"></script><script>
+hero.src=IMG_KYOTO;meal.src=IMG_MEAL;
+const U='https://awzivxsobjbbvunehcnm.supabase.co/rest/v1/',K='sb_publishable_6KEoPr5skvaJlstVrzFbBg_4BPf6PxD';
+const H={apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'};
+let device=localStorage.mikaDevice||(localStorage.mikaDevice=crypto.randomUUID());
+async function api(p,o={}){let r=await fetch(U+p,{...o,headers:{...H,...o.headers}});if(!r.ok)throw await r.text();return r.status==204?null:r.json()}
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function tick(){let d=new Date('2027-04-09T16:00:00+03:00')-Date.now(),days=Math.floor(d/864e5);count.textContent='עוד '+days+' ימים למסיבה'}tick();setInterval(tick,36e5);
+async function load(){try{let b=await api('mika_blessings?approved=eq.true&order=created_at.desc&select=name,text');blessings.innerHTML=b.map(x=>`<div class="card"><b>${esc(x.name)}</b><p>${esc(x.text)}</p></div>`).join('')||'הברכות הראשונות בדרך'}catch(e){blessings.textContent='הברכות יופיעו כאן בקרוב'}
+try{let s=await api('mika_songs?order=created_at.desc&select=id,name,title'),l=await api('mika_likes?select=song_id,device_id');let c={};l.forEach(x=>c[x.song_id]=(c[x.song_id]||0)+1);
+songs.innerHTML=s.map(x=>`<div class="song"><span><b>${esc(x.title)}</b><br><small>ביקש/ה ${esc(x.name)} · ${c[x.id]||0} לייקים</small></span><button onclick="like('${x.id}')">💗 לייק</button></div>`).join('')||'עדיין אין בקשות';
+let p=s.filter(x=>(c[x.id]||0)>=3);playlist.innerHTML=p.map(x=>`<div>🎶 ${esc(x.title)} (${c[x.id]})</div>`).join('')||'שירים עם 3 לייקים יופיעו כאן'}catch(e){songs.textContent='בקשות השירים ייפתחו בקרוב'}}
+async function post(t,d,msg,ok){try{await api(t,{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(d)});msg.textContent=ok;load()}catch(e){msg.textContent='משהו נתקע, נסו שוב בעוד רגע'}}
+function sendBlessing(){if(!bname.value||!btext.value)return bmsg.textContent='מלאו שם וברכה';post('mika_blessings',{name:bname.value,text:btext.value},bmsg,'תודה! הברכה נשלחה לאישור ותופיע אחרי אישור.')}
+function sendSong(){if(!sname.value||!stitle.value)return smsg.textContent='מלאו שם ושיר';post('mika_songs',{name:sname.value,title:stitle.value},smsg,'השיר נוסף! עכשיו צריך 3 לייקים.')}
+async function like(id){try{await api('mika_likes',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({song_id:id,device_id:device})});load()}catch(e){alert('כבר עשית לייק לשיר הזה')}}
+function sendRsvp(){if(!rname.value)return rmsg.textContent='מלאו שם';post('mika_rsvp',{name:rname.value,status:rstatus.value,guests:+rcount.value},rmsg,'תודה! אישור ההגעה נשמר.')}
+load();
+</script></body></html>

@@ -1,0 +1,12 @@
+<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ניהול בת המצווה של מיקה</title><style>body{font-family:Arial;background:#fff8f1;max-width:800px;margin:auto;padding:20px}input,button{width:100%;padding:12px;margin:6px 0}button{background:#e91e63;color:#fff;border:0}.card{background:#fff;padding:14px;margin:10px 0;border-radius:12px}</style>
+<h1>אישור ברכות</h1><div id="login"><input id="email" placeholder="אימייל"><input id="pass" type="password" placeholder="סיסמה"><button onclick="login()">כניסה</button></div><div id="list"></div><p id="msg"></p>
+<script>
+const U='https://awzivxsobjbbvunehcnm.supabase.co/',K='sb_publishable_6KEoPr5skvaJlstVrzFbBg_4BPf6PxD';let token=sessionStorage.mikaToken;
+async function login(){let r=await fetch(U+'auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({email:email.value,password:pass.value})});let d=await r.json();if(!r.ok)return msg.textContent='כניסה נכשלה';token=d.access_token;sessionStorage.mikaToken=token;load()}
+async function api(p,o={}){let r=await fetch(U+'rest/v1/'+p,{...o,headers:{apikey:K,Authorization:'Bearer '+token,'Content-Type':'application/json'}});if(!r.ok)throw 0;return r.status==204?null:r.json()}
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function load(){try{let b=await api('mika_blessings?order=created_at.desc&select=id,name,text,approved');login.style.display='none';list.innerHTML=b.map(x=>`<div class="card"><b>${esc(x.name)}</b><p>${esc(x.text)}</p><p>${x.approved?'מאושרת':'ממתינה'}</p>${x.approved?'':`<button onclick="approve('${x.id}')">אישור</button>`}<button onclick="del('${x.id}')">מחיקה</button></div>`).join('')}catch(e){msg.textContent='אין הרשאה או שהטבלאות עוד לא נוצרו'}}
+async function approve(id){await api('mika_blessings?id=eq.'+id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({approved:true})});load()}
+async function del(id){await api('mika_blessings?id=eq.'+id,{method:'DELETE'});load()}
+if(token)load();
+</script></html>
