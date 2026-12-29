@@ -91,6 +91,19 @@ input,select,textarea{accent-color:var(--subject)}
 <link rel="alternate" hreflang="he" href="https://briefprep.io/math6-practice.html">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "מתמטיקה כיתה ו׳", "description": "למידה ותרגול במתמטיקה לכיתה ו׳.", "url": "https://briefprep.io/math6-practice.html", "inLanguage": "he", "publisher": {"@type": "Organization", "name": "BriefPrep", "url": "https://briefprep.io/", "logo": "https://briefprep.io/favicon.svg"}}</script>
 <!-- /BriefPrep SEO -->
+<style>
+.guestcard{background:#fffdf7;border:1px solid #e5dcc8;border-top:4px solid var(--subject,#1d7a43);border-radius:10px;padding:18px;margin:16px 0;box-shadow:0 4px 18px rgba(20,83,45,.10)}
+.guestcard label{display:block;font-weight:900;margin-bottom:8px}
+.guestrow{display:flex;gap:10px;flex-wrap:wrap}
+.guestrow input{flex:1 1 220px;min-width:0;padding:14px;border:1.5px solid #b9d4c0;border-radius:8px;font:inherit;background:#fff}
+.guestrow button{background:var(--subject,#1d7a43);color:#fff;border:none;font:inherit;font-weight:800;border-radius:8px;padding:14px 22px;cursor:pointer}
+.guestnote{font-size:14px;color:#4a6353;margin-top:8px}
+.guesthello{font-weight:800;font-size:17px}
+.guesthello button{background:none;border:none;color:var(--subject,#1d7a43);font:inherit;font-weight:800;text-decoration:underline;cursor:pointer;padding:0}
+.guestmsg{display:none;margin-top:10px;background:#fff3e0;border:1.5px solid #e08a1e;border-radius:8px;padding:10px 12px;font-weight:700}
+.guestmsg.on{display:block}
+.feedback.hint{display:block;background:#fff8e6;border:1.5px solid #f6c453}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -100,6 +113,7 @@ input,select,textarea{accent-color:var(--subject)}
 <span class="badge">בהצלחה!</span>
 </header>
 
+<form class="guestcard" id="guestForm" novalidate><div id="guestHello" class="guesthello" hidden></div><label for="guestName">שם התלמיד/ה</label><div class="guestrow"><input id="guestName" placeholder="למשל: נועה כהן" autocomplete="name" required><button type="submit">שמירה והתחלה</button></div><p class="guestnote">כניסת אורח: רק שם, בלי אימייל ובלי סיסמה. השם נשמר במכשיר ומופיע למורה בדשבורד. ההתקדמות והתשובות נשמרות במכשיר הזה.</p><div class="guestmsg" id="guestMsg" role="alert"></div></form>
 <nav id="nav"></nav>
 <main id="main"></main>
 
@@ -109,7 +123,7 @@ input,select,textarea{accent-color:var(--subject)}
 <div id="final-qs"></div>
 <div class="scorebar" id="final-score">עניתם על 0 מתוך 16 שאלות</div>
 <div class="bigscore" id="bigscore"></div>
-<button class="restart" onclick="location.reload()">מתחילים מחדש</button>
+<button class="restart" onclick="restartAll()">מתחילים מחדש</button>
 </section>
 
 <footer>אתר תרגול בחשבון לכיתה ו׳ · אפשר לתרגל מהנייד או מהמחשב, בכל מקום</footer>
@@ -266,45 +280,96 @@ const finalQs=[
 {q:`כמה קודקודים יש למנסרה משולשת?`,o:["5","6","9","4"],a:1,e:`3 בכל בסיס, שני בסיסים: ביחד 6.`}
 ];
 
-const nav=document.getElementById('nav'), main=document.getElementById('main');
-topics.forEach((t,i)=>{
-  const a=document.createElement('a');a.href='#topic'+i;a.innerHTML='<span style="unicode-bidi:isolate">'+(i+1)+'.</span> '+t.title.split(':')[0];nav.appendChild(a);
-  const s=document.createElement('section');s.id='topic'+i;
-  s.innerHTML=`<h2><span class="num">${i+1}</span>${t.title}</h2><p class="explain">${t.explain}</p>${math6Audio[i]?'<button class="listen" onclick="toggleAudio(this,'+i+')">▶ הקשיבו להסבר</button>':''}${t.visual||''}<div class="example">${t.example}</div><div class="qs"></div><div class="scorebar">עניתם על 0 מתוך ${t.qs.length} שאלות</div>`;
-  main.appendChild(s);
-  renderQs(s.querySelector('.qs'),t.qs,s.querySelector('.scorebar'),null,'topic'+(i+1));
-});
-function renderQs(container,qs,bar,onDone,section){
-  let answered=0,correct=0;
+// ===== BriefPrep core logic: stable shuffle, persisted answers, practice retry =====
+const COURSE_ID='math6-practice', STORAGE_KEY='math6-practice-v1';
+let identity=null;try{identity=JSON.parse(localStorage.getItem('bp-student-identity')||'null')}catch(e){}
+if(!identity||!identity.name){try{const bn=(localStorage.getItem('bp-guest-name')||'').trim();if(bn)identity={name:bn,id:(identity&&identity.id)||('g-'+Math.random().toString(36).slice(2,10))}}catch(e){}}
+function studentName(){return (identity&&identity.name)||(window.BP&&BP.mode==='user'&&BP.profile&&(BP.profile.display_name||BP.profile.username))||''}
+function saveIdentity(name){identity={name:name,id:(identity&&identity.name===name&&identity.id)||('g-'+Math.random().toString(36).slice(2,10))};try{localStorage.setItem('bp-student-identity',JSON.stringify(identity));localStorage.setItem('bp-guest-name',name)}catch(e){}try{if(window.BP){BP.guestName=name;BP.track('identity','student','identity',null,null,{student:name,studentId:identity.id,course:COURSE_ID})}}catch(e){}}
+const gf=document.getElementById('guestForm'),gn=document.getElementById('guestName'),gm=document.getElementById('guestMsg'),gh=document.getElementById('guestHello');
+function showKnown(){const n=studentName();if(!n)return;gn.value=n;gh.hidden=false;gh.innerHTML='שלום '+n.replace(/[<>&"]/g,'')+', אפשר להמשיך ללמוד. <button type="button" id="switchStudent">החלפת תלמיד/ה</button>';gf.querySelector('label').hidden=true;gf.querySelector('.guestrow').hidden=true;gf.querySelector('.guestnote').hidden=true;document.getElementById('switchStudent').onclick=()=>{identity=null;try{localStorage.removeItem('bp-student-identity');localStorage.removeItem('bp-guest-name')}catch(e){}gh.hidden=true;gf.querySelector('label').hidden=false;gf.querySelector('.guestrow').hidden=false;gf.querySelector('.guestnote').hidden=false;gn.value='';gn.focus()}}
+if(identity&&identity.name)showKnown();
+gf.addEventListener('submit',e=>{e.preventDefault();const n=gn.value.trim();if(!n){gm.textContent='צריך למלא שם תלמיד/ה כדי להתחיל.';gm.classList.add('on');gn.focus();return}gm.classList.remove('on');saveIdentity(n);showKnown()});
+function requireName(){if(studentName())return true;gm.textContent='קודם מלאו שם תלמיד/ה למעלה.';gm.classList.add('on');gf.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>gn.focus(),350);return false}
+function blankState(){return{v:2,orders:{},answers:{}}}
+function normState(s){const b=blankState();if(s&&typeof s==='object'){if(s.orders&&typeof s.orders==='object')b.orders=s.orders;if(s.answers&&typeof s.answers==='object')b.answers=s.answers}return b}
+function loadLocal(k){try{return normState(JSON.parse(localStorage.getItem(k)||'null'))}catch(e){return blankState()}}
+let state=loadLocal(STORAGE_KEY);
+function saveState(){try{localStorage.setItem(window.BP&&BP._opts?BP.storageKey():STORAGE_KEY,JSON.stringify(state))}catch(e){}try{if(window.BP&&BP.saveProgress)BP.saveProgress(state)}catch(e){}}
+function hasProgress(s){return!!s&&((s.answers&&Object.keys(s.answers).length>0)||(s.orders&&Object.keys(s.orders).length>0))}
+function shuffledIdx(n){const a=Array.from({length:n},(_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function orderFor(key,n){let o=state.orders[key];const ok=Array.isArray(o)&&o.length===n&&new Set(o).size===n&&o.every(x=>Number.isInteger(x)&&x>=0&&x<n);if(!ok){o=shuffledIdx(n);state.orders[key]=o;saveState()}return o}
+function recFor(key){let r=state.answers[key];if(!r||typeof r!=='object'){r={tried:[],done:false,correct:false,revealed:false};state.answers[key]=r}if(!Array.isArray(r.tried))r.tried=[];return r}
+function sectionCounts(section,qs){let done=0,correct=0;qs.forEach((_,qi)=>{const r=state.answers[section+'-q'+(qi+1)];if(r&&r.done){done++;if(r.correct)correct++}});return{done,correct}}
+function paintBar(bar,section,qs){const c=sectionCounts(section,qs);bar.textContent=c.done?('עניתם על '+c.done+' מתוך '+qs.length+' שאלות · נכונות: '+c.correct):('עניתם על 0 מתוך '+qs.length+' שאלות')}
+function paintQuestion(d,item,rec,isFinal){
+  const opts=d.querySelector('.opts'),fb=d.querySelector('.feedback');
+  [...opts.children].forEach(b=>{const oi=+b.dataset.oi;b.classList.remove('correct','wrong');b.disabled=false;
+    if(rec.done){b.disabled=true;if(oi===item.a)b.classList.add('correct');else if(rec.tried.includes(oi))b.classList.add('wrong')}
+    else if(rec.tried.includes(oi)){b.disabled=true;b.classList.add('wrong')}});
+  if(rec.done){
+    fb.className='feedback '+(rec.correct?'good':'bad');
+    fb.innerHTML=(rec.correct?'✓ נכון! ':'לא בדיוק. התשובה הנכונה מסומנת בירוק. ')+'<button type="button" class="solution-btn">חשפו את דרך הפתרון</button><div class="solution"'+(rec.revealed?' style="display:block"':'')+'>'+item.e+'</div>';
+    const sb=fb.querySelector('.solution-btn');if(rec.revealed)sb.style.display='none';
+    sb.onclick=()=>{rec.revealed=true;saveState();fb.querySelector('.solution').style.display='block';sb.style.display='none'};
+  }else if(rec.tried.length===1&&!isFinal){
+    fb.className='feedback hint';
+    fb.innerHTML='לא בדיוק. <b>רמז:</b> חזרו להסבר ולדוגמה של הנושא, בדקו כל שלב לאט, ונסו שוב. יש עוד ניסיון אחד.';
+  }else{fb.className='feedback';fb.innerHTML=''}
+}
+function updateFinal(trackDone){
+  const c=sectionCounts('final',finalQs),bar=document.getElementById('final-score'),big=document.getElementById('bigscore');
+  if(c.done===finalQs.length){const pct=Math.round(c.correct/finalQs.length*100);big.textContent='הציון שלכם: '+pct;bar.textContent='סיימתם! '+c.correct+' תשובות נכונות מתוך '+finalQs.length;
+    if(trackDone){try{if(window.BP&&BP.track)BP.track('test_done','final','final',null,pct,{correct:c.correct,total:finalQs.length,student:studentName()||null})}catch(e){}}}
+  else{big.textContent='';paintBar(bar,'final',finalQs)}
+}
+function renderQs(container,qs,bar,section,isFinal){
+  container.innerHTML='';
   qs.forEach((item,qi)=>{
+    const key=section+'-q'+(qi+1),rec=recFor(key),order=orderFor(key,item.o.length);
     const d=document.createElement('div');d.className='q';
-    d.innerHTML=`<div class="qt">שאלה ${qi+1}. ${item.q}</div><div class="opts"></div><div class="feedback"></div>`;
-    const opts=d.querySelector('.opts'), fb=d.querySelector('.feedback');
-    item.o.forEach((opt,oi)=>{
-      const b=document.createElement('button');b.innerHTML=opt;
+    d.innerHTML='<div class="qt">שאלה '+(qi+1)+'. '+item.q+'</div><div class="opts"></div><div class="feedback" aria-live="polite"></div>';
+    const opts=d.querySelector('.opts');
+    order.forEach(oi=>{
+      const b=document.createElement('button');b.type='button';b.dataset.oi=oi;b.innerHTML=item.o[oi];
       b.onclick=()=>{
-        [...opts.children].forEach(x=>x.disabled=true);
-        answered++;
-        if(oi===item.a){correct++;b.classList.add('correct');fb.className='feedback good';fb.innerHTML='✓ נכון! <button class="solution-btn" onclick="this.nextElementSibling.style.display=\'block\';this.style.display=\'none\'">חשפו את דרך הפתרון</button><div class="solution">'+item.e+'</div>';}
-        else{b.classList.add('wrong');opts.children[item.a].classList.add('correct');fb.className='feedback bad';fb.innerHTML='לא בדיוק. התשובה הנכונה מסומנת בירוק. <button class="solution-btn" onclick="this.nextElementSibling.style.display=\'block\';this.style.display=\'none\'">חשפו את דרך הפתרון</button><div class="solution">'+item.e+'</div>';}
-        try{if(window.BP&&BP.trackAnswer)BP.trackAnswer(section||'final','q'+(qi+1),oi,oi===item.a,{topic:section||'final'})}catch(e){}
-        bar.textContent=`עניתם על ${answered} מתוך ${qs.length} שאלות · נכונות: ${correct}`;
-        if(onDone)onDone(answered,correct,qs.length);
+        if(!requireName())return;
+        if(rec.done||rec.tried.includes(oi))return;
+        const wasFinalDone=isFinal&&sectionCounts('final',finalQs).done===finalQs.length;
+        rec.tried.push(oi);
+        const ok=oi===item.a,attempt=rec.tried.length;
+        if(ok||isFinal||attempt>=2){rec.done=true;rec.correct=ok}
+        saveState();
+        try{if(window.BP&&BP.trackAnswer)BP.trackAnswer(section,'q'+(qi+1),oi,ok,{topic:section,attempt:attempt,first:attempt===1,final:!!isFinal,student:studentName()||null})}catch(e){}
+        paintQuestion(d,item,rec,isFinal);paintBar(bar,section,qs);
+        if(isFinal)updateFinal(!wasFinalDone&&sectionCounts('final',finalQs).done===finalQs.length);
       };
       opts.appendChild(b);
     });
     container.appendChild(d);
+    paintQuestion(d,item,rec,isFinal);
   });
+  paintBar(bar,section,qs);
 }
-renderQs(document.getElementById('final-qs'),finalQs,document.getElementById('final-score'),(answered,correct,total)=>{
-  if(answered===total){
-    const pct=Math.round(correct/total*100);
-    document.getElementById('bigscore').textContent='הציון שלכם: '+pct;
-    try{if(window.BP&&BP.track)BP.track('test_done','final','final',null,pct,{correct:correct,total:total})}catch(e){}
-    document.getElementById('final-score').textContent=`סיימתם! ${correct} תשובות נכונות מתוך ${total}`;
-  }
-});
-try{if(window.BP&&BP.init)BP.init({courseId:'math6-practice',title:'חשבון לכיתה ו׳',storageKey:'math6-practice-v1',readGuestState:()=>null,hasProgress:s=>false,onReady:()=>{},onLogout:()=>{}})}catch(e){}
+function restartAll(){state=blankState();saveState();renderAll();document.getElementById('final').scrollIntoView({behavior:'smooth'})}
+
+const nav=document.getElementById('nav'), main=document.getElementById('main');
+function renderAll(){
+  nav.innerHTML='';main.innerHTML='';
+  topics.forEach((t,i)=>{
+    const a=document.createElement('a');a.href='#topic'+i;a.innerHTML='<span style="unicode-bidi:isolate">'+(i+1)+'.</span> '+t.title.split(':')[0];nav.appendChild(a);
+    const s=document.createElement('section');s.id='topic'+i;
+  s.innerHTML=`<h2><span class="num">${i+1}</span>${t.title}</h2><p class="explain">${t.explain}</p>${math6Audio[i]?'<button class="listen" onclick="toggleAudio(this,'+i+')">▶ הקשיבו להסבר</button>':''}${t.visual||''}<div class="example">${t.example}</div><div class="qs"></div><div class="scorebar">עניתם על 0 מתוך ${t.qs.length} שאלות</div>`;
+    main.appendChild(s);
+    renderQs(s.querySelector('.qs'),t.qs,s.querySelector('.scorebar'),'topic'+(i+1),false);
+  });
+  renderQs(document.getElementById('final-qs'),finalQs,document.getElementById('final-score'),'final',true);
+  updateFinal(false);
+}
+renderAll();
+try{if(window.BP&&BP.init)BP.init({courseId:COURSE_ID,title:'חשבון לכיתה ו׳',storageKey:STORAGE_KEY,readGuestState:()=>loadLocal(STORAGE_KEY),hasProgress:hasProgress,
+  onReady:({mode,state:serverState,serverOk})=>{if(mode==='user'){state=normState(serverOk?serverState:(serverState||loadLocal(BP.storageKey())));showKnown();renderAll()}},
+  onLogout:()=>{state=loadLocal(STORAGE_KEY);renderAll()}})}catch(e){}
 </script>
 <button id="stopAudioBtn" onclick="stopAudio()" style="display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:99;background:#c0392b;color:#fff;border:none;font-family:inherit;font-size:17px;font-weight:700;border-radius:999px;padding:12px 26px;box-shadow:0 6px 20px rgba(0,0,0,.3);cursor:pointer">⏸ עצרו את ההסבר</button></body>
 </html>
