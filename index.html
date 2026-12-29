@@ -167,29 +167,9 @@ document.documentElement.dir=lang==="he"?"rtl":"ltr";
 document.title=dict.title;
 document.querySelectorAll("[data-i18n]").forEach(function(el){var k=el.getAttribute("data-i18n");if(dict[k])el.textContent=dict[k];});
 document.getElementById("card-companies").href=dict.companiesHref;
-
-var promoLang="he",promoLoaded=false;
-function promoData(){return promoLang==="en"?window.BP_PROMO_EN:window.BP_PROMO_HE;}
-function promoReset(){
- var v=document.getElementById("promo-video"),b=document.getElementById("promo-play");
- v.pause();v.removeAttribute("src");v.load();promoLoaded=false;b.style.display="flex";
- var d=promoData(); if(d)v.poster=d.poster;
- document.getElementById("promo-cap").textContent=(I18N[promoLang]||I18N.he).promoCap;
-}
-function promoEnsure(cb){
- if(promoData())return cb();
- var sc=document.createElement("script");sc.src="/promo-"+promoLang+".js?v=1";sc.onload=function(){promoReset();cb();};document.head.appendChild(sc);
-}
-document.getElementById("promo-play").addEventListener("click",function(){
- promoEnsure(function(){
-  var v=document.getElementById("promo-video"),d=promoData();
-  if(!promoLoaded){v.src=d.src;promoLoaded=true;}
-  document.getElementById("promo-play").style.display="none";v.play();
- });
-});
 document.getElementById("lang-he").setAttribute("aria-pressed",lang==="he"?"true":"false");
 document.getElementById("lang-en").setAttribute("aria-pressed",lang==="en"?"true":"false");
-try{localStorage.setItem("bp-lang",lang);}catch(e){} if(typeof promoLang!=="undefined"&&promoLang!==lang){promoLang=lang;promoEnsure(function(){});} 
+try{localStorage.setItem("bp-lang",lang);}catch(e){} if(promoLang!==lang){promoLang=lang;promoEnsure(function(){});}else{promoReset();}
 }
 
 var promoLang="he",promoLoaded=false;
@@ -202,7 +182,7 @@ function promoReset(){
 }
 function promoEnsure(cb){
  if(promoData())return cb();
- var sc=document.createElement("script");sc.src="/promo-"+promoLang+".js?v=1";sc.onload=function(){promoReset();cb();};document.head.appendChild(sc);
+ var sc=document.createElement("script");sc.src="/promo-"+promoLang+".js?v=3";sc.onload=function(){promoReset();cb();};document.head.appendChild(sc);
 }
 document.getElementById("promo-play").addEventListener("click",function(){
  promoEnsure(function(){
@@ -216,7 +196,7 @@ document.getElementById("lang-en").addEventListener("click",function(){setLang("
 (function(){
 var param=new URLSearchParams(location.search).get("lang");
 var saved=null;try{saved=localStorage.getItem("bp-lang");}catch(e){}
-var initLang=param==="en"||param==="he"?param:(saved==="en"?"en":"he");promoLang=initLang==="en"?"he":"en";setLang(initLang);
+var initLang=param==="en"||param==="he"?param:(saved==="en"?"en":"he");setLang(initLang);
 })();
 </script>
 </body>
