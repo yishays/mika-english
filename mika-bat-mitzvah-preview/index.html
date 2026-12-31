@@ -91,9 +91,10 @@ form{display:grid;gap:14px;margin-top:22px}form button{justify-self:start}
 #songs li button{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);min-width:92px;padding:12px 16px}
 #songs li [aria-pressed=true]{background:var(--ink);color:#fff}
 #fs{grid-template-columns:repeat(2,minmax(0,1fr)) auto;align-items:end}
+.export{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}.export p{flex-basis:100%;font-size:16px}
 @media(max-width:700px){#fs{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="songs" class="pad"><div class="wrap"><h2>מה שומעים במסיבה?</h2><p style="margin-top:12px">שיר שמגיע ל-5 לייקים נכנס לפלייליסט. כל לייק צובע את הדף בצבע של השיר.</p><ol id="sl"></ol>
+<section id="songs" class="pad"><div class="wrap"><h2>מה שומעים במסיבה?</h2><p style="margin-top:12px">שיר שמגיע ל-5 לייקים נכנס לפלייליסט. כל לייק צובע את הדף בצבע של השיר.</p><ol id="sl"></ol><div class="export" aria-label="הורדת הפלייליסט"><button class="o" id="dlcsv" type="button">הורדת פלייליסט CSV</button><button class="o" id="dltxt" type="button">הורדת פלייליסט TXT</button><p>הקובץ כולל רק שירים עם 5 לייקים ומעלה, כדי להעביר ליוטיוב או לספוטיפיי.</p></div>
 <form id="fs"><div><label for="sn">שם השיר</label><input id="sn" maxlength="40" autocomplete="off"></div><div><label for="sa">מי שר</label><input id="sa" maxlength="40" autocomplete="off"></div><button>לבקש שיר</button></form><p class="ok" id="so" aria-live="polite" style="margin-top:10px"></p></div></section>
 
 <style>
@@ -185,7 +186,7 @@ const api=(p,m='GET',b)=>fetch(SB+p,{method:m,headers:{apikey:SK,Authorization:'
 const dev=localStorage.mikaDev||(localStorage.mikaDev=Math.random().toString(36).slice(2)+Date.now());
 async function load(){try{let r=await api('mika_blessings?approved=eq.true&order=created_at.asc&select=name,text');if(r.ok)S.b=(await r.json()).map(x=>[x.name,x.text]);
 let sg=await api('mika_songs?order=created_at.asc&select=id,name,title');let lk=await api('mika_likes?select=song_id,device_id');
-if(sg.ok){let songs=await sg.json(),likes=lk.ok?await lk.json():[];S.l=songs.map(x=>[x.title.split(' — ')[0],x.title.split(' — ')[1]||'',likes.filter(y=>y.song_id===x.id).length,likes.some(y=>y.song_id===x.id&&y.device_id===dev)?1:0,x.id])}
+if(sg.ok){let songs=await sg.json(),likes=lk.ok?await lk.json():[];S.l=songs.map(x=>[x.title.split(' — ')[0],x.title.split(' — ').slice(1).join(' — ')||'',likes.filter(y=>y.song_id===x.id).length,likes.some(y=>y.song_id===x.id&&y.device_id===dev)?1:0,x.id,x.name||''])}
 wall();tree();songs()}catch(e){}}
 const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 let S={b:[],x:0,l:[],c:-1,r:'',k:1};
@@ -201,6 +202,12 @@ $('fb').onsubmit=async e=>{e.preventDefault();const n=$('bn').value.trim(),t=$('
 
 const BG=['#ffe0a3','#c9e4ff','#d9f2c4','#e3d6ff','#ffcfd8'];
 function songs(){$('songs').style.background=S.c<0?'#fff1e6':BG[S.c%5];$('sl').innerHTML=S.l.map((x,i)=>[x,i]).sort((a,b)=>b[0][2]-a[0][2]).map(([x,i])=>`<li><div><b>${esc(x[0])}</b>${esc(x[1])}${x[2]>4?'<i>בפלייליסט של המסיבה</i>':''}</div><button data-i="${i}" aria-pressed="${!!x[3]}" aria-label="לייק ל${esc(x[0])}, ${x[2]} לייקים">♥&nbsp;${x[2]}</button></li>`).join('')}
+const playlist=()=>S.l.filter(x=>x[2]>=5).sort((a,b)=>b[2]-a[2]||a[0].localeCompare(b[0],'he'));
+const csvCell=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replaceAll('"','""')+'"';};
+const playlistCsv=rows=>'\ufeff'+[['שם השיר','אמן','לייקים','ביקש/ה'],...rows.map(x=>[x[0],x[1],x[2],x[5]||''])].map(r=>r.map(csvCell).join(',')).join('\r\n');
+const playlistTxt=rows=>rows.map(x=>(x[1]?x[1]+' - ':'')+x[0]).join('\n');
+async function downloadPlaylist(kind){await load();const rows=playlist();if(!rows.length){$('so').textContent='עדיין אין שירים עם 5 לייקים ומעלה להורדה.';return}const csv=kind==='csv',blob=new Blob([csv?playlistCsv(rows):playlistTxt(rows)],{type:(csv?'text/csv':'text/plain')+';charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mika-playlist.'+kind;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);$('so').textContent='הפלייליסט הורד: '+rows.length+' שירים.'}
+$('dlcsv').onclick=()=>downloadPlaylist('csv');$('dltxt').onclick=()=>downloadPlaylist('txt');
 $('sl').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,x=S.l[i];if(x[3])return;let r=await api('mika_likes','POST',{song_id:x[4],device_id:dev});if(r.ok||r.status===409){x[3]=1;if(r.ok)x[2]++;S.c=i;songs()}};
 $('fs').onsubmit=async e=>{e.preventDefault();const n=$('sn').value.trim(),a=$('sa').value.trim();if(!n||!a){$('so').textContent='כתבו את שם השיר ומי שר אותו.';return}let r=await api('mika_songs','POST',{name:'אורח',title:n+' — '+a});if(r.ok){$('so').textContent=n+' נוסף לרשימה.';$('sn').value=$('sa').value='';load()}else $('so').textContent='שגיאה, נסו שוב.'};
 
