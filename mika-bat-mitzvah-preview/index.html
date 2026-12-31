@@ -109,7 +109,7 @@ form{display:grid;gap:14px;margin-top:22px}form button{justify-self:start}
 <section id="pics" class="pad"><div class="wrap"><h2>רגעים של מיקה</h2><div class="ph">
 <figure><div style="background:#ffd9e9">כאן תיכנס התמונה בקימונו</div><figcaption>קיוטו, יפן</figcaption></figure>
 <figure><div style="background:#ffe3b8">כאן תיכנס תמונת הארוחה</div><figcaption>ארוחה יפנית</figcaption></figure>
-<figure><div style="background:#d9e8ff">התמונות מהמסיבה, רק עם קוד כיתה</div><figcaption>אחרי 9.4</figcaption></figure></div></div></section>
+<figure><div style="background:#d9e8ff">התמונות מהמסיבה, רק עם קוד כיתה</div><figcaption>אחרי 9.4</figcaption></figure></div><div class="code-act"><button id="codeBtn" class="o" type="button" aria-haspopup="dialog">מה זה קוד הכיתה?</button><p>אחרי המסיבה תיפתח כאן גלריית התמונות מהאירוע.</p></div></div></section>
 
 <style>
 #rsvp{background:var(--pink);color:var(--ink);text-align:center}
@@ -122,6 +122,7 @@ form{display:grid;gap:14px;margin-top:22px}form button{justify-self:start}
 footer{padding-block:48px;font-size:16px}footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}footer p{max-width:44em}
 #burst{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
 dialog{border:0;border-radius:30px;padding:36px 30px;max-width:min(400px,calc(100vw - 32px));color:var(--ink);background:var(--cream);text-align:center}dialog::backdrop{background:#4a2438e6}dialog input{text-align:center;font-size:24px;margin:18px 0 10px}
+.code-act{text-align:center;margin-top:44px}.code-act p{margin-top:12px;font-weight:600;opacity:.85}dialog h3{font-size:32px;color:var(--deep);margin-bottom:12px}dialog p{margin-top:10px}dialog .act{justify-content:center}
 </style>
 <section id="rsvp" class="pad"><div class="wrap"><h2>באים לרקוד?</h2><p class="q">יום שישי, 9.4.2027, בשעה 19:00</p><div class="act"><a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%D7%91%D7%AA+%D7%9E%D7%A6%D7%95%D7%95%D7%94+%D7%A9%D7%9C+%D7%9E%D7%99%D7%A7%D7%94&dates=20270409T160000Z/20270409T200000Z">הוספה ליומן</a></div>
 <div class="act"><button id="yes" aria-pressed="false">כן, מגיעים!</button><button id="no" aria-pressed="false">לצערנו לא</button></div>
@@ -129,6 +130,7 @@ dialog{border:0;border-radius:30px;padding:36px 30px;max-width:min(400px,calc(10
 <p id="ro" aria-live="polite"></p></div></section>
 </main>
 <footer><div class="wrap"><p>מיקה חוגגת בת מצווה, 9.4.2027</p></div></footer>
+<dialog id="codeDlg" aria-labelledby="codeDlgTitle"><h3 id="codeDlgTitle">מה זה קוד הכיתה?</h3><p>אחרי המסיבה תיפתח כאן גלריית תמונות מהאירוע, כדי שכולם יוכלו לראות את הרגעים מהערב.</p><p>כדי שהתמונות יישארו רק בין המוזמנים, הכניסה לגלריה תהיה עם <b>קוד כיתה</b> שיימסר בהזמנה ויישלח לכיתה אחרי המסיבה.</p><p>עכשיו אין מה להזין כאן. שמרו את הקוד כשתקבלו אותו, וחזרו אחרי 9.4 לראות את התמונות.</p><div class="act"><button id="codeClose" type="button">הבנתי</button></div></dialog>
 <canvas id="burst" aria-hidden="true"></canvas>
 
 <script>
@@ -229,4 +231,10 @@ const go=d=>{if(d?.b)S=d;wall();tree();songs();rs()},h=window.claude?.hot;h?.sna
 {const b=document.getElementById('toTop'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const on=()=>b.classList.toggle('show',scrollY>650);addEventListener('scroll',on,{passive:true});on();
 b.onclick=()=>scrollTo({top:0,behavior:calm?'auto':'smooth'});}
+</script>
+<script>
+{const d=document.getElementById('codeDlg');
+document.getElementById('codeBtn').onclick=()=>d.showModal();
+document.getElementById('codeClose').onclick=()=>d.close();
+d.addEventListener('click',e=>{if(e.target===d)d.close()});}
 </script></body></html>
