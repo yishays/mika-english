@@ -42,4 +42,7 @@
   <url>
     <loc>https://briefprep.io/briefstyle-game.html</loc>
   </url>
+  <url><loc>https://briefprep.io/briefprep-academy/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://briefprep.io/briefprep-academy/splunk-core/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://briefprep.io/briefprep-academy/edge-processor/</loc><lastmod>2026-12-31</lastmod></url>
 </urlset>
