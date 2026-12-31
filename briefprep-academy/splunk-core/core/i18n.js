@@ -1,0 +1,52 @@
+/* Academy template · interface strings (Hebrew + English).
+   A course can override any key in COURSE_CONTENT[lang].STR. */
+window.ACADEMY_STR = {
+  he: {
+    dir: 'rtl', fwd: 'arrowL', back: 'arrowR', langName: 'עברית', short: 'עב',
+    menu: 'תפריט', progress: 'ההתקדמות שלך', home: 'דף הבית', modules: 'מודולים', practice: 'תרגול', info: 'מידע',
+    glossLink: 'כרטיסיות מונחים', examLink: 'מבחן מסכם', sourcesLink: 'מקורות ועדכניות', terminalLink: 'סימולטור טרמינל',
+    sources: 'מקורות', copy: 'העתקה', copied: 'הועתק', copyManual: 'סמנו והעתיקו',
+    cont: 'להמשיך מאיפה שעצרתי', start: 'להתחיל',
+    stMods: 'מודולים', stExam: 'מבחן מסכם', stTerm: 'תרחישי טרמינל',
+    track: 'המסלול', hands: 'תרגול מעשי', more: 'עוד במסלול', mins: 'דק׳', minutes: 'דקות',
+    cardGl: ['כרטיסיות מונחים', n => `${n} מונחים שכדאי להכיר`],
+    cardEx: (n, pass) => ['מבחן מסכם', `${n} שאלות. מ־${pass}% ומעלה מקבלים תעודה`],
+    cardTerm: ['סימולטור טרמינל', 'מקלידים פקודות כמו בשרת אמיתי, צעד אחר צעד'],
+    modOf: (i, n) => `מודול ${i} מתוך ${n}`, doneTag: 'הושלם',
+    quizH: 'בדיקת הבנה', quizP: n => `ענו נכון על ${n - 1} מתוך ${n} כדי לסמן את המודול כהושלם.`,
+    right: 'נכון.', wrong: 'לא בדיוק.', modDone: 'המודול הושלם!', qRes: (r, n) => `${r} מתוך ${n} נכונות.`, qPass: 'המודול סומן כהושלם.', qFail: 'כמעט! אפשר לקרוא שוב ולנסות.', retry: 'לנסות שוב', toExam: 'למבחן המסכם',
+    termLead: 'מקלידים את הפקודות כמו בשרת אמיתי. אפשר לבקש רמז, או ללחוץ "הקלד בשבילי".',
+    curTask: 'המשימה הנוכחית', hint: 'רמז', typeForMe: 'הקלד בשבילי', restart: 'התחלה מחדש', scenDone: 'סיימתם את התרחיש!', hintP: '# רמז: ',
+    endScen: '# התרחיש הסתיים. אפשר להתחיל מחדש או לבחור תרחיש אחר.', notNow: '# זו לא הפקודה שצריך עכשיו. המשימה: ', scenToast: 'התרחיש הושלם!',
+    glLead: 'לחצו על כרטיס כדי להפוך אותו.',
+    exLead: (pass) => `שאלות מכל המודולים. מ־${pass}% ומעלה מקבלים תעודה.`, best: n => ` השיא שלך: ${n}%.`, qOf: (i, n) => `שאלה ${i} מתוך ${n}`, nextQ: 'לשאלה הבאה', toRes: 'לתוצאה',
+    certP: 'עברת את המבחן המסכם. כל הכבוד!', again: 'עוד פעם', almost: 'עוד קצת!', needP: pass => `צריך ${pass}% כדי לעבור. כדאי לחזור על המודולים שבהם טעית, ולנסות שוב.`,
+    wipe: 'איפוס כל ההתקדמות שלי', wipeSure: 'בטוחים? לחצו שוב', wiped: 'ההתקדמות אופסה',
+    vidOfficial: 'סרטון', vidMins: m => `${m} דק׳`,
+    listen: 'הקראת העמוד', say: 'הקראה', secOf: (i, n) => `קטע ${i} מתוך ${n}`, ready: n => `${n} קטעים · לחצו נגן`, speed: 'מהירות', noVoice: 'לא נמצא קול עברי במכשיר הזה. מוסיפים אותו בהגדרות המכשיר: נגישות, המרת טקסט לדיבור'
+  },
+  en: {
+    dir: 'ltr', fwd: 'arrowR', back: 'arrowL', langName: 'English', short: 'EN',
+    menu: 'Menu', progress: 'Your progress', home: 'Home', modules: 'Modules', practice: 'Practice', info: 'Info',
+    glossLink: 'Term flashcards', examLink: 'Final exam', sourcesLink: 'Sources and currency', terminalLink: 'Terminal simulator',
+    sources: 'Sources', copy: 'Copy', copied: 'Copied', copyManual: 'Select and copy',
+    cont: 'Continue where I left off', start: 'Start',
+    stMods: 'Modules', stExam: 'Final exam', stTerm: 'Terminal scenarios',
+    track: 'The track', hands: 'Hands-on practice', more: 'Also in this track', mins: 'min', minutes: 'minutes',
+    cardGl: ['Term flashcards', n => `${n} terms worth knowing`],
+    cardEx: (n, pass) => ['Final exam', `${n} questions. Score ${pass}% or more to earn a certificate`],
+    cardTerm: ['Terminal simulator', 'Type commands as on a real server, step by step'],
+    modOf: (i, n) => `Module ${i} of ${n}`, doneTag: 'Completed',
+    quizH: 'Check your understanding', quizP: n => `Answer ${n - 1} of ${n} correctly to mark the module as completed.`,
+    right: 'Correct.', wrong: 'Not quite.', modDone: 'Module completed!', qRes: (r, n) => `${r} of ${n} correct.`, qPass: 'The module is marked as completed.', qFail: 'Almost! Read it again and retry.', retry: 'Try again', toExam: 'To the final exam',
+    termLead: 'Type the commands as on a real server. You can ask for a hint, or press "Type for me".',
+    curTask: 'Current task', hint: 'Hint', typeForMe: 'Type for me', restart: 'Start over', scenDone: 'Scenario completed!', hintP: '# hint: ',
+    endScen: '# The scenario is over. Start over or pick another scenario.', notNow: '# That is not the command needed now. The task: ', scenToast: 'Scenario completed!',
+    glLead: 'Tap a card to flip it.',
+    exLead: (pass) => `Questions from every module. Score ${pass}% or more to earn a certificate.`, best: n => ` Your best: ${n}%.`, qOf: (i, n) => `Question ${i} of ${n}`, nextQ: 'Next question', toRes: 'See the result',
+    certP: 'You passed the final exam. Well done!', again: 'Again', almost: 'A little more!', needP: pass => `You need ${pass}% to pass. Review the modules where you made mistakes and try again.`,
+    wipe: 'Reset all my progress', wipeSure: 'Are you sure? Press again', wiped: 'Progress reset',
+    vidOfficial: 'Video', vidMins: m => `${m} min`,
+    listen: 'Listen to this page', say: 'Listen', secOf: (i, n) => `Section ${i} of ${n}`, ready: n => `${n} sections · press play`, speed: 'Speed', noVoice: 'No voice for this language was found on this device'
+  }
+};

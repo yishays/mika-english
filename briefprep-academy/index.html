@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BriefPrep Academy</title>
+<meta name="description" content="BriefPrep Academy: יחידות לימוד מעשיות על Splunk, בעברית ובאנגלית">
+<meta name="theme-color" content="#014122">
+<script>
+/* Links from before the move pointed here for Edge Processor pages, for example /#m1. Send them to the new folder. */
+(function () { var h = location.hash.slice(1).split('?')[0]; if (/^(m[1-7]|sim|install|glossary|exam|sources|get)$/.test(h)) location.replace('edge-processor/' + location.search + location.hash); })();
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23014122%22/><text x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22%237EE2A8%22 font-family=%22Arial%22 font-weight=%22bold%22>b.</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400..900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#F5F8F6;color:#0F2219;font:17px/1.6 Heebo,system-ui,Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+a{color:#0B7A43}a:focus-visible,button:focus-visible{outline:3px solid #1FA463;outline-offset:3px}
+header.top{background:#014122;color:#fff;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) max(16px,calc(50vw - 520px)) 10px;position:sticky;top:0;z-index:30}
+.logo{display:flex;align-items:baseline;gap:6px;color:#fff;text-decoration:none;direction:ltr}.logo b{font:900 1.6rem/1 Arial,sans-serif;letter-spacing:-.04em}.logo i{font-style:normal;color:#7EE2A8}.logo span{color:#7EE2A8;font-weight:600}
+#lang-btn{margin-inline-start:auto;height:40px;min-width:48px;border:0;border-radius:10px;background:rgb(255 255 255/.12);color:#fff;font:800 .9rem Heebo,Arial,sans-serif;cursor:pointer}
+.hero{background:#014122;background-image:radial-gradient(70% 120% at 85% 0%,#0B7A43 0%,transparent 60%),linear-gradient(160deg,#014122,#01301A);color:#fff;padding:36px max(16px,calc(50vw - 520px)) 92px}
+.hero h1{margin:0;font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.15;font-weight:900}.hero p{margin:10px 0 0;color:#D5EADF;font-size:1.1rem;max-width:56ch}
+main{width:100%;max-width:1072px;margin:-56px auto 0;padding:0 16px 40px;flex:1}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));list-style:none;margin:0;padding:0}
+.unit{background:#fff;border-radius:20px;box-shadow:0 10px 30px rgb(1 65 34/.12);padding:22px;display:flex;flex-direction:column;position:relative}
+.unit.link{transition:transform .2s,box-shadow .2s}.unit.link:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgb(1 65 34/.18)}
+.unit svg{width:44px;height:44px;padding:10px;border-radius:13px;background:#E8F5EE;color:#0B7A43;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.unit h2{margin:14px 0 4px;font-size:1.35rem;line-height:1.25;font-weight:800;color:#014122}.unit p{margin:0 0 12px;color:#3A5246}
+.meta{margin-top:auto;font-size:.9rem;color:#55695F}.bar{height:8px;border-radius:9px;background:#E1ECE6;overflow:hidden;margin:12px 0 6px}.bar i{display:block;height:100%;background:#1FA463;border-radius:9px}
+.st{font-size:.92rem;font-weight:700;color:#06572F}.unit .go{margin-top:14px;min-height:48px;border-radius:13px;background:#0B7A43;color:#fff;font-weight:800;text-decoration:none;display:grid;place-items:center}.unit .go:hover{background:#06572F}.unit .go::after{content:"";position:absolute;inset:0;border-radius:20px}
+.soon{background:#EEF3F0;box-shadow:none;border:1.5px dashed #B9CEC2}.soon .lbl{display:inline-block;align-self:flex-start;margin-top:auto;background:#DCE7E0;color:#3A5246;border-radius:9px;padding:5px 12px;font-size:.9rem;font-weight:700}
+footer{color:#55695F;font-size:.88rem;padding:20px max(16px,calc(50vw - 520px)) 28px;border-top:1px solid #DCE7E0}
+@media(prefers-reduced-motion:reduce){.unit.link{transition:none}.unit.link:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="./" aria-label="BriefPrep Academy"><b>briefprep<i>.</i></b><span>Academy</span></a><button id="lang-btn" type="button"></button></header>
+<div class="hero"><h1 id="hi"></h1><p id="lead"></p></div>
+<main><ul class="grid" id="units"></ul></main>
+<footer id="foot"></footer>
+<script src="courses.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (i) { return document.getElementById(i); }, get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var T = {
+    he: { dir: 'rtl', sw: 'EN', hi: function (n) { return n ? 'שלום, ' + n : 'ברוכים הבאים'; }, lead: 'בוחרים יחידת לימוד ומתחילים. בכל יחידה יש הסברים קצרים, תרגול מעשי ומבחן מסכם.', meta: function (m, t, g) { return m + ' מודולים · כ־' + t + ' דקות' + (g ? ' · ' + g : ''); }, start: 'להתחיל', cont: 'להמשיך', again: 'לחזור על החומר', none: 'עוד לא התחלתם', prog: function (d, n) { return d + ' מתוך ' + n + ' מודולים'; }, exam: function (s) { return ' · מבחן: ' + s + '%'; }, soon: 'בקרוב', foot: 'הדרכה של BriefPrep על מוצרים של Splunk. זה לא חומר רשמי של Splunk.' },
+    en: { dir: 'ltr', sw: 'עב', hi: function (n) { return n ? 'Hello, ' + n : 'Welcome'; }, lead: 'Choose a learning unit and start. Each unit has short explanations, hands-on practice and a final exam.', meta: function (m, t, g) { return m + ' modules · about ' + t + ' minutes' + (g ? ' · ' + g : ''); }, start: 'Start', cont: 'Continue', again: 'Review the material', none: 'Not started yet', prog: function (d, n) { return d + ' of ' + n + ' modules'; }, exam: function (s) { return ' · exam: ' + s + '%'; }, soon: 'Coming soon', foot: 'BriefPrep training about Splunk products. This is not official Splunk material.' }
+  };
+  var IC = { search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.7-4.7M8 10.5h5"/>', flow: '<circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7.5 12h3c3 0 2.5-7 6-7M10.5 12c3 0 2.5 7 6 7"/>', shield: '<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/>' };
+  var q = new URLSearchParams(location.search).get('lang'), lang = (q || get('briefprep-academy-lang') || 'he') === 'en' ? 'en' : 'he', server = {};
+  function local(k) { try { return JSON.parse(get(k) || 'null'); } catch (e) { return null; } }
+  function done(s) { return s && s.modules ? Object.keys(s.modules).filter(function (m) { return s.modules[m]; }).length : 0; }
+  function draw() {
+    var s = T[lang], who = window.BriefPrepLogin && window.BriefPrepLogin.who;
+    document.documentElement.lang = lang; document.documentElement.dir = s.dir; $('lang-btn').textContent = s.sw; $('lang-btn').setAttribute('aria-label', lang === 'he' ? 'English' : 'עברית');
+    $('hi').textContent = s.hi(who ? who.name : ''); $('lead').textContent = s.lead; $('foot').textContent = s.foot;
+    $('units').innerHTML = window.ACADEMY_COURSES.map(function (c) {
+      var x = c[lang], head = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (IC[c.icon] || IC.search) + '</svg><h2><bdi>' + esc(x.title) + '</bdi></h2><p>' + esc(x.text) + '</p>';
+      if (!c.ready) return '<li class="unit soon">' + head + '<span class="lbl">' + s.soon + '</span></li>';
+      var a = local(c.progressKey), b = server[c.id], n = Math.min(c.modules, Math.max(done(a), done(b))), ex = Math.max((a && a.examBest) || 0, (b && b.examBest) || 0), full = n === c.modules && ex >= c.pass;
+      return '<li class="unit link">' + head + '<div class="meta">' + esc(s.meta(c.modules, c.minutes, x.tag)) + '</div><div class="bar"><i style="width:' + Math.round(100 * n / c.modules) + '%"></i></div><div class="st">' + (n || ex ? s.prog(n, c.modules) + (ex ? s.exam(ex) : '') : s.none) + '</div><a class="go" href="' + esc(c.path) + '" data-id="' + c.id + '" aria-label="' + esc((full ? s.again : n || ex ? s.cont : s.start) + ': ' + x.title) + '">' + (full ? s.again : n || ex ? s.cont : s.start) + '</a></li>';
+    }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('.unit .go'), function (el) { el.addEventListener('click', function () { var c = window.ACADEMY_COURSES.filter(function (y) { return y.id === el.dataset.id; })[0]; if (c.langKey) set(c.langKey, lang); if (window.BPT) window.BPT.event('open_unit', 'home', c.id); }); });
+  }
+  $('lang-btn').onclick = function () { lang = lang === 'he' ? 'en' : 'he'; set('briefprep-academy-lang', lang); draw(); };
+  addEventListener('briefprep:enter', function () { draw(); window.BriefPrepLogin.progress().then(function (p) { server = p; draw(); }); });
+  addEventListener('pageshow', function (e) { if (e.persisted) draw(); });
+  draw();
+})();
+</script>
+<script src="bp-config.js"></script>
+<script src="briefprep-login.js" data-course="briefprep-academy"></script>
+</body>
+</html>

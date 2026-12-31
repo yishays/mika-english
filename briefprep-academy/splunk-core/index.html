@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#014122">
+  <title>BriefPrep Academy · Splunk Core</title><meta name="description" content="BriefPrep Academy: Splunk Core, חיפוש, SPL, דשבורדים והתראות, בעברית ובאנגלית">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="core/styles.css">
+</head>
+<body>
+  <header class="top">
+    <button class="menu-btn" id="menu-btn" aria-label="Menu" type="button"><svg class="pi" aria-hidden="true"><use href="#pi-menu"/></svg></button>
+    <a class="logo" id="logo" href="#home"></a>
+    <button class="lang-btn" id="lang-btn" type="button" aria-label="Language"><svg class="pi" aria-hidden="true"><use href="#pi-globe"/></svg><span id="lang-lbl"></span></button>
+    <div class="top-progress" id="top-progress"><span id="top-pct">0%</span><span class="bar"><i id="top-bar"></i></span></div>
+  </header>
+  <nav class="drawer" id="drawer" aria-label="Navigation"><div class="panel" id="drawer-panel"></div></nav>
+  <main id="app"></main>
+
+  <!-- 1. engine pieces (do not edit) -->
+  <script src="core/icons.js"></script>
+  <script src="core/i18n.js"></script>
+  <!-- 2. your brand and course -->
+  <script src="brand.js"></script>
+  <script src="course/config.js"></script>
+  <!-- 3. the engine loads the files listed in course/config.js, then starts -->
+  <script src="core/engine.js"></script>
+</body>
+</html>
