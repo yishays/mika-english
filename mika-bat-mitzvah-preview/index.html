@@ -124,8 +124,7 @@ dialog{border:0;border-radius:30px;padding:36px 30px;max-width:min(400px,calc(10
 <div id="more" hidden><div><label for="rn">שם מלא</label><input id="rn" maxlength="40" autocomplete="off"></div><div class="n"><b>כמה מגיעים?</b><button id="mi" aria-label="פחות">−</button><output id="nn">1</output><button id="pl" aria-label="יותר">+</button></div><div><label for="rnote">הערה (רגישויות, בקשות)</label><input id="rnote" maxlength="200" autocomplete="off"></div><button id="send">לשלוח אישור הגעה</button></div>
 <p id="ro" aria-live="polite"></p></div></section>
 </main>
-<footer><div class="wrap"><p>מיקה חוגגת בת מצווה, 9.4.2027</p><button class="o" id="gate">איך ייראה קוד הכיתה</button></div></footer>
-<dialog id="dg" aria-labelledby="dt"><h3 id="dt" style="font-size:28px">היי! מה קוד הכיתה?</h3><form method="dialog" style="margin:0;gap:0"><label for="code" style="font-weight:600;margin-top:10px">הקוד נשלח בקבוצת הכיתה</label><input id="code" inputmode="numeric" maxlength="6" autocomplete="off"><button style="justify-self:center">להיכנס למסיבה</button></form></dialog>
+<footer><div class="wrap"><p>מיקה חוגגת בת מצווה, 9.4.2027</p></div></footer>
 <canvas id="burst" aria-hidden="true"></canvas>
 
 <script>
@@ -179,7 +178,7 @@ function tick(){const m=Math.max(0,END-Date.now())/6e4|0;$('cd').innerHTML=[[m/1
 
 
 const SB='https://awzivxsobjbbvunehcnm.supabase.co/rest/v1/',SK='sb_publishable_6KEoPr5skvaJlstVrzFbBg_4BPf6PxD';
-const api=(p,m='GET',b)=>fetch(SB+p,{method:m,headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json',Prefer:'return=representation'},body:b?JSON.stringify(b):undefined});
+const api=(p,m='GET',b)=>fetch(SB+p,{method:m,headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json',Prefer:m==='GET'?'return=representation':'return=minimal'},body:b?JSON.stringify(b):undefined});
 const dev=localStorage.mikaDev||(localStorage.mikaDev=Math.random().toString(36).slice(2)+Date.now());
 async function load(){try{let r=await api('mika_blessings?approved=eq.true&order=created_at.asc&select=name,text');if(r.ok)S.b=(await r.json()).map(x=>[x.name,x.text]);
 let sg=await api('mika_songs?order=created_at.asc&select=id,name,title');let lk=await api('mika_likes?select=song_id,device_id');
@@ -211,7 +210,6 @@ $('yes').onclick=e=>{S.r='y';rs();$('ro').textContent='';const r=$('yes').getBou
 $('no').onclick=()=>{S.r='n';rs();$('ro').textContent='חבל! אפשר עדיין להשאיר למיקה ברכה על העץ.'};
 $('mi').onclick=()=>{S.k=Math.max(1,S.k-1);rs()};$('pl').onclick=()=>{S.k=Math.min(8,S.k+1);rs()};
 $('send').onclick=async()=>{const n=$('rn').value.trim();if(!n){$('ro').textContent='צריך רק שם מלא.';$('rn').focus();return}let note=$('rnote').value.trim();let r=await api('mika_rsvp','POST',{name:n,status:'yes',guests:S.k,note});if(!r.ok)r=await api('mika_rsvp','POST',{name:n,status:'yes',guests:S.k});$('ro').textContent=r.ok?`איזה כיף, ${n}! נתראה ב-9.4.`:'שגיאה, נסו שוב.';if(r.ok){const q=$('send').getBoundingClientRect();burst(q.left+q.width/2,q.top,120)}};
-$('gate').onclick=()=>$('dg').showModal();
 addEventListener('resize',()=>{size();tree();bc.width=innerWidth;bc.height=innerHeight});
 const go=d=>{if(d?.b)S=d;wall();tree();songs();rs()},h=window.claude?.hot;h?.snapshot?.(()=>S);h?.ready?h.ready(go):go(h?.data);load();
 }
