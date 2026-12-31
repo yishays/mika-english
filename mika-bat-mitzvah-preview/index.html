@@ -50,7 +50,7 @@ header nav{display:flex;gap:22px}header nav a{color:inherit;font-weight:700;text
 <main>
 <div id="track"><div id="stage"><canvas id="c" aria-hidden="true"></canvas>
 <header><b>מיקה חוגגת 12</b><nav><a href="#bless">ברכות</a><a href="#songs">שירים</a><a href="#pics">גלריה</a></nav></header>
-<section class="sc r first"><div class="hi"><h1><span>מיקה</span> חוגגת בת מצווה</h1><figure id="me"><label class="card"><span class="im" id="mi0">לחצו כדי לבחור תמונה של מיקה</span><span class="nm" id="nm"></span><input type="file" id="mf" accept="image/*" aria-label="בחירת תמונה אישית"></label></figure></div><p class="date">9.4.2027<small>יום שישי אחר הצהריים, גינה בתל אביב</small></p><div class="act"><a class="btn" href="#rsvp">אישור הגעה</a><a class="btn o" href="#bless">לכתוב ברכה</a></div></section>
+<section class="sc r first"><div class="hi"><h1><span>מיקה</span> חוגגת בת מצווה</h1><figure id="me"><label class="card"><span class="im" id="mi0">לחצו כדי לבחור תמונה של מיקה</span><span class="nm" id="nm"></span><input type="file" id="mf" accept="image/*" aria-label="בחירת תמונה אישית"></label></figure></div><p class="date">9.4.2027<small>יום שישי, 19:00, גינה בתל אביב</small></p><div class="act"><a class="btn" href="#rsvp">אישור הגעה</a><a class="btn o" href="#bless">לכתוב ברכה</a></div></section>
 <section class="sc l"><h2>עוד מעט 12</h2><p>מסיבת כיתה עם מוזיקה, ריקודים והרבה ורוד.</p><div id="cd" role="timer" aria-label="הזמן שנשאר למסיבה"></div></section>
 <section class="sc r"><h2>אתם בוחרים את המוזיקה</h2><p>מבקשים שיר, עושים לייק לאחרים, והשירים האהובים נכנסים לפלייליסט.</p><div class="act"><a class="btn" href="#songs">לבקש שיר</a></div></section>
 <section class="sc l"><h2>כל ברכה היא פרח</h2><p>כתבו למיקה ברכה, ופרח חדש ייפתח על העץ. נמלא אותו עד המסיבה?</p><div class="act"><a class="btn" href="#bless">לעץ הברכות</a></div></section>
@@ -113,7 +113,7 @@ footer{padding-block:48px;font-size:16px}footer .wrap{display:flex;flex-wrap:wra
 #burst{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
 dialog{border:0;border-radius:30px;padding:36px 30px;max-width:min(400px,calc(100vw - 32px));color:var(--ink);background:var(--cream);text-align:center}dialog::backdrop{background:#4a2438e6}dialog input{text-align:center;font-size:24px;margin:18px 0 10px}
 </style>
-<section id="rsvp" class="pad"><div class="wrap"><h2>באים לרקוד?</h2><p class="q">יום שישי, 9.4.2027, אחר הצהריים</p><div class="act"><a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%D7%91%D7%AA+%D7%9E%D7%A6%D7%95%D7%95%D7%94+%D7%A9%D7%9C+%D7%9E%D7%99%D7%A7%D7%94&dates=20270409T130000Z/20270409T170000Z">הוספה ליומן</a></div>
+<section id="rsvp" class="pad"><div class="wrap"><h2>באים לרקוד?</h2><p class="q">יום שישי, 9.4.2027, בשעה 19:00</p><div class="act"><a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%D7%91%D7%AA+%D7%9E%D7%A6%D7%95%D7%95%D7%94+%D7%A9%D7%9C+%D7%9E%D7%99%D7%A7%D7%94&dates=20270409T160000Z/20270409T200000Z">הוספה ליומן</a></div>
 <div class="act"><button id="yes" aria-pressed="false">כן, מגיעים!</button><button id="no" aria-pressed="false">לצערנו לא</button></div>
 <div id="more" hidden><div><label for="rn">שם מלא</label><input id="rn" maxlength="40" autocomplete="off"></div><div class="n"><b>כמה מגיעים?</b><button id="mi" aria-label="פחות">−</button><output id="nn">1</output><button id="pl" aria-label="יותר">+</button></div><div><label for="rnote">הערה (רגישויות, בקשות)</label><input id="rnote" maxlength="200" autocomplete="off"></div><button id="send">לשלוח אישור הגעה</button></div>
 <p id="ro" aria-live="polite"></p></div></section>
@@ -168,7 +168,7 @@ new IntersectionObserver(e=>shown=e[0].isIntersecting).observe(track);
 size();s=goal();sample();requestAnimationFrame(loop);
 document.fonts.load('800 100px '+FONT,'12').then(sample).catch(()=>{});
 
-const END=new Date('2027-04-09T16:00:00+03:00');
+const END=new Date('2027-04-09T19:00:00+03:00');
 function tick(){const m=Math.max(0,END-Date.now())/6e4|0;$('cd').innerHTML=[[m/1440|0,'ימים'],[(m/60|0)%24,'שעות'],[m%60,'דקות']].map(a=>`<div><b>${a[0]}</b>${a[1]}</div>`).join('')}tick();setInterval(tick,15e3);
 
 
