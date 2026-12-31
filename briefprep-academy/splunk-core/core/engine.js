@@ -69,7 +69,7 @@
     if (!C) { $('#app').innerHTML = '<p style="padding:20px">Missing course/config.js</p>'; return; }
     applyBrand(window.BRAND || {});
     for (const src of C.scripts || []) await loadScript(src);
-    for (const lang of Object.keys(C.audio || {})) await loadScript(C.audio[lang] + 'manifest.js');
+    for (const lang of Object.keys(C.audio || {})) { const n = lang==='he'?5:3; for(let i=1;i<=n;i++) await loadScript(C.audio[lang]+'manifest-'+i+'.js'); }
     if (C.tracking && C.tracking.enabled) for (const src of C.tracking.scripts || []) await loadScript(src);
     init();
   }
