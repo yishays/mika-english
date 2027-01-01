@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- history6 science4-mockup v7 login-subject no-floating-bar live --><title>BriefPrep: היסטוריה כיתה ו׳ - הכנה למבחן יוון העתיקה</title><meta name="description" content="הכנה למבחן בהיסטוריה לכיתה ו׳: יוון העתיקה, אתונה וספרטה, תרבות ואלכסנדר הגדול, עם תרגול ומשחק">
+<!-- history6 science4-mockup v8 guest-entry course-colors live --><title>BriefPrep: היסטוריה כיתה ו׳ - הכנה למבחן יוון העתיקה</title><meta name="description" content="הכנה למבחן בהיסטוריה לכיתה ו׳: יוון העתיקה, אתונה וספרטה, תרבות ואלכסנדר הגדול, עם תרגול ומשחק">
 <link rel="icon" href="/favicon.svg"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script><script src="bp-config.js"></script><script src="bp-platform.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Rubik:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
@@ -92,11 +92,21 @@ html body .bp-contact-link{border-top-color:var(--subject-border)!important}
 html body .bp-logo{display:none!important}
 html body .bp-toast{background:var(--ink)!important;border-radius:8px!important;font-family:Rubik,Assistant,sans-serif!important}
 .entrybtn{position:static!important}
+
+.guestcard{background:#fff;border:1px solid var(--subject-border);border-top:4px solid var(--gold);border-radius:10px;padding:18px;margin:16px 0;box-shadow:0 4px 18px rgba(11,110,153,.12);accent-color:var(--subject)}
+.guestcard label{display:block;font-weight:900;margin-bottom:8px;color:var(--subject-dark);font-family:Rubik,Assistant,sans-serif}
+.guestrow{display:flex;gap:10px;flex-wrap:wrap}.guestrow input{flex:1 1 220px;min-width:0;padding:14px;border:1px solid var(--subject-border);border-radius:8px;font:inherit;background:#fff;color:inherit;caret-color:var(--subject);accent-color:var(--subject);outline:none}
+.guestrow input:focus{border-color:var(--subject);outline:3px solid rgba(11,110,153,.28)}
+.guestrow button{background:var(--subject-dark);color:#fff;border-radius:8px;padding:14px 20px;font-weight:900}
+.guestnote{color:var(--muted);margin:8px 0 0}.guestmsg{display:none;background:#ffe9e2;color:#8a3b22;border:1px solid #f0b49b;border-radius:8px;padding:10px 12px;margin-top:10px;font-weight:700}.guestmsg.on{display:block}
+.guesthello{font-weight:900;color:var(--subject-dark);margin-bottom:8px}
+html body .bp-pane[data-p="guest"] .bp-btn{background:var(--subject-dark)!important;color:#fff!important;box-shadow:0 6px 18px rgba(8,77,110,.28)!important}
+html body .bp-tabs button[data-t="guest"]{color:var(--subject-dark)!important;font-weight:900!important}
 </style>
 </head><body>
 <div id="progress"><div class="pin"><span class="plabel">התקדמות · 🪙 <span id="coins">0</span></span><div class="track"><div class="fill" id="fill"></div></div><span id="pcount"></span></div></div>
 <div class="wrap"><header class="home" id="home">
-<div class="brandbar"><div class="brand"><span class="mark" role="img" aria-label="היסטוריה">🏺</span>BriefPrep</div><a class="entrybtn" href="/login/">כניסה</a></div>
+<div class="brandbar"><div class="brand"><span class="mark" role="img" aria-label="היסטוריה">🏺</span>BriefPrep</div><button type="button" class="entrybtn" onclick="openEntry()">כניסה / אורח</button></div>
 <span class="chip">● היסטוריה · כיתה ו׳</span><h1>יוון העתיקה</h1><p class="sub">איך ערים קטנות בנו דמוקרטיה, תרבות ואימפריה?</p>
 <div class="illus"><svg viewBox="0 0 720 420" role="img" aria-label="אקרופוליס מעל הים האגאי"><rect width="720" height="420" fill="#dceef7"/><circle cx="575" cy="105" r="62" fill="#f2c879"/><circle cx="575" cy="105" r="84" fill="none" stroke="#f2c879" stroke-width="3" opacity=".6"/>
 <path d="M0 300 Q170 215 360 285 T720 270 V420 H0Z" fill="#9fc3d4"/><path d="M0 355 Q220 290 430 345 T720 335 V420 H0Z" fill="#0b6e99"/>
@@ -109,7 +119,7 @@ html body .bp-toast{background:var(--ink)!important;border-radius:8px!important;
 <g><path d="M90 372 h120 l-18 24 H112Z" fill="#8a5a2b"/><path d="M150 372 V315" stroke="#8a5a2b" stroke-width="6"/><path d="M150 318 L195 360 H150Z" fill="#fff8ec"/><path d="M146 326 L112 360 H146Z" fill="#f2c879"/></g>
 <path d="M70 105 q18-16 36 0 M135 80 q16-14 32 0" stroke="#526a7a" stroke-width="4" fill="none" stroke-linecap="round"/>
 <g fill="none" stroke="#ffffff" stroke-width="4" opacity=".75"><path d="M300 385 q25-12 50 0 t50 0 t50 0"/><path d="M470 405 q25-12 50 0 t50 0"/></g></svg></div>
-<div class="firstcard"><div class="k">— הנושא הראשון</div><h2>ציר הזמן</h2><p>הסבר קצר, כרטיסיות, ואז תרגול.</p><button class="bigbtn" type="button" onclick="document.getElementById('timeline').scrollIntoView({behavior:'smooth'})"><span>מתחילים ללמוד</span><span>←</span></button></div>
+<form class="guestcard" id="guestForm" novalidate><div id="guestHello" class="guesthello" hidden></div><label for="guestName">כניסת אורח: שם או כינוי של התלמיד/ה *</label><div class="guestrow"><input id="guestName" placeholder="למשל: נועה, או כינוי שבחרתם" autocomplete="given-name" required aria-required="true"><button type="submit">המשך כאורח</button></div><p class="guestnote">בלי אימייל ובלי סיסמה. השם או הכינוי נשמר במכשיר ומופיע בדשבורד כדי לזהות את ההתקדמות. <a href="/privacy.html">פרטיות</a></p><div class="guestmsg" id="guestMsg" role="alert"></div></form><div class="firstcard"><div class="k">— הנושא הראשון</div><h2>ציר הזמן</h2><p>הסבר קצר, כרטיסיות, ואז תרגול.</p><button class="bigbtn" type="button" onclick="document.getElementById('timeline').scrollIntoView({behavior:'smooth'})"><span>מתחילים ללמוד</span><span>←</span></button></div>
 <details class="alltopics" open><summary>⌄ לכל הנושאים</summary><nav id="nav"></nav></details>
 </header><main id="main"></main>
 <section class="reveal" id="game"><h2>🎮 משחק כרטיסיות זיכרון</h2><p>👆 לחצו על הכרטיסייה והיא תתהפך עם ההסבר. זכרתם לפני ההיפוך? לחצו ״ידעתי״ וקבלו מטבעות.</p><div class="flashwrap"><div class="flash" id="flash" role="button" tabindex="0" aria-label="כרטיסיית זיכרון, לחצו להפוך" onclick="flip()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flip()}"><div class="flash-face flash-front"><span id="flashFront"></span><span class="hint">👆 לחצו להפוך ולראות את ההסבר</span></div><div class="flash-face flash-back"><span id="flashBack"></span><span class="hint">לחצו לחזור למונח</span></div></div></div><p style="text-align:center"><button onclick="nextCard()">כרטיס הבא</button> <button class="ghost" onclick="knew()">ידעתי ✓</button></p></section>
@@ -147,4 +157,11 @@ if(isFinal&&fcount===12){document.getElementById('score').textContent='ציון:
 save()}
 const cards=[["פוליס","עיר־מדינה עצמאית"],["אקרופוליס","חלק גבוה, מקדשים"],["אגורה","שוק ואספות"],["אתונה","דמוקרטיה, השכלה"],["ספרטה","משמעת צבאית"],["פילוסופיה","אהבת החוכמה"],["אורקל מדלפי","נביאה במקדש אפולון"],["פיליפוס","איחד את יוון"],["אלכסנדר","כבש עד הודו"],["הלניזם","מיזוג יוון והמזרח"]];
 let ci=0,flipped=false;function show(){flashFront.textContent=cards[ci][0];flashBack.textContent=cards[ci][1];flash.classList.toggle('flipped',flipped)}function flip(){flipped=!flipped;show()}function nextCard(){ci=(ci+1)%cards.length;flipped=false;show()}function knew(){coins+=2;save();nextCard()}show();save();const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-</script></body></html>
+</script>
+<script>
+function openEntry(){var b=document.getElementById('bp-login-open');if(b){b.click();var n=0;var t=setInterval(function(){var g=document.querySelector('.bp-tabs button[data-t="guest"]');if(g){g.click();clearInterval(t)}if(++n>20)clearInterval(t)},100)}else{document.getElementById('guestForm').scrollIntoView({behavior:'smooth',block:'center'})}}
+(function(){var input=document.getElementById('guestName'),hello=document.getElementById('guestHello'),msg=document.getElementById('guestMsg');var saved='';try{saved=localStorage.getItem('bp-guest-name')||''}catch(e){}
+if(saved){input.value=saved;hello.hidden=false;hello.textContent='👋 שלום '+saved+', נכנסת כאורח. אפשר לשנות שם כאן.'}
+document.getElementById('guestForm').addEventListener('submit',function(e){e.preventDefault();var name=input.value.trim();if(!name){msg.textContent='צריך לכתוב שם או כינוי כדי להמשיך כאורח.';msg.classList.add('on');input.focus();return}msg.classList.remove('on');try{localStorage.setItem('bp-guest-name',name);localStorage.setItem('bp-guest-chosen','1')}catch(err){}hello.hidden=false;hello.textContent='👋 שלום '+name+', נכנסת כאורח.';var gate=document.getElementById('bp-gate');if(gate)gate.remove();document.body.classList.remove('bp-gate-open');document.getElementById('timeline').scrollIntoView({behavior:'smooth'})});})();
+</script>
+</body></html>
