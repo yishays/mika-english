@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- history6 science4-mockup v8 guest-entry course-colors live --><title>BriefPrep: היסטוריה כיתה ו׳ - הכנה למבחן יוון העתיקה</title><meta name="description" content="הכנה למבחן בהיסטוריה לכיתה ו׳: יוון העתיקה, אתונה וספרטה, תרבות ואלכסנדר הגדול, עם תרגול ומשחק">
+<!-- history6 science4-mockup v9 tabs-3 no-teacher live --><title>BriefPrep: היסטוריה כיתה ו׳ - הכנה למבחן יוון העתיקה</title><meta name="description" content="הכנה למבחן בהיסטוריה לכיתה ו׳: יוון העתיקה, אתונה וספרטה, תרבות ואלכסנדר הגדול, עם תרגול ומשחק">
 <link rel="icon" href="/favicon.svg"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script><script src="bp-config.js"></script><script src="bp-platform.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Rubik:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
@@ -82,8 +82,9 @@ html body .bp-field input:focus,html body .bp-field textarea:focus{border-color:
 html body .bp-btn{border-radius:8px!important;font-family:Rubik,Assistant,sans-serif!important;width:100%!important}
 html body .bp-btn-primary{background:var(--subject-dark)!important;color:#fff!important;box-shadow:0 6px 18px rgba(8,77,110,.28)!important}
 html body .bp-btn-ghost{background:var(--subject-soft)!important;color:var(--subject-dark)!important}
-html body .bp-tabs{background:var(--subject-soft)!important;border-radius:8px!important;display:flex!important;width:100%!important}
-html body .bp-tabs button{border-radius:6px!important;color:var(--muted)!important;flex:1 1 0!important;min-width:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html body .bp-tabs{background:var(--subject-soft)!important;border-radius:8px!important;display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:4px!important;padding:4px!important;width:100%!important;box-sizing:border-box!important}
+html body .bp-tabs button{border-radius:6px!important;color:var(--muted)!important;min-width:0!important;width:100%!important;padding:10px 2px!important;font-size:.95rem!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important}
+html body .bp-tabs button[data-t="teacher"],html body .bp-pane[data-p="teacher"]{display:none!important}
 html body .bp-tabs button[aria-selected="true"]{background:#fff!important;color:var(--subject-dark)!important;box-shadow:0 2px 8px rgba(8,77,110,.18)!important}
 html body .bp-or::before,html body .bp-or::after{background:var(--subject-border)!important}
 html body .bp-note a{color:var(--subject-dark)!important}
