@@ -1,16 +1,172 @@
-<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ניהול בת המצווה של מיקה</title><style>body{font-family:Arial;background:#fff8f1;max-width:800px;margin:auto;padding:20px}input,button{width:100%;padding:12px;margin:6px 0}button{background:#e91e63;color:#fff;border:0;cursor:pointer}button:disabled{opacity:.45;cursor:wait}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.row{grid-template-columns:1fr}}.card{background:#fff;padding:14px;margin:10px 0;border-radius:12px}</style>
-<h1>אישור ברכות</h1><div id="login"><input id="email" placeholder="אימייל"><input id="pass" type="password" placeholder="סיסמה"><button onclick="login()">כניסה</button></div><section id="playlistBox" hidden><h2>פלייליסט המסיבה</h2><p>רק שירים עם 5 לייקים ומעלה, להעברה ליוטיוב או לספוטיפיי.</p><div class="row"><button id="dlcsv" type="button" disabled>הורדת CSV</button><button id="dltxt" type="button" disabled>הורדת TXT</button></div><div id="playlist"></div></section><h2>ברכות</h2><div id="list"></div><p id="msg"></p>
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ניהול בת המצווה של מיקה</title>
+<style>
+:root{--pink:#e91e63;--pink-d:#c2185b;--ink:#4a2438;--soft:#8a5a72;--cream:#fff8f1;--line:#f3d9e4}
+*{box-sizing:border-box}
+body{font-family:Assistant,Arial,sans-serif;background:var(--cream);color:var(--ink);max-width:860px;margin:auto;padding:20px 16px 60px}
+h1{margin:6px 0 2px}h2{margin:28px 0 8px}.sub{color:var(--soft);margin:0 0 14px}
+input,button{width:100%;padding:12px;margin:6px 0;font:inherit;border-radius:10px}
+input{border:1px solid var(--line);background:#fff}
+button{background:var(--pink);color:#fff;border:0;cursor:pointer;font-weight:700}
+button:hover{background:var(--pink-d)}button:disabled{opacity:.45;cursor:wait}
+button.ghost{background:#fff;color:var(--pink-d);border:1px solid var(--pink)}
+button.danger{background:#fff;color:#b71c1c;border:1px solid #e8b4b4}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;color:var(--pink-d)}
+.stat span{color:var(--soft);font-size:13px}
+.card{background:#fff;padding:14px;margin:10px 0;border-radius:12px;border:1px solid var(--line)}
+.card p{margin:6px 0;white-space:pre-wrap;word-break:break-word}
+.meta{color:var(--soft);font-size:13px}
+.badge{display:inline-block;background:#fce4ec;color:var(--pink-d);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700}
+.badge.ok{background:#e8f5e9;color:#2e7d32}
+#msg{position:sticky;bottom:10px;background:var(--ink);color:#fff;border-radius:10px;padding:10px 14px;display:none}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+nav a{background:#fff;border:1px solid var(--line);color:var(--pink-d);border-radius:99px;padding:6px 14px;text-decoration:none;font-weight:700}
+@media(max-width:560px){.row{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<h1>ניהול בת המצווה של מיקה 🌸</h1>
+<p class="sub">ברכות ממתינות, שירים ופלייליסט, אישורי הגעה ותמונות. <a href="./">לאתר האורחים</a></p>
+
+<div id="loginBox">
+  <input id="email" type="email" placeholder="אימייל" autocomplete="username">
+  <input id="pass" type="password" placeholder="סיסמה" autocomplete="current-password">
+  <button id="loginBtn" type="button">כניסה</button>
+</div>
+
+<div id="app" hidden>
+  <div class="row">
+    <button id="refreshBtn" type="button">רענון נתונים</button>
+    <button id="logoutBtn" type="button" class="ghost">יציאה</button>
+  </div>
+  <nav>
+    <a href="#blessings">ברכות</a><a href="#songs">שירים</a><a href="#rsvp">אישורי הגעה</a><a href="#photos">תמונות</a>
+  </nav>
+  <div class="stats">
+    <div class="stat"><b id="stPending">–</b><span>ברכות ממתינות</span></div>
+    <div class="stat"><b id="stApproved">–</b><span>ברכות מאושרות</span></div>
+    <div class="stat"><b id="stSongs">–</b><span>שירים בפלייליסט (5+)</span></div>
+    <div class="stat"><b id="stGuests">–</b><span>אורחים מגיעים</span></div>
+  </div>
+
+  <h2 id="blessings">ברכות ממתינות לאישור</h2>
+  <div id="pendingList"></div>
+  <h2>ברכות מאושרות</h2>
+  <div id="approvedList"></div>
+
+  <h2 id="songs">שירים ופלייליסט</h2>
+  <p class="sub">כל השירים שביקשו, לפי לייקים. שיר עם 5 לייקים ומעלה נכנס לפלייליסט המסיבה.</p>
+  <div class="row">
+    <button id="dlcsv" type="button" disabled>הורדת פלייליסט CSV</button>
+    <button id="dltxt" type="button" disabled>הורדת פלייליסט TXT</button>
+  </div>
+  <div id="songList"></div>
+
+  <h2 id="rsvp">אישורי הגעה</h2>
+  <p class="sub" id="rsvpSummary"></p>
+  <button id="dlRsvp" type="button" class="ghost" disabled>הורדת אישורי הגעה CSV</button>
+  <div id="rsvpList"></div>
+
+  <h2 id="photos">תמונות</h2>
+  <div class="card">
+    <p><b>אין עדיין העלאת תמונות ישירה מהדף הזה.</b> הגלריה באתר האורחים בנויה כרגע מתמונות קבועות בקוד.</p>
+    <p>להוספת תמונות עכשיו: שלחו את התמונות ל־Muse בצ׳אט והיא תטמיע אותן בגלריה ותפרסם.</p>
+    <p>אחרי המסיבה: גלריית תמונות עם קוד כיתה עדיין לא בנויה. היא דורשת אחסון פרטי ובדיקת קוד בשרת, ואישור הורים לפני העלאת תמונות של ילדים אחרים. לא מעלים תמונות של ילדי הכיתה לגלריה ציבורית.</p>
+  </div>
+</div>
+<p id="msg" role="status"></p>
+
 <script>
-const U='https://awzivxsobjbbvunehcnm.supabase.co/',K='sb_publishable_6KEoPr5skvaJlstVrzFbBg_4BPf6PxD';let token=sessionStorage.mikaToken,playlistRows=[];
-async function login(){let r=await fetch(U+'auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({email:email.value,password:pass.value})});let d=await r.json();if(!r.ok)return msg.textContent='כניסה נכשלה';token=d.access_token;sessionStorage.mikaToken=token;load()}
-async function api(p,o={}){let r=await fetch(U+'rest/v1/'+p,{...o,headers:{apikey:K,Authorization:'Bearer '+token,'Content-Type':'application/json'}});if(!r.ok)throw 0;return r.status==204?null:r.json()}
-const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const csvCell=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replaceAll('"','""')+'"';};
-function downloadPlaylist(kind){if(!playlistRows.length)return msg.textContent='עדיין אין שירים עם 5 לייקים ומעלה להורדה.';const csv=kind==='csv',content=csv?'\ufeff'+[['שם השיר','אמן','לייקים','ביקש/ה'],...playlistRows.map(x=>[x.title,x.artist,x.likes,x.requestedBy])].map(r=>r.map(csvCell).join(',')).join('\r\n'):playlistRows.map(x=>(x.artist?x.artist+' - ':'')+x.title).join('\n'),blob=new Blob([content],{type:(csv?'text/csv':'text/plain')+';charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mika-playlist.'+kind;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);msg.textContent='הפלייליסט הורד: '+playlistRows.length+' שירים.'}
-dlcsv.onclick=()=>downloadPlaylist('csv');dltxt.onclick=()=>downloadPlaylist('txt');
-async function loadPlaylist(){let songs=await api('mika_songs?order=created_at.asc&select=id,name,title'),likes=await api('mika_likes?select=song_id');playlistRows=songs.map(x=>{let parts=String(x.title||'').split(' — ');return{title:parts[0]||'',artist:parts.slice(1).join(' — '),likes:likes.filter(y=>y.song_id===x.id).length,requestedBy:x.name||''}}).filter(x=>x.likes>=5).sort((a,b)=>b.likes-a.likes||a.title.localeCompare(b.title,'he'));playlistBox.hidden=false;dlcsv.disabled=dltxt.disabled=!playlistRows.length;playlist.innerHTML=playlistRows.length?playlistRows.map(x=>`<div class="card"><b>${esc(x.title)}</b>${x.artist?' — '+esc(x.artist):''}<p>${x.likes} לייקים${x.requestedBy?' · ביקש/ה '+esc(x.requestedBy):''}</p></div>`).join(''):'<p>עדיין אין שירים עם 5 לייקים ומעלה.</p>'}
-async function load(){try{let b=await api('mika_blessings?order=created_at.desc&select=id,name,text,approved');login.style.display='none';try{await loadPlaylist()}catch(e){playlistBox.hidden=false;playlist.innerHTML='<p>לא הצלחנו לטעון את השירים.</p>'}list.innerHTML=b.map(x=>`<div class="card"><b>${esc(x.name)}</b><p>${esc(x.text)}</p><p>${x.approved?'מאושרת':'ממתינה'}</p>${x.approved?'':`<button onclick="approve('${x.id}')">אישור</button>`}<button onclick="del('${x.id}')">מחיקה</button></div>`).join('')}catch(e){msg.textContent='אין הרשאה או שהטבלאות עוד לא נוצרו'}}
-async function approve(id){await api('mika_blessings?id=eq.'+id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({approved:true})});load()}
-async function del(id){await api('mika_blessings?id=eq.'+id,{method:'DELETE'});load()}
+const U='https://awzivxsobjbbvunehcnm.supabase.co/',K='sb_publishable_6KEoPr5skvaJlstVrzFbBg_4BPf6PxD';
+let token=sessionStorage.mikaToken||'',playlistRows=[],rsvpRows=[];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtDate=s=>{try{return new Date(s).toLocaleString('he-IL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}};
+function say(t){const m=$('msg');m.textContent=t;m.style.display=t?'block':'none';if(t)setTimeout(()=>{if(m.textContent===t)m.style.display='none'},6000)}
+async function api(p,o={}){const r=await fetch(U+'rest/v1/'+p,{...o,headers:{apikey:K,Authorization:'Bearer '+token,'Content-Type':'application/json',...(o.headers||{})}});if(!r.ok)throw new Error(r.status);return r.status===204?null:r.json()}
+const csvCell=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replaceAll('"','""')+'"'};
+function download(name,content,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+
+$('loginBtn').onclick=async()=>{
+  const r=await fetch(U+'auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({email:$('email').value.trim(),password:$('pass').value})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok||!d.access_token)return say('כניסה נכשלה. בדקו אימייל וסיסמה.');
+  token=d.access_token;sessionStorage.mikaToken=token;load();
+};
+$('pass').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click()});
+$('logoutBtn').onclick=()=>{token='';sessionStorage.removeItem('mikaToken');$('app').hidden=true;$('loginBox').hidden=false;say('יצאתם.')};
+$('refreshBtn').onclick=()=>load();
+
+async function loadBlessings(){
+  const b=await api('mika_blessings?order=created_at.desc&select=id,name,text,approved,created_at');
+  const pend=b.filter(x=>!x.approved),appr=b.filter(x=>x.approved);
+  $('stPending').textContent=pend.length;$('stApproved').textContent=appr.length;
+  const card=(x,actions)=>`<div class="card"><b>${esc(x.name)}</b> <span class="badge ${x.approved?'ok':''}">${x.approved?'מאושרת':'ממתינה'}</span><p>${esc(x.text)}</p><p class="meta">${fmtDate(x.created_at)}</p>${actions}</div>`;
+  $('pendingList').innerHTML=pend.length?pend.map(x=>card(x,`<div class="row"><button type="button" data-act="approve" data-id="${esc(x.id)}">אישור 🌸</button><button type="button" class="danger" data-act="delBlessing" data-id="${esc(x.id)}">מחיקה</button></div>`)).join(''):'<p class="sub">אין ברכות ממתינות. הכול טופל.</p>';
+  $('approvedList').innerHTML=appr.length?appr.map(x=>card(x,`<button type="button" class="danger" data-act="delBlessing" data-id="${esc(x.id)}">מחיקה</button>`)).join(''):'<p class="sub">עדיין אין ברכות מאושרות.</p>';
+}
+async function loadSongs(){
+  const [songs,likes]=await Promise.all([api('mika_songs?order=created_at.asc&select=id,name,title,created_at'),api('mika_likes?select=song_id')]);
+  const rows=songs.map(x=>{const parts=String(x.title||'').split(' — ');return{id:x.id,title:parts[0]||'',artist:parts.slice(1).join(' — '),likes:likes.filter(y=>y.song_id===x.id).length,requestedBy:x.name||''}}).sort((a,b)=>b.likes-a.likes||a.title.localeCompare(b.title,'he'));
+  playlistRows=rows.filter(x=>x.likes>=5);
+  $('stSongs').textContent=playlistRows.length;
+  $('dlcsv').disabled=$('dltxt').disabled=!playlistRows.length;
+  $('songList').innerHTML=rows.length?rows.map(x=>`<div class="card"><b>${esc(x.title)}</b>${x.artist?' — '+esc(x.artist):''} ${x.likes>=5?'<span class="badge ok">בפלייליסט</span>':''}<p class="meta">${x.likes} לייקים${x.requestedBy?' · ביקש/ה '+esc(x.requestedBy):''}</p><button type="button" class="danger" data-act="delSong" data-id="${esc(x.id)}">מחיקת שיר</button></div>`).join(''):'<p class="sub">עדיין לא ביקשו שירים.</p>';
+}
+function parseRsvp(x){
+  let status=String(x.status||''),note=String(x.note||'');
+  const i=status.indexOf(' | ');
+  if(i>-1){if(!note)note=status.slice(i+3);status=status.slice(0,i)}
+  return{...x,coming:status==='coming',note};
+}
+async function loadRsvp(){
+  const rows=(await api('mika_rsvp?order=created_at.desc&select=*')).map(parseRsvp);
+  rsvpRows=rows;
+  const coming=rows.filter(x=>x.coming),guests=coming.reduce((s,x)=>s+(Number(x.guests)||0),0);
+  $('stGuests').textContent=guests;
+  $('rsvpSummary').textContent=`${coming.length} אישרו הגעה (${guests} אורחים) · ${rows.length-coming.length} לא מגיעים`;
+  $('dlRsvp').disabled=!rows.length;
+  $('rsvpList').innerHTML=rows.length?rows.map(x=>`<div class="card"><b>${esc(x.name)}</b> <span class="badge ${x.coming?'ok':''}">${x.coming?'מגיעים · '+esc(x.guests):'לא מגיעים'}</span>${x.note?`<p>${esc(x.note)}</p>`:''}<p class="meta">${fmtDate(x.created_at)}</p><button type="button" class="danger" data-act="delRsvp" data-id="${esc(x.id)}">מחיקה</button></div>`).join(''):'<p class="sub">עדיין אין אישורי הגעה.</p>';
+}
+async function load(){
+  $('loginBox').hidden=true;$('app').hidden=false;
+  const jobs=[['ברכות',loadBlessings],['שירים',loadSongs],['אישורי הגעה',loadRsvp]];
+  const failed=[];
+  for(const [name,fn] of jobs){try{await fn()}catch(e){failed.push(name)}}
+  if(failed.length===jobs.length){$('app').hidden=true;$('loginBox').hidden=false;say('אין הרשאה או שהטבלאות עוד לא נוצרו. נסו להתחבר מחדש.')}
+  else if(failed.length)say('לא הצלחנו לטעון: '+failed.join(', '));
+  else say('הנתונים עודכנו.');
+}
+document.addEventListener('click',async e=>{
+  const btn=e.target.closest('[data-act]');if(!btn)return;
+  const {act,id}=btn.dataset;
+  const confirms={delBlessing:'למחוק את הברכה לגמרי?',delSong:'למחוק את השיר והלייקים שלו?',delRsvp:'למחוק את אישור ההגעה?'};
+  if(confirms[act]&&!confirm(confirms[act]))return;
+  btn.disabled=true;
+  try{
+    if(act==='approve')await api('mika_blessings?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({approved:true})});
+    if(act==='delBlessing')await api('mika_blessings?id=eq.'+encodeURIComponent(id),{method:'DELETE'});
+    if(act==='delSong')await api('mika_songs?id=eq.'+encodeURIComponent(id),{method:'DELETE'});
+    if(act==='delRsvp')await api('mika_rsvp?id=eq.'+encodeURIComponent(id),{method:'DELETE'});
+    say(act==='approve'?'הברכה אושרה ותופיע בעץ 🌸':'נמחק.');
+    await load();
+  }catch(err){
+    btn.disabled=false;
+    say((act==='delSong'||act==='delRsvp')?'המחיקה נכשלה. כנראה צריך להריץ פעם אחת את admin-upgrade.sql ב־Supabase.':'הפעולה נכשלה. נסו שוב.');
+  }
+});
+$('dlcsv').onclick=()=>{download('mika-playlist.csv','\ufeff'+[['שם השיר','אמן','לייקים','ביקש/ה'],...playlistRows.map(x=>[x.title,x.artist,x.likes,x.requestedBy])].map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8');say('הפלייליסט הורד: '+playlistRows.length+' שירים.')};
+$('dltxt').onclick=()=>{download('mika-playlist.txt',playlistRows.map(x=>(x.artist?x.artist+' - ':'')+x.title).join('\n'),'text/plain;charset=utf-8');say('הפלייליסט הורד: '+playlistRows.length+' שירים.')};
+$('dlRsvp').onclick=()=>{download('mika-rsvp.csv','\ufeff'+[['שם','מגיעים','כמות','הערה','תאריך'],...rsvpRows.map(x=>[x.name,x.coming?'כן':'לא',x.coming?x.guests:0,x.note,fmtDate(x.created_at)])].map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8');say('אישורי ההגעה הורדו.')};
 if(token)load();
-</script></html>
+</script>
+</body>
+</html>
